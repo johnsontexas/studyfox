@@ -79,9 +79,11 @@ export function homeView(root) {
   <section class="hero2 hx">
     <div class="hero2-inner">
       <div class="hero2-copy">
+        <a class="app-pill" href="https://apps.apple.com/us/app/studyfox/id6818336079" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.61 2.79-.41 6.92 1.16 9.18.77 1.1 1.68 2.35 2.88 2.3 1.16-.05 1.6-.75 3-.75s1.79.75 3.01.72c1.24-.02 2.03-1.12 2.79-2.23.88-1.28 1.24-2.52 1.26-2.58-.03-.01-2.42-.93-2.45-3.7zM14.1 5.86c.64-.77 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.78-.97 2.83 1.02.08 2.07-.52 2.71-1.29z"/></svg> Now live on the App Store</a>
         <h1 class="hx-h1">Study every<br>class. <span>Free.</span></h1>
         <p class="lead">Courses for ${COURSES.length} classes including every AP subject, flashcards, and a <span class="bank-n">${(nSat + nAct).toLocaleString()}</span>-question SAT and ACT bank. Built by a student, for students. No ads, ever.</p>
         <div class="row gap wrap">${cta}<a class="btn lg ghost" href="#/learn">Browse courses</a></div>
+        <a class="btn lg app-dl" href="https://apps.apple.com/us/app/studyfox/id6818336079" target="_blank" rel="noopener">Download the iPhone app</a>
         <nav class="hx-links" aria-label="Explore StudyFox"><a href="/courses/">All courses</a><a href="/ap/">AP classes</a><a href="/sat-act/">SAT &amp; ACT prep</a><a href="/flashcards/">Flashcards</a><a href="/sitemap/">Site map</a></nav>
         <p class="join-n"${nStu ? '' : ' hidden'}><span class="join-ic">${joinFoxes(nStu)}</span><span><b class="stu-n">${nStu.toLocaleString()}</b><span class="stu-l">${nStu === 1 ? 'student already studies here. Join them.' : 'students already study here. Join them.'}</span></span></p>
         <a class="hx-netlify" href="https://www.netlify.com" target="_blank" rel="noopener"><span>Built with</span><span class="nl-mark" role="img" aria-label="Netlify"></span></a>

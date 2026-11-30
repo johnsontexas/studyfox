@@ -119,6 +119,8 @@ export function dashboardView(root) {
     ${hasInProgress() ? `<div class="banner accent row between wrap gap"><span>${icon('pause')} You have a test in progress: <b>${esc(d.inProgress.title)}</b></span><span class="row gap"><a class="btn primary sm" href="#/test">Resume</a><button class="btn sm ghost" id="discard">Discard</button></span></div>` : ''}
     ${u && !u.cloud && cloudEnabled ? `<div class="banner accent row between wrap gap"><span>${icon('upload')} Your progress is saved on this device only. Sign in again to back it up to the cloud and sync it everywhere.</span><button class="btn primary sm" id="moveCloud">Back up my progress</button></div>` : ''}
 
+    <a class="banner app-banner row between wrap gap" href="https://apps.apple.com/us/app/studyfox/id6818336079" target="_blank" rel="noopener"><span>${icon('star')} StudyFox is now live on the App Store. Get the iPhone app and keep your progress synced.</span><span class="btn primary sm">Get the app</span></a>
+
     ${reviewBannerHTML()}
 
     <div class="dash-top">
