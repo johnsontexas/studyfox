@@ -61,6 +61,10 @@ function merge(a, b) {
   out.speed = { best: { ...sb.best }, runs: byId(sa.runs, sb.runs).sort((p, q) => q.date - p.date).slice(0, 100) };
   for (const k in sa.best) out.speed.best[k] = Math.max(sa.best[k], out.speed.best[k] || 0);
   out.settings = Object.assign(blank().settings, b.settings, a.settings);
+  // The fox comes from whichever device changed it last (avatarAt), not always this one, and earned fox items add up.
+  const sl = a.settings || {}, sr = b.settings || {};
+  if (sr.avatar && (sr.avatarAt || 0) > (sl.avatarAt || 0)) { out.settings.avatar = sr.avatar; out.settings.avatarAt = sr.avatarAt; }
+  if (sl.foxUnlocked || sr.foxUnlocked) out.settings.foxUnlocked = [...new Set([...(sr.foxUnlocked || []), ...(sl.foxUnlocked || [])])];
   delete out.settings.dob; // no longer collected (age is a yes/no question now)
   out.learned = { ...b.learned, ...a.learned };
   out.bank = { ...b.bank };

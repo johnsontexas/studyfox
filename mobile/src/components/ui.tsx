@@ -130,8 +130,8 @@ export function Section({ header, footer, children, style }: { header?: string; 
   const c = useColors();
   const kids = Children.toArray(children).filter(Boolean);
   return (
-    <View style={[{ marginHorizontal: 16, marginTop: header ? 26 : 16 }, style]}>
-      {header ? <Text style={[type.headline, { fontSize: 19, fontWeight: '700', color: c.label, marginLeft: 4, marginBottom: 9 }]}>{header}</Text> : null}
+    <View style={[{ marginHorizontal: 16, marginTop: header ? 28 : 14 }, style]}>
+      {header ? <Text style={[type.title3, { fontSize: 18, color: c.label, marginLeft: 4, marginBottom: 10 }]}>{header}</Text> : null}
       <View style={[cardStyle(c), { overflow: 'hidden' }]}>
         {kids.map((k, i) => (
           <Fragment key={i}>
@@ -145,11 +145,12 @@ export function Section({ header, footer, children, style }: { header?: string; 
   );
 }
 
-/** Colored rounded-square icon. */
+/** Icon in a soft tinted rounded square, like the website's icon chips (calmer than solid color blocks). */
 export function IconTile({ name, color, size = 32 }: { name: IconName | string; color: string; size?: number }) {
+  const soft = /^#[0-9a-f]{6}$/i.test(color) ? color + '24' : color;
   return (
-    <View style={{ width: size, height: size, borderRadius: size * 0.3, backgroundColor: color, alignItems: 'center', justifyContent: 'center' }}>
-      <Icon name={name} size={size * 0.55} color="#fff" weight="semibold" />
+    <View style={{ width: size, height: size, borderRadius: size * 0.32, backgroundColor: soft, alignItems: 'center', justifyContent: 'center' }}>
+      <Icon name={name} size={size * 0.56} color={color} weight="semibold" />
     </View>
   );
 }

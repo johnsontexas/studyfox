@@ -7,7 +7,7 @@ import { homeView } from './views/home.js';
 import { loginView, signupView, settingsView, requireAgreement } from './views/account.js';
 import { initCloud } from './cloud.js';
 import { welcomeView, ageBlockedView, ageBlockedUntil, needsOnboarding } from './views/welcome.js';
-import { CREATOR, KOFI, SUPPORT_EMAIL } from './config.js';
+import { CREATOR, KOFI, SUPPORT_EMAIL, IOS_APP_URL } from './config.js';
 import { newsView, adminView, contactView, maintenanceHTML, fetchStatus } from './views/news.js';
 import { isAdmin, db, cloudEnabled } from './cloud.js';
 import { initContent, onContent } from './content/live.js';
@@ -123,7 +123,7 @@ function navHTML(path) {
     <a href="#/" class="brand" aria-label="${BRAND} home"><svg class="logo" viewBox="-2 2 70 62" aria-hidden="true"><path d="M8 6l16 14h16l16-14-2 30-22 24-22-24z" fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><path d="M8 6l16 14h16l16-14-2 30-22 24-22-24z" fill="#f9a825"/><path d="M10 36l22 24 22-24-12-4-10 9-10-9z" fill="#fff8ec"/><path d="M26.5 54h11L32 60z" fill="#1a1a1a"/><circle cx="23" cy="28" r="3" fill="#1a1a1a"/><circle cx="41" cy="28" r="3" fill="#1a1a1a"/></svg><span>Study<span class="brand-fox">Fox</span></span></a>
     <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu">${icon('menu')}</button>
     <nav class="links" id="navLinks">
-      ${link(u ? '/home' : '/', 'Home')}<span class="nav-study">${link('/learn', `Courses`)}${link('/ap', `AP Practice`)}${group('SAT', `SAT &amp; ACT`)}${link('/flashcards', `Flashcards`)}</span>${link('/news', 'News')}${link('/about', 'About')}${u ? group('DASH', 'Dashboard') : ''}${admin ? link('/admin', 'Admin') : ''}
+      ${link(u ? '/home' : '/', 'Home')}<span class="nav-study">${link('/learn', `Courses`)}${link('/ap', `Class Practice`)}${group('SAT', `SAT &amp; ACT`)}${link('/flashcards', `Flashcards`)}</span>${link('/news', 'News')}${link('/about', 'About')}${u ? group('DASH', 'Dashboard') : ''}${admin ? link('/admin', 'Admin') : ''}
     </nav>
     <div class="nav-right">
       <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">${icon('contrast')}</button>
@@ -196,7 +196,7 @@ function router() {
   try { cleanup = (tabGroup(m.pat) ? tabShell(main, m, tabGroup(m.pat)[1]) : m.view(main, m.params)) || null; }
   catch (e) { console.error(e); main.innerHTML = `<div class="page narrow"><h1>Something went wrong</h1><pre class="err">${esc(e.stack || e)}</pre><a class="btn" href="#/">Go home</a></div>`; }
   delete main.dataset.shell;
-  const title = { '/': store.user() ? 'Dashboard' : 'Free Study Material for School', '/learn': 'Free Courses', '/privacy': 'Privacy Policy', '/terms': 'Terms of Use', '/speed': 'Speed Practice', '/donate': 'Donate', '/sponsor': 'Sponsor', '/news': 'News', '/contact': 'Contact', '/about': 'About', '/contributors': 'Contributors', '/contributors/sharers': 'Top sharers', '/admin': 'Admin', '/welcome': 'Welcome', '/too-young': 'Welcome' }[path] || (path.startsWith('/learn') ? 'Free Courses' : path.startsWith('/ap') ? 'AP Practice' : null) || path.split('/')[1]?.replace(/^\w/, (c) => c.toUpperCase());
+  const title = { '/': store.user() ? 'Dashboard' : 'Free Study Material for School', '/learn': 'Free Courses', '/privacy': 'Privacy Policy', '/terms': 'Terms of Use', '/speed': 'Speed Practice', '/donate': 'Donate', '/sponsor': 'Sponsor', '/news': 'News', '/contact': 'Contact', '/about': 'About', '/contributors': 'Contributors', '/contributors/sharers': 'Top sharers', '/admin': 'Admin', '/welcome': 'Welcome', '/too-young': 'Welcome' }[path] || (path.startsWith('/learn') ? 'Free Courses' : path.startsWith('/ap') ? 'Class Practice' : null) || path.split('/')[1]?.replace(/^\w/, (c) => c.toUpperCase());
   document.title = `${BRAND} · ${title || 'Free Study Material for School'}`;
 }
 
@@ -223,7 +223,7 @@ function boot() {
       <div class="foot-brand"><b>${BRAND}</b><p>Free study material for school and the SAT and ACT. No ads, no paywalls, no limits.</p>
         <p class="foot-credit" id="footCredit"><a href="#/contributors">${esc(creditLine() || `Made by ${CREATOR}.`)}</a></p>
         <div class="foot-socs"><span id="footSocials">${footSocials()}</span><a class="foot-soc" href="mailto:${SUPPORT_EMAIL}" title="Email support" aria-label="Email StudyFox support">${icon('mail')}</a><a class="foot-soc" href="${KOFI}" target="_blank" rel="noopener" title="Ko-fi" aria-label="Support StudyFox on Ko-fi">${icon('heart')}</a></div>
-        <a class="foot-ig" id="iosLink" href="#" target="_blank" rel="noopener" hidden>${icon('down')}Download on iOS</a>
+        <a class="foot-ig" id="iosLink" href="${IOS_APP_URL}" target="_blank" rel="noopener">${icon('down')}Get the iPhone app</a>
         <p class="foot-mail">Support: <a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a></p></div>
       <nav class="foot-links" aria-label="Study guides"><a href="/courses/">All study guides</a><a href="/ap/">AP study guides</a><a href="/sat-act/">SAT &amp; ACT guides</a><a href="/flashcards/">Flashcard decks</a><a href="/sitemap/">Site map</a></nav>
       <nav class="foot-links" aria-label="Footer"><a href="#/news">News</a><a href="#/about">About</a><a href="#/contributors">Contributors</a><a href="#/contact">Contact</a><a href="#/donate">Donate</a><a href="#/sponsor">Sponsor</a><a href="#/privacy">Privacy</a><a href="#/terms">Terms</a></nav>
@@ -264,8 +264,7 @@ function boot() {
     const changed = !!st?.maintenance !== !!status?.maintenance || a !== admin;
     status = st; admin = a;
     const ios = $('#iosLink');
-    if (st?.ios_app_url) ios.href = st.ios_app_url;
-    ios.hidden = !st?.ios_app_url;
+    ios.href = st?.ios_app_url || IOS_APP_URL;
     if (changed) router();
   });
   refresh();

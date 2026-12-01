@@ -1,6 +1,6 @@
 // Your fox: pick fur, eyes, mouth, shirt and its color, hat, and glasses. Same items, locks, and saving
 // as the website's Your fox page (js/avatar-editor.js). Exclusive items show how to earn them.
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Alert, Linking, Pressable, ScrollView, View } from 'react-native';
 import { Text } from '../../../../components/AppText';
 import Fox from '../../../../components/Fox';
@@ -16,6 +16,8 @@ export default function FoxScreen() {
   const c = useColors();
   const [a, setA] = useState<any>(myAvatar());
   const [part, setPart] = useState<string>('fur');
+  // A sync can bring in a fox changed on the website; show it.
+  useEffect(() => { const off = store.onChange(() => setA(myAvatar())); return () => { off(); }; }, []);
   const stats = foxStats(), had = foxUnlocked();
   const set = (next: any) => { tap(); setA(next); saveAvatar(store.user()?.cloud ? contentClient() : null, next); };
   const items = [...((PARTS as any)[part] as Item[])].sort((x, y) => Number(!!x.unlock) - Number(!!y.unlock));

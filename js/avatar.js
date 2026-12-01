@@ -360,7 +360,7 @@ function faceEyes(id) {
     case 'wide': return `<circle cx="39" cy="51" r="4.6" fill="#fff" stroke="${INK}" stroke-width="2"/><circle cx="61" cy="51" r="4.6" fill="#fff" stroke="${INK}" stroke-width="2"/>` + dot(39, 51.5, 2) + dot(61, 51.5, 2);
     case 'teary': return dot(39, 51) + dot(61, 51) + shine(40, 49.8) + shine(62, 49.8) + `<path d="M35 55c-1 2-1 3.5 0 4.5 1-1 1-2.5 0-4.5z" fill="#8dbbe0"/>`;
     case 'focused': return dot(39, 52, 2.6) + dot(61, 52, 2.6) + L('M34 47.5h9M57 47.5h9', 2.2);
-    default: return dot(39, 51) + dot(61, 51) + shine(40, 49.6) + shine(62, 49.6);
+    default: return dot(39, 51) + dot(61, 51); // 'open' (Dots): plain, no shine, so it differs from 'shiny'
   }
 }
 function mouth(id) {

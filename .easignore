@@ -1,0 +1,21 @@
+# Same as .gitignore plus big folders the app build never reads.
+.DS_Store
+node_modules/
+.env
+.claude/
+.expo/
+.netlify/
+build/
+
+# Database backups (contain user emails + auth rows)
+backups/*
+!backups/README.md
+
+youtube/
+instagram/
+backups/
+mockups/
+app-store/
+supabase/snapshot/
+supabase/seed/
+**/node_modules/

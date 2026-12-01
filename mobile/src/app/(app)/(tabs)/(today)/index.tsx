@@ -220,20 +220,14 @@ export default function Today() {
         </Section>
       ) : null}
 
-      <Section header="Question of the Day" footer="One shared question, one try. Fastest right answers make the leaderboard.">
-        <Row icon="timer" iconColor={c.orange} title="Start Question of the Day" subtitle="Race everyone on today's SAT question" onPress={() => router.push('/qotd')} />
-      </Section>
-
-      <Section header="Classes" footer="Join a class or study group with a code, see its leaderboard, and study sets shared with you.">
+      <Section header="More ways to study">
+        <Row icon="timer" iconColor={c.orange} title="Question of the Day" subtitle="Race everyone on today's SAT question" onPress={() => router.push('/qotd')} />
         <Row icon="users" iconColor={c.tint} title="Classes and Study Groups" subtitle="Join with a code or start your own" onPress={() => router.push('/classes')} />
-      </Section>
-
-      <View style={{ marginTop: 22 }}><ReviewCard /></View>
-
-      <Section header="Explore">
         <Row icon="chartBar" iconColor={c.blue} title="Your progress" subtitle="Skills, scores, and recent activity" onPress={() => router.push('/practice/progress')} />
         <Row icon="grid" iconColor={c.purple} title="Question bank" subtitle={`Every ${focus} question, by number`} onPress={() => router.push('/practice/bank')} />
       </Section>
+
+      <View style={{ marginTop: 22 }}><ReviewCard /></View>
     </Screen>
   );
 }
@@ -242,7 +236,7 @@ function Tile({ icon, color, title, sub, onPress }: { icon: string; color: strin
   const c = useColors();
   return (
     <Pressable accessibilityRole="button" onPress={() => { tap(); onPress(); }}
-      style={({ pressed }) => [cardStyle(c), { flex: 1, minHeight: 108, padding: 14, justifyContent: 'space-between', transform: [{ translateY: pressed ? 2 : 0 }], borderBottomWidth: pressed ? 1 : 3 }]}>
+      style={({ pressed }) => [cardStyle(c), { flex: 1, minHeight: 108, padding: 14, justifyContent: 'space-between', transform: [{ translateY: pressed ? 2 : 0 }], borderBottomWidth: pressed ? 1 : 3, borderBottomColor: c.ledge }]}>
       <IconTile name={icon} color={color} size={34} />
       <View>
         <Text style={[type.title3, { fontSize: 18, color: c.label }]}>{title}</Text>

@@ -21,7 +21,7 @@ const clean = (html: string) => String(html || '').replace(/\{\{icon:[a-z-]+\}\}
 
 const FACTS: [string, string][] = [
   ['School', 'Strake Jesuit College Prep, Houston, Texas, class of 2027'],
-  ['Faith', 'Catholic, and the reason StudyFox is free'],
+  ['Faith', 'Catholic, and the reason StudyFox is open to everyone'],
   ['Running', 'I run cross country and track'],
   ['Fitness', 'I run a lot, lift, and play sports for recreation'],
   ['Apps', 'Co-founder of Better U LLC, which ships apps to the App Store, and president of the SJ App Club'],
@@ -126,11 +126,11 @@ export default function About() {
     <Screen>
       <Stack.Screen options={{ title: 'About' }} />
       <View style={{ paddingHorizontal: 16, gap: 14, paddingTop: 8 }}>
-        <Text style={[type.title2, { color: c.label }]}>Free, because everyone deserves the resources to learn</Text>
-        <Text style={p}>StudyFox gives every high school student free courses for every AP class, AP practice questions, SAT and ACT prep, and flashcards, with no ads, no paywalls, and no limits.</Text>
+        <Text style={[type.title2, { color: c.label }]}>Open to all, because everyone deserves the resources to learn</Text>
+        <Text style={p}>StudyFox gives every high school student courses for every AP class, AP practice questions, SAT and ACT prep, and flashcards, with no paywalls and no limits.</Text>
         <Card style={{ gap: 8 }}>
-          <Text style={[type.title3, { color: c.label }]}>Why it's completely free</Text>
-          <Text style={p}>Where you go to school, or how much your family can spend on tutoring, shouldn't decide how well you can prepare. Every course, practice question, practice test, and flashcard is free for every student, and it's going to stay that way.</Text>
+          <Text style={[type.title3, { color: c.label }]}>Why it's open to everyone</Text>
+          <Text style={p}>Where you go to school, or how much your family can spend on tutoring, shouldn't decide how well you can prepare. Every course, practice question, practice test, and flashcard is open to every student, and it's going to stay that way.</Text>
         </Card>
         <Card style={{ gap: 10, alignItems: 'flex-start' }}>
           <Image source={{ uri: abs('assets/creator.jpg') }} accessibilityLabel={`Portrait of ${CREATOR}`} style={{ width: 120, height: 178, borderRadius: 16 }} />

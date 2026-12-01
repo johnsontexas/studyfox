@@ -151,14 +151,14 @@ export default function Me() {
           <Section header="Your StudyFox number" footer={`Numbers go in the order people sign up, and they never change. When a friend signs up with your link, your number is filled in for them${member.referrals ? `. ${member.referrals} ${member.referrals === 1 ? 'friend has' : 'friends have'} joined with it so far` : ''}.`}>
             <Row icon="users" iconColor={c.tint} title={`Student #${member.no}`} subtitle={`You're the ${ordinal(member.no)} student to join StudyFox`} accessory="none" />
             <Row icon="share" iconColor={c.orange} title="Share Your Link" subtitle={referralUrl(member.no).replace(/^https?:\/\//, '')}
-              onPress={() => Share.share({ message: `I use StudyFox for free AP, SAT, and ACT prep. Join me: ${referralUrl(member.no)}` })} />
+              onPress={() => Share.share({ message: `I use StudyFox for AP, SAT, and ACT prep. Join me: ${referralUrl(member.no)}` })} />
             <Row icon="link" iconColor={c.blue} title="Copy Link" onPress={() => { Clipboard.setStringAsync(referralUrl(member.no)); Alert.alert('Link copied'); }} />
             <SwitchRow title="Show My Name on Top Sharers" subtitle="Your first name, if friends join with your link" value={!!member.show_on_leaderboard}
               onChange={(v) => { setMember({ ...member, show_on_leaderboard: v }); updateMemberProfile(contentClient(), u.name || member.display_name || '', v); }} />
           </Section>
         ) : null}
 
-        <Section header="Study reminders" footer={rem.on ? "One a day at this time, picked from the kinds below. Skipped on days you've already studied." : 'A short daily nudge about what to practice next. Turn it off anytime.'}>
+        <Section header="Notifications" footer={rem.on ? "One reminder a day at this time, skipped on days you've already studied. Announcements are a few a month at most." : 'A short daily nudge about what to practice next, plus a few announcements a month at most.'}>
           <SwitchRow icon="bell" iconColor={c.red} title="Daily Reminder" value={rem.on} onChange={toggleReminders} />
           {rem.on ? (
             <Row icon="clock" iconColor={c.orange} title="Time" accessory="none"
@@ -167,20 +167,17 @@ export default function Me() {
                   onPick={(t) => { setReminders(true, { hour: t.getHours(), minute: t.getMinutes() }).then(() => setRem(getPrefs())); }} />
               )} />
           ) : null}
+          <SwitchRow icon="megaphone" iconColor={c.tint} title="Announcements" value={push} onChange={togglePush} />
         </Section>
         {rem.on ? (
-          <Section header="Remind me about" footer="Tapping a reminder opens that exact thing, like a Rush, a flashcard set, or your next lesson.">
+          <Section header="Remind me about">
             {(Object.keys(KINDS) as Kind[]).map((k) => (
               <SwitchRow key={k} title={KINDS[k][0]} subtitle={KINDS[k][1]} value={rem.kinds[k]} onChange={(v) => setKind(k, v).then(() => setRem(getPrefs()))} />
             ))}
           </Section>
         ) : null}
 
-        <Section footer="New courses, features, and big news from the StudyFox team. A few a month at most.">
-          <SwitchRow icon="megaphone" iconColor={c.tint} title="Announcements" value={push} onChange={togglePush} />
-        </Section>
-
-        <Section header="What you're studying for" footer="These show at the top of Courses, Practice, and AP Practice.">
+        <Section header="What you're studying for" footer="These show at the top of Courses, Practice, and Class Practice.">
           <StudyPicker value={myStudying()} onChange={setStudying} />
         </Section>
 
@@ -226,7 +223,7 @@ export default function Me() {
           </Section>
         ) : null}
 
-        <Section header="StudyFox" footer={`Made by ${CREATOR}. Free for every student: no ads, no paywalls, no limits.`}>
+        <Section header="StudyFox" footer={`Made by ${CREATOR}, a student, for every student.`}>
           <Row icon="share" iconColor={c.orange} title="Share" subtitle="Your streak, your progress, or StudyFox itself"
             onPress={() => menu('What do you want to share?', (SHARE_KINDS as string[][]).map(([k, t]) => ({ title: t, onPress: () => Share.share({ message: shareMessage(k).text }) })))} />
           <Row icon="news" iconColor={c.tint} title="News" onPress={() => router.push('/news')} />

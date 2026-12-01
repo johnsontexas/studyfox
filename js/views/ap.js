@@ -10,6 +10,8 @@ import { L, choiceFeedbackHTML, choiceNoteHTML, tappableChoicesHTML, whatWentWro
 import { choiceNotes } from '../explain.js';
 import { setting } from '../content/settings.js';
 import { classesBar, myStudying } from '../studying.js';
+import { myUnit, setMyUnit, unitBest, unitTestQuestions, scoreUnitTest, saveUnitBest, READY_TEXT, SECONDS_PER_Q } from '../unit-test.js';
+import { HS_BANK } from '../content/hs-bank-ids.js';
 import { HARDEST, HARDEST_ID, apCounts as bankCounts, apQuestions as bankQuestions, apUnits, apDone, pickAP, recordAP, apStats } from '../content/ap-bank.js';
 
 const client = () => (cloudEnabled ? db() : null);
@@ -24,13 +26,14 @@ export const rich = (s) => tex(esc(s).replace(/\\\$/g, '&#36;').replace(/\$([^$]
 const apData = apDone;
 const unitOrder = apUnits;
 
-const apCourses = () => COURSES.filter((c) => c.ap);
+// AP classes plus regular high school classes with a question bank (the hub hides any with no questions).
+const apCourses = () => COURSES.filter((c) => c.ap || HS_BANK.includes(c.id));
 const tone = (s) => `tone-${Math.max(0, SUBJECTS.indexOf(s)) % 10}`;
 
 export function apHubView(root) {
   const st = { q: '', subj: 'All' };
-  root.innerHTML = `<div class="page aph">${classesBar('ap')}<header class="pq-head"><div><h1>AP practice</h1>
-    <p class="muted">Exam-style questions for every AP class, by unit. Every answer explained.</p></div>
+  root.innerHTML = `<div class="page aph">${classesBar('ap')}<header class="pq-head"><div><h1>Class practice</h1>
+    <p class="muted">Practice questions and unit tests for every AP class and core high school class, by unit. Every answer explained.</p></div>
     <div class="row gap wrap"><a class="btn sm" href="#/hardest">${icon('flame')} Hardest questions</a><a class="btn sm" href="#/formulas?s=calc">${icon('integral')} Formula sheets</a></div></header>
     <div id="apGrid"><p class="muted">Loading the question bank...</p></div></div>`;
   apCounts().then((cnt) => {
@@ -44,7 +47,7 @@ export function apHubView(root) {
     const total = list.reduce((a, x) => a + x.n, 0);
     const mineIds = myStudying();
     const subjects = SUBJECTS.filter((sj) => list.some((x) => x.c.subject === sj));
-    const name = (c) => (/^AP /.test(c.title) ? c.title : `AP ${c.title}`);
+    const name = (c) => (!c.ap || /^AP /.test(c.title) ? c.title : `AP ${c.title}`);
     const row = ({ c, n, units }) => {
       const d = doneBy[c.id] || 0, pct = Math.min(100, Math.round((100 * d) / n));
       return `<a class="aph-row ${tone(c.subject)}" href="#/ap/${c.id}">
@@ -64,10 +67,10 @@ export function apHubView(root) {
       root.querySelectorAll('[data-subj]').forEach((b) => b.classList.toggle('on', b.dataset.subj === st.subj));
     };
     el.innerHTML = `<div class="aph-tools">
-        <label class="aph-search">${icon('search')}<input id="aphQ" type="search" placeholder="Search ${list.length} AP classes" aria-label="Search AP classes"></label>
+        <label class="aph-search">${icon('search')}<input id="aphQ" type="search" placeholder="Search ${list.length} classes" aria-label="Search classes"></label>
         <div class="aph-chips">${['All', ...subjects].map((sj) => `<button class="chip" data-subj="${esc(sj)}">${esc(sj)}</button>`).join('')}</div>
       </div>
-      <p class="muted small">${total.toLocaleString()} questions across ${list.length} AP classes.</p>
+      <p class="muted small">${total.toLocaleString()} questions across ${list.length} classes.</p>
       <div id="aphBody"></div>`;
     $('#aphQ', root).addEventListener('input', (e) => { st.q = e.target.value; draw(); });
     el.addEventListener('click', (e) => { const b = e.target.closest('[data-subj]'); if (b) { st.subj = b.dataset.subj; draw(); } });
@@ -80,7 +83,7 @@ export function apCourseView(main, { course: cid }) {
   main.replaceChildren();
   const root = main.appendChild(document.createElement('div'));
   const course = cid === HARDEST_ID ? HARDEST : apCourses().find((c) => c.id === cid);
-  if (!course) { root.innerHTML = `<div class="page narrow"><h1>Course not found</h1><a class="btn" href="#/ap">All AP classes</a></div>`; return; }
+  if (!course) { root.innerHTML = `<div class="page narrow"><h1>Course not found</h1><a class="btn" href="#/ap">All classes</a></div>`; return; }
   const st = { count: 10, mode: 'smart', open: null, qs: [], session: null };
   root.innerHTML = `<div class="page narrow-wide" id="apRoot"><p class="muted">Loading questions...</p></div>`;
   const host = () => $('#apRoot', root);
@@ -89,10 +92,13 @@ export function apCourseView(main, { course: cid }) {
 
   function drawIndex() {
     setLook(null);
-    const units = unitOrder(course, st.qs);
+    const mine = myUnit(cid);
+    const ordered = unitOrder(course, st.qs);
+    // Your unit goes first.
+    const units = ordered.includes(mine) ? [mine, ...ordered.filter((u) => u !== mine)] : ordered;
     const all = stats(st.qs);
     host().innerHTML = `
-      ${course.id === HARDEST_ID ? '' : `<a class="small" href="#/ap">${icon('left')} All AP classes</a>`}
+      ${course.id === HARDEST_ID ? '' : `<a class="small" href="#/ap">${icon('left')} All classes</a>`}
       ${course.id === HARDEST_ID ? `<div class="row between wrap gap"><div><span class="eyebrow">${icon('flame')} Challenge</span><h1>${esc(course.title)}</h1><p class="muted">${all.n} max-difficulty SAT and AP questions, harder than the hardest real exam items. Every one is fair, with a full explanation of each choice. Expect to miss some.</p></div></div>`
       : `<div class="row between wrap gap"><div><h1>${esc(course.title)}</h1><p class="muted">${all.n} questions in ${units.length} units. Pick a unit, or narrow it to one concept.</p></div>
         <a class="btn ghost sm" href="#/learn/${course.id}">${icon('book')} Lessons</a></div>`}
@@ -102,6 +108,7 @@ export function apCourseView(main, { course: cid }) {
         <div><span class="bp-num">${all.did - all.right}</span><span class="bp-label">missed, worth a retry</span></div>
         <div class="bp-bar"><div class="bar"><i style="width:${all.n ? (100 * all.did) / all.n : 0}%"></i></div></div>
       </div>
+      ${course.id === HARDEST_ID ? '' : myUnitHTML(units)}
       <h2 class="pq-h">Start fast</h2>
       <div class="pq-quick">${[
         ['mix', 'shuffle', 'Quick 10', 'Mixed from every unit, new first'],
@@ -119,14 +126,101 @@ export function apCourseView(main, { course: cid }) {
         const concepts = [...new Set(pool.map((q) => q.concept).filter(Boolean))];
         const open = st.open === u;
         return `<div class="card ap-unit${open ? ' open' : ''}">
-          <div class="row between gap wrap"><button class="link ap-unit-name" data-open="${i}"><b>${esc(u)}</b><span class="muted small"> ${s.did}/${s.n} done${s.did ? `, ${Math.round((100 * s.right) / s.did)}% right` : ''}</span></button>
-          <button class="btn sm primary" data-start="${i}">Practice</button></div>
+          <div class="row between gap wrap"><button class="link ap-unit-name" data-open="${i}"><b>${esc(u)}</b>${myUnit(cid) === u ? ' <span class="tag mu-tag">Your unit</span>' : ''}<span class="muted small"> ${s.did}/${s.n} done${s.did ? `, ${Math.round((100 * s.right) / s.did)}% right` : ''}${unitBest(cid, u) ? ` · test best ${unitBest(cid, u).pct}%` : ''}</span></button>
+          <span class="row gap">${course.id === HARDEST_ID ? '' : `<button class="btn sm ghost" data-utest="${i}">Unit test</button>`}<button class="btn sm primary" data-start="${i}">Practice</button></span></div>
           <div class="bar thin"><i class="good" style="width:${s.n ? (100 * s.did) / s.n : 0}%"></i></div>
           ${open && concepts.length ? `<div class="ap-concepts">${concepts.map((c) => { const cs = stats(pool.filter((q) => q.concept === c)); return `<button class="chip" data-concept="${i}|${esc(c)}">${esc(c)} <span class="muted">${cs.did}/${cs.n}</span></button>`; }).join('')}</div>`
             : concepts.length ? `<button class="link sm" data-open="${i}">${concepts.length} concepts ${icon('down')}</button>` : ''}
         </div>`;
       }).join('')}</div>`;
     host()._units = units;
+  }
+
+  // Lesson for a unit: questions are tagged with the lesson title.
+  const lessonFor = (u) => course.lessons.find((l) => l.title === u);
+
+  function myUnitHTML(units) {
+    const u = myUnit(cid);
+    const pick = `<label class="mu-pick"><span>My class is on</span><select id="muSel" aria-label="The unit your class is on"><option value="">Pick a unit</option>${units.map((x) => `<option${x === u ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select></label>`;
+    if (!u || !units.includes(u)) return `<div class="card mu-card empty">${icon('target')}<div class="grow"><b>What unit is your class on?</b><p class="muted small">Pick it and this page puts that unit first, with a unit test to check if you're ready.</p></div>${pick}</div>`;
+    const pool = st.qs.filter((q) => q.unit === u), s = stats(pool), best = unitBest(cid, u), l = lessonFor(u);
+    const n = Math.min(15, pool.length);
+    return `<div class="card mu-card">
+      <div class="row between wrap gap"><div><span class="eyebrow">${icon('target')} Your unit</span><h2 class="mu-title">${esc(u)}</h2>
+        <p class="muted small">${s.did}/${s.n} questions done${s.did ? ` · ${Math.round((100 * s.right) / s.did)}% right` : ''}${best ? ` · unit test best ${best.pct}%` : ''}</p></div>${pick}</div>
+      <div class="row gap wrap"><button class="btn primary" data-utest="${units.indexOf(u)}">${icon('timer')} Take a unit test <span class="muted-on">${n} questions · ${Math.round((n * SECONDS_PER_Q) / 60)} min</span></button>
+        <button class="btn" data-start="${units.indexOf(u)}">Practice this unit</button>
+        ${l ? `<a class="btn ghost" href="#/learn/${cid}/${l.id}">${icon('book')} Review the lesson</a>` : ''}</div>
+    </div>`;
+  }
+
+  // Unit test: timed, no feedback until the end, then a concept breakdown.
+  function startTest(u) {
+    const pool = st.qs.filter((q) => q.unit === u);
+    const qs = unitTestQuestions(pool);
+    if (!qs.length) return toast('No questions here yet.');
+    st.session = null;
+    st.test = { unit: u, qs, ans: Array(qs.length).fill(null), i: 0, end: Date.now() + qs.length * SECONDS_PER_Q * 1000 };
+    st.look = lookOnByDefault(); setLook(st.look ? lookStyle('AP') : null);
+    drawTest();
+    clearInterval(st.tick);
+    st.tick = setInterval(() => {
+      const el = $('#utClock', root);
+      if (!st.test || !el) return clearInterval(st.tick);
+      const left = Math.max(0, st.test.end - Date.now());
+      el.textContent = clock(left);
+      el.classList.toggle('low', left < 60000);
+      if (!left) finishTest();
+    }, 1000);
+  }
+  const clock = (ms) => { const t = Math.ceil(ms / 1000); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; };
+
+  function drawTest() {
+    const t = st.test, q = t.qs[t.i], answered = t.ans.filter((a) => a != null).length;
+    host().innerHTML = `
+      <div class="row between wrap gap"><button class="link sm" id="utQuit">${icon('left')} Leave test</button><span class="row gap"><span class="muted small">Unit test · ${esc(t.unit)}</span><span class="ut-clock" id="utClock">${clock(t.end - Date.now())}</span></span></div>
+      <div class="ut-dots" aria-label="Questions">${t.qs.map((_, i) => `<button class="ut-dot${i === t.i ? ' on' : ''}${t.ans[i] != null ? ' done' : ''}" data-ugo="${i}" aria-label="Question ${i + 1}${t.ans[i] != null ? ', answered' : ''}">${i + 1}</button>`).join('')}</div>
+      <div class="card ap-q">
+        <div class="row gap wrap small muted"><span>Question ${t.i + 1} of ${t.qs.length}</span>${q.concept ? `<span class="tag subtle">${esc(q.concept)}</span>` : ''}</div>
+        <div class="stem">${rich(q.stem)}</div>
+        <ol class="choices">${q.choices.map((c, i) => `<li class="${t.ans[t.i] === i ? 'sel' : ''}"><button class="choice" data-uans="${i}" aria-pressed="${t.ans[t.i] === i}"><span class="letter">${L(i)}</span><span class="ctext">${rich(c)}</span></button></li>`).join('')}</ol>
+        <div class="row between wrap gap"><button class="btn ghost" id="utPrev" ${t.i ? '' : 'disabled'}>${icon('left')} Back</button>
+          <span class="muted small">${answered} of ${t.qs.length} answered</span>
+          ${t.i + 1 < t.qs.length ? `<button class="btn primary" id="utNext">Next ${icon('right')}</button>` : `<button class="btn primary" id="utDone">Finish test</button>`}</div>
+      </div>`;
+  }
+
+  function finishTest() {
+    const t = st.test;
+    if (!t) return;
+    const blanks = t.ans.filter((a) => a == null).length;
+    if (Date.now() < t.end && blanks && !confirm(`${blanks} question${blanks === 1 ? ' is' : 's are'} blank. Finish anyway?`)) return;
+    clearInterval(st.tick);
+    st.test = null; setLook(null);
+    t.qs.forEach((q, i) => recordAP(cid, q, t.ans[i] === q.answer));
+    const r = scoreUnitTest(t.qs, t.ans);
+    saveUnitBest(cid, t.unit, r.pct);
+    store.save();
+    const l = lessonFor(t.unit), units = host()._units || [];
+    host().innerHTML = `<div class="card center stack ut-result ${r.ready}">
+        <div class="big-emoji">${sticker(r.ready === 'ready' ? 'trophy' : 'target')}</div>
+        <p class="eyebrow">Unit test · ${esc(t.unit)}</p>
+        <h1>${r.right} of ${r.n} right · ${r.pct}%</h1>
+        <p><b>${READY_TEXT[r.ready]}</b></p>
+        <div class="row gap center wrap"><button class="btn primary" data-utest="${units.indexOf(t.unit)}">Take another</button>${l ? `<a class="btn" href="#/learn/${cid}/${l.id}">${icon('book')} Review the lesson</a>` : ''}<button class="btn ghost" id="apBack">Back to units</button></div>
+      </div>
+      <h2 class="h3">By concept</h2>
+      <div class="card stack ut-concepts">${r.concepts.map((c) => `<div class="ut-con">
+          <div class="row between gap"><b>${esc(c.concept)}</b><span class="small">${c.right}/${c.n}</span></div>
+          <div class="bar thin"><i class="${c.pct >= 80 ? 'good' : c.pct >= 60 ? 'mid' : 'low'}" style="width:${Math.max(4, c.pct)}%"></i></div>
+          ${c.pct < 80 ? `<button class="link sm" data-concept="${units.indexOf(t.unit)}|${esc(c.concept)}">Practice ${esc(c.concept)} ${icon('right')}</button>` : ''}
+        </div>`).join('')}</div>
+      <h2 class="h3">Every question</h2>
+      <div class="stack">${t.qs.map((q, i) => `<details class="card"><summary>${t.ans[i] === q.answer ? icon('check') : icon('x')} <b>${i + 1}. ${esc(q.concept || q.unit)}</b>${t.ans[i] == null ? ' <span class="muted small">(blank)</span>' : ''}</summary>
+        <div class="stem">${rich(q.stem)}</div>${tappableChoicesHTML(q, t.ans[i] ?? q.answer, rich)}
+        ${t.ans[i] != null && t.ans[i] !== q.answer ? choiceFeedbackHTML(q, t.ans[i], rich, { open: true }) : ''}
+        ${q.expl ? `<div class="expl"><b>Explanation.</b> ${rich(q.expl)}</div>` : ''}${stepsHTML(q)}</details>`).join('')}</div>`;
+    scrollTo(0, 0);
   }
 
   function start(pool, title) {
@@ -206,6 +300,19 @@ export function apCourseView(main, { course: cid }) {
 
   root.addEventListener('click', (e) => {
     if (e.target.closest('[data-act="look"]')) { st.look = !st.look; setLook(st.look ? lookStyle('AP') : null); return drawQ(); }
+    const ut = e.target.closest('[data-utest]');
+    if (ut) { const u = (host()?._units || [])[+ut.dataset.utest]; if (u) startTest(u); return; }
+    if (st.test) {
+      const a = e.target.closest('[data-uans]'), go = e.target.closest('[data-ugo]');
+      if (a) { st.test.ans[st.test.i] = +a.dataset.uans; return drawTest(); }
+      if (go) { st.test.i = +go.dataset.ugo; return drawTest(); }
+      if (e.target.closest('#utPrev')) { st.test.i--; return drawTest(); }
+      if (e.target.closest('#utNext')) { st.test.i++; return drawTest(); }
+      if (e.target.closest('#utDone')) return finishTest();
+      if (e.target.closest('#utQuit')) { if (confirm('Leave the test? Your answers won\'t be saved.')) { clearInterval(st.tick); st.test = null; setLook(null); drawIndex(); } return; }
+      if (e.target.closest('[data-act="look"]')) { st.look = !st.look; setLook(st.look ? lookStyle('AP') : null); return drawTest(); }
+      return;
+    }
     if (e.target.closest('#apHint')) { st.session.hint = true; return drawQ(); }
     const pk = e.target.closest('[data-apeek]');
     if (pk) { const i = +pk.dataset.apeek; st.session.peek = st.session.peek === i ? null : i; return drawQ(); }
@@ -239,7 +346,19 @@ export function apCourseView(main, { course: cid }) {
     if (t.id === 'apAgain') return start(st.lastPool, st.lastTitle);
     if (t.id === 'apQuit' || t.id === 'apBack') { st.session = null; return drawIndex(); }
   });
+  root.addEventListener('change', (e) => {
+    if (e.target.id !== 'muSel') return;
+    setMyUnit(cid, e.target.value);
+    drawIndex();
+  });
   const onKey = (e) => {
+    if (st.test && !e.target.matches?.('input,textarea,select') && !e.metaKey && !e.ctrlKey) {
+      const i = 'abcde'.indexOf(e.key.toLowerCase());
+      if (i >= 0 && i < st.test.qs[st.test.i].choices.length) { st.test.ans[st.test.i] = i; drawTest(); }
+      else if (e.key === 'ArrowRight' && st.test.i + 1 < st.test.qs.length) { st.test.i++; drawTest(); }
+      else if (e.key === 'ArrowLeft' && st.test.i) { st.test.i--; drawTest(); }
+      return;
+    }
     if (!st.session || e.target.matches('input,textarea') || e.metaKey || e.ctrlKey) return;
     const s = st.session;
     if (s.picked == null) { const i = 'abcde'.indexOf(e.key.toLowerCase()); if (i >= 0 && i < s.qs[s.i].choices.length) pick(i); }
@@ -250,8 +369,8 @@ export function apCourseView(main, { course: cid }) {
   apQuestions(cid).then((qs) => {
     st.qs = qs;
     if (!host()) return;
-    if (!qs.length) host().innerHTML = `<a class="small" href="#/ap">${icon('left')} All AP classes</a><h1>${esc(course.title)}</h1><div class="card empty-note"><p class="muted">No questions for this class yet.</p></div>`;
+    if (!qs.length) host().innerHTML = `<a class="small" href="#/ap">${icon('left')} All classes</a><h1>${esc(course.title)}</h1><div class="card empty-note"><p class="muted">No questions for this class yet.</p></div>`;
     else drawIndex();
   });
-  return () => removeEventListener('keydown', onKey);
+  return () => { removeEventListener('keydown', onKey); clearInterval(st.tick); };
 }

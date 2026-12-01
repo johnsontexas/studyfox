@@ -12,13 +12,13 @@ Files in this folder:
 Upload the screenshots in file-name order:
 
 1. Today: "Study for every class." (the whole app at a glance)
-2. Flashcard set: "Make flashcards in seconds."
-3. SAT question: "Get ready for the SAT."
-4. AP Biology course: "49 classes. Every AP subject."
-5. Lessons: "Short lessons that make it click."
-6. Swipe study: "Swipe what you know."
-7. SAT & ACT: "4,000+ practice questions."
-8. Learn mode: "Quizzes you until it sticks."
+2. Your fox: "Make the fox yours." (avatar hats, shirts, glasses, and unlocks)
+3. Flashcard set: "Make flashcards in seconds."
+4. SAT question: "Get ready for the SAT."
+5. AP Biology course: "49 classes. Every AP subject."
+6. Lessons: "Short lessons that make it click."
+7. Swipe study: "Swipe what you know."
+8. SAT & ACT: "4,000+ practice questions."
 9. Speed Rush: "How many SAT questions in 2 minutes?"
 10. Progress: "Know exactly what to work on."
 
@@ -70,14 +70,14 @@ These follow Apple's creative asset rules: no transparency, a 4+ age rating, sho
 ### Promotional text (170 max, can be changed anytime without review)
 
 ```
-Courses for 49 classes including every AP subject, a flashcard maker with no limits, and 4,000+ SAT and ACT practice questions. No ads.
+Courses for 49 classes including every AP subject, a flashcard maker with no limits, and 4,000+ SAT and ACT practice questions.
 ```
 (135)
 
 ### Description (4000 max)
 
 ```
-StudyFox is a study app for every class you take. Short lessons for 49 courses, including every AP subject. A flashcard maker with no limits. SAT and ACT practice with every answer explained. All in one app, with no ads.
+StudyFox is a study app for every class you take. Short lessons for 49 courses, including every AP subject. A flashcard maker with no limits. SAT and ACT practice with every answer explained. All in one app.
 
 COURSES FOR EVERY CLASS
 • 49 courses and 300+ short lessons, each with a quick check at the end
@@ -111,7 +111,7 @@ KEEP YOUR STREAK GOING
 • Sign in with Apple or Google to sync your progress with studyfox.org, where you can also take full-length timed practice tests
 • Light and dark mode
 
-Made for every student. No ads, no limits.
+Made for every student.
 
 StudyFox is for students 13 and older.
 
@@ -160,7 +160,7 @@ Words already in the name and subtitle (StudyFox, courses, flashcards, every, AP
 **Notes for the reviewer** (paste this):
 
 ```
-StudyFox is a study app for high school students: short lessons for 49 courses (including every AP class), a flashcard maker with Learn, Test, and Match modes, and SAT/ACT practice questions with explanations. There are no purchases, ads, or subscriptions.
+StudyFox is a study app for high school students: short lessons for 49 courses (including every AP class), a flashcard maker with Learn, Test, and Match modes, and SAT/ACT practice questions with explanations. There are no purchases or subscriptions.
 
 Signing in: use the demo account above, or Sign in with Apple. New accounts answer a short onboarding form; the date of birth must be 13 or older because the app is for ages 13+.
 

@@ -11,7 +11,7 @@ export default function APHub() {
   const { counts, loading, load } = useAPCounts();
   return (
     <Screen refreshControl={<RefreshControl refreshing={loading} onRefresh={load} />}>
-      <Stack.Screen options={{ title: 'AP Practice' }} />
+      <Stack.Screen options={{ title: 'Class Practice' }} />
       <ClassesBar where="ap" />
       <APList counts={counts} />
     </Screen>

@@ -30,14 +30,12 @@ for (const m of shared.matchAll(/import \* as (\w+) from '([^']+\.js)'/g)) {
   }
 }
 
-// Every course icon must exist on the website (js/icons.js) and be mapped to an SF Symbol in the app.
+// Every course icon must exist on the website (js/icons.js); the app draws the same SVGs (components/Icon.tsx).
 const { icon } = await import(pathToFileURL(resolve(here, '../../js/icons.js')).href);
 const { COURSES } = await import(pathToFileURL(resolve(here, '../../js/content/courses.js')).href);
-const iconSrc = readFileSync(resolve(here, '../src/components/Icon.tsx'), 'utf8');
 const empty = icon('__none__');
 for (const c of COURSES) {
   if (icon(c.icon) === empty) fail(`course "${c.id}" uses icon "${c.icon}", which js/icons.js doesn't have`);
-  if (!new RegExp(`\\b${c.icon}: \\[`).test(iconSrc)) fail(`course "${c.id}" uses icon "${c.icon}"; add it to the MAP in mobile/src/components/Icon.tsx`);
 }
 
 // The app draws math natively with MathJax. Every expression in courses, the question bank, and the

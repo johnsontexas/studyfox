@@ -48,7 +48,7 @@ export default function SetScreen() {
       <Screen>
         <View style={{ paddingHorizontal: 20, paddingTop: 8 }}>
           <Text style={[type.title2, { color: c.label }]}>{s.title}</Text>
-          <Text style={[type.subhead, { color: c.label2, marginTop: 4 }]}>{s.cards.length} terms · {m} mastered{s.builtin ? ' · Free study set' : ''}</Text>
+          <Text style={[type.subhead, { color: c.label2, marginTop: 4 }]}>{s.cards.length} terms · {m} mastered{s.builtin ? ' · StudyFox set' : ''}</Text>
         </View>
 
         <FlatList

@@ -5,7 +5,7 @@ import { Pressable, RefreshControl, View } from 'react-native';
 import { Text } from '../../../../../components/AppText';
 import APList, { rushAP, useAPCounts } from '../../../../../components/APList';
 import { myStudying } from '../../../../../components/StudyPicker';
-import { Bar, cardStyle, Icon, Row, Screen, Section, Segmented, tap } from '../../../../../components/ui';
+import { Bar, cardStyle, IconTile, Row, Screen, Section, Segmented, tap } from '../../../../../components/ui';
 import { mistakes, quickSet, setSession, skillSet, type Q } from '../../../../../lib/questions';
 import { bank, getCourse, SECTIONS, store } from '../../../../../lib/shared';
 import { useStore } from '../../../../../lib/store-hooks';
@@ -51,13 +51,13 @@ export default function Practice() {
           { icon: 'shuffle', label: `Quick ${count}`, sub: 'Mixed, new first', color: c.orange, onPress: () => go(`${focus} mixed`, 'mixed', quickSet(focus, null, count)) },
           d.inProgress?.kind === 'exam'
             ? { icon: 'pause', label: 'Resume test', sub: d.inProgress.title, color: c.blue, onPress: () => router.push('/exam') }
-            : { icon: 'test2', label: 'Practice test', sub: 'Timed and scored', color: c.blue, onPress: () => router.push('/practice/exams') },
+            : { icon: 'test2', label: 'Full test', sub: 'Timed and scored', color: c.blue, onPress: () => router.push('/practice/exams') },
         ]} />
         <QuickStart tiles={[
           { icon: 'flame', label: 'Hard 10', sub: 'Only the toughest ones', color: c.red, onPress: () => go(`${focus} hard set`, 'mixed', quickSet(focus, null, 10, 'new', 3)) },
           { icon: 'target', label: 'Retry missed', sub: miss ? `${miss} to get right` : 'Nothing missed yet', color: c.purple, onPress: () => (miss ? go(`${focus} missed retry`, 'mixed', quickSet(focus, null, 10, 'miss')) : router.push('/practice/mistakes')) },
         ]} />
-        <View style={{ marginHorizontal: 16, marginTop: 14 }}>
+        <View style={{ marginHorizontal: 20, marginTop: 6 }}>
           <View style={{ marginTop: 14, gap: 6 }}>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
               <Text style={[type.subhead, { color: c.label2 }]}>{focus} question bank</Text>
@@ -67,17 +67,12 @@ export default function Practice() {
           </View>
         </View>
 
-        <Section header="Practice tests" footer={`Numbered full-length ${focus} tests, one-subject half tests, and section tests. Timed and scored.`}>
-          {d.inProgress?.kind === 'exam' ? <Row icon="pause" iconColor={c.orange} title={`Resume ${d.inProgress.title}`} subtitle="Test in progress" onPress={() => router.push('/exam')} /> : null}
-          <Row icon="test2" iconColor={c.blue} title="Practice Tests" subtitle={focus === 'SAT' ? 'SAT Practice Tests 1 to 10, half tests, and more' : 'ACT Practice Tests 1 to 8, half tests, and more'} onPress={() => router.push('/practice/exams')} />
-        </Section>
-
-        <Section header={`${focus} Rush`} footer="Beat the clock, survive, or sprint. Streaks multiply your points, and bests sync with studyfox.org.">
+        <Section header={`${focus} Rush`}>
           {Object.entries(secs).map(([k, name]) => <Row key={k} icon="bolt" iconColor={c.tint} title={`${name} Rush`} onPress={() => router.push({ pathname: '/speed', params: { test: focus, section: k, go: '1' } })} />)}
           <Row icon="timer" iconColor={c.orange} title="Choose Mode and Length" onPress={() => router.push({ pathname: '/speed', params: { test: focus } })} />
         </Section>
 
-        <Section header="Quick sets" footer="New questions first, spread across every skill. Each one has a worked explanation.">
+        <Section header="Quick sets">
           <View style={{ padding: 12, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
             <Text style={[type.body, { color: c.label }]}>Questions</Text>
             <Segmented style={{ flex: 1 }} options={[[5, '5'], [10, '10'], [20, '20']]} value={count} onChange={setCount} />
@@ -98,7 +93,7 @@ export default function Practice() {
         </Section>
 
         {weak.length ? (
-          <Section header="Focus next" footer="Your lowest-scoring skills with at least 3 answers.">
+          <Section header="Focus next">
             {weak.map((w) => <Row key={w.sec + w.skill} title={w.skill} subtitle={`${w.p}% of ${w.t} right`} value="Drill" onPress={() => go(`${w.skill} drill`, w.sec, skillSet(focus, w.sec, { skills: [w.skill] }, 10))} />)}
           </Section>
         ) : null}
@@ -123,7 +118,7 @@ function QuickStart({ tiles }: { tiles: Tile[] }) {
       {tiles.map((t) => (
         <Pressable key={t.label} accessibilityRole="button" accessibilityLabel={`${t.label}. ${t.sub}`} onPress={() => { tap(); t.onPress(); }}
           style={({ pressed }) => [cardStyle(c, 16), { flex: 1, padding: 12, gap: 6, minHeight: 104, opacity: pressed ? 0.75 : 1, transform: [{ scale: pressed ? 0.97 : 1 }] }]}>
-          <View style={{ width: 34, height: 34, borderRadius: 10, alignItems: 'center', justifyContent: 'center', backgroundColor: t.color }}><Icon name={t.icon} size={18} color="#fff" /></View>
+          <IconTile name={t.icon} color={t.color} size={34} />
           <Text numberOfLines={1} style={{ fontFamily: fonts.sansBold, fontSize: 16, color: c.label }}>{t.label}</Text>
           <Text numberOfLines={2} style={[type.caption, { color: c.label2 }]}>{t.sub}</Text>
         </Pressable>

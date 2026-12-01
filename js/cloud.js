@@ -116,7 +116,9 @@ export async function deleteAccount() {
   if (error) throw new Error(error.message);
 }
 
+let lastPull = 0;
 async function pull(user) {
+  lastPull = Date.now();
   const { data, error } = await sb.from('progress').select('data').eq('user_id', user.id).maybeSingle();
   if (error) { console.warn(error); setTimeout(() => { if (store.user()?.id === user.id) pull(user); }, 30000); return; }
   store.mergeIn(data?.data || null);
@@ -181,5 +183,11 @@ export function initCloud() {
   })();
   // Debounced push 20s after the last local save (keeps database writes low); flush when the tab is hidden.
   store.onSave(() => { clearTimeout(pushTimer); pushTimer = setTimeout(push, 20000); });
-  addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { clearTimeout(pushTimer); push(); } });
+  // Coming back to a tab left open: pull again (at most once a minute) so changes from the app or another device show up
+  // instead of this tab's older copy being uploaded over them.
+  addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') { clearTimeout(pushTimer); push(); return; }
+    const u = store.user();
+    if (u?.cloud && pulledFor === u.id && Date.now() - lastPull > 60000) pull(u);
+  });
 }
