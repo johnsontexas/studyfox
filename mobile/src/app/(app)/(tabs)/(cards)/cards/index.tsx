@@ -48,7 +48,7 @@ export default function Cards() {
             </View>
           </Empty>
         ) : null}
-        {built.length ? <Section header="Free study sets" footer="Make an editable copy of any free set from its page.">{built.map(row)}</Section> : null}
+        {built.length ? <Section header="StudyFox sets" footer="Open any set to make your own editable copy.">{built.map(row)}</Section> : null}
         {q && !mine.length && !built.length ? <Empty icon="search" title="No results" body={`No sets match "${q}".`} /> : null}
       </Screen>
     </>

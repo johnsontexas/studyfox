@@ -67,9 +67,9 @@ export default function Login() {
           </View>
           {/* Same bold lowercase headline as the website's home page (js/views/home.js). */}
           <Text style={{ marginTop: 22, fontSize: 56, lineHeight: 52, fontWeight: '800', letterSpacing: -2.6, color: c.label }}>
-            study every{'\n'}class. <Text style={{ color: c.tint }}>free.</Text>
+            study every{'\n'}class. <Text style={{ color: c.tint }}>smarter.</Text>
           </Text>
-          <Text style={[type.body, { color: c.label2, marginTop: 6 }]}>Courses for every AP class, flashcards, and SAT and ACT practice. Built by a student, for students. No ads, ever.</Text>
+          <Text style={[type.body, { color: c.label2, marginTop: 6 }]}>Courses for every AP class, flashcards, and SAT and ACT practice. Built by a student, for students.</Text>
           {students > 0 ? (
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
               <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: c.tintSoft, alignItems: 'center', justifyContent: 'center' }}>
@@ -79,7 +79,7 @@ export default function Login() {
             </View>
           ) : null}
           <Text style={[type.subhead, { color: c.label2, fontWeight: '600', paddingVertical: 12, marginTop: 4, borderTopWidth: 1, borderBottomWidth: 1, borderColor: c.line }]}>
-            {COURSES.length} courses  ·  {lessonCount()} lessons  ·  25+ languages  ·  free for everyone
+            {COURSES.length} courses  ·  {lessonCount()} lessons  ·  25+ languages
           </Text>
         </View>
 

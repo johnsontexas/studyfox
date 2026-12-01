@@ -29,6 +29,8 @@ export { socials, SOCIAL_PLATFORMS } from '../../../js/content/socials.js';
 export { SHARE_KINDS, shareMessage } from '../../../js/share-text.js';
 export { formulasView } from '../../../js/views/formulas.js';
 export { DESMOS_KEY } from '../../../js/tools.js';
+export { HS_BANK } from '../../../js/content/hs-bank-ids.js';
+export { myUnit, setMyUnit, unitBest, unitTestQuestions, scoreUnitTest, saveUnitBest, READY_TEXT, SECONDS_PER_Q, UNIT_TEST_SIZE } from '../../../js/unit-test.js';
 export { apCounts, apQuestions, apUnits, apDone, pickAP, recordAP, apStats, HARDEST, HARDEST_ID } from '../../../js/content/ap-bank.js';
 
 export const COURSES = content.COURSES as unknown as Course[];

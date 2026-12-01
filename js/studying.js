@@ -5,11 +5,13 @@ import { icon, courseIcon } from './icons.js';
 import { store } from './store.js';
 import { COURSES } from './content/courses.js';
 import { modal } from './tools.js';
+import { HS_BANK } from './content/hs-bank-ids.js';
 
 export const studyOptions = () => [
   { id: 'SAT', label: 'SAT', icon: 'sat', kind: 'test' },
   { id: 'ACT', label: 'ACT', icon: 'act', kind: 'test' },
   ...COURSES.filter((c) => c.ap).map((c) => ({ id: c.id, label: c.title, icon: courseIcon(c), kind: 'ap' })),
+  ...COURSES.filter((c) => HS_BANK.includes(c.id)).map((c) => ({ id: c.id, label: c.title, icon: courseIcon(c), kind: 'class' })),
 ];
 const byId = (id) => studyOptions().find((o) => o.id === id);
 
@@ -29,7 +31,7 @@ export function studyPicker(el, ids, onChange) {
   let sel = [...ids], q = '';
   el.classList.add('study-picker');
   el.innerHTML = `<div class="sp-chips"></div>
-    <label class="sp-search">${icon('search')}<input type="search" placeholder="Search SAT, ACT, or an AP class" aria-label="Search tests and AP classes" autocomplete="off"></label>
+    <label class="sp-search">${icon('search')}<input type="search" placeholder="Search SAT, ACT, or a class" aria-label="Search tests and classes" autocomplete="off"></label>
     <ul class="sp-results" role="listbox"></ul>`;
   const chips = el.querySelector('.sp-chips'), input = el.querySelector('input'), list = el.querySelector('.sp-results');
   const matches = () => {
@@ -59,7 +61,7 @@ export function studyPicker(el, ids, onChange) {
 /** Opens the picker in a dialog and re-renders the page when saved. */
 export function editStudying() {
   let next = myStudying();
-  const m = modal(`<p class="muted">Pick the tests and AP classes you're studying for. They'll show at the top of Courses, AP Practice, SAT &amp; ACT, and your dashboard.</p>
+  const m = modal(`<p class="muted">Pick the tests and classes you're studying for. They'll show at the top of Courses, Class Practice, SAT &amp; ACT, and your dashboard.</p>
     <div id="spEdit"></div>
     <div class="row end gap"><button class="btn ghost" data-close>Cancel</button><button class="btn primary" id="spSave">Save</button></div>`, { title: 'What are you studying for?' });
   studyPicker(m.el.querySelector('#spEdit'), next, (ids) => { next = ids; });

@@ -17,7 +17,8 @@ export const apQ = (r: APRow): Q & { ap: APRow } => ({
   type: 'mc', passage: '', figure: '', stem: html(r.stem), choices: r.choices.map(html), answer: r.answer, expl: html(r.expl), ap: r,
 });
 
-export type APSession = { cid: string; title: string; rows: APRow[] };
+// test: a timed unit test (no answers shown until the end). pool: the whole unit, for concept practice after.
+export type APSession = { cid: string; title: string; rows: APRow[]; test?: { unit: string; pool: APRow[] } };
 let pending: APSession | null = null;
 export const setAPSession = (s: APSession) => { pending = s; };
 export const takeAPSession = () => pending;

@@ -4,17 +4,18 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 import { Text } from './AppText';
-import { COURSES, courseIcon, store } from '../lib/shared';
+import { COURSES, courseIcon, HS_BANK, store } from '../lib/shared';
 import { useStore } from '../lib/store-hooks';
 import { type, useColors } from '../lib/theme';
 import Icon from './Icon';
 import { Row, SearchField } from './ui';
 
-type Opt = { id: string; label: string; icon: string; kind: 'test' | 'ap' };
+type Opt = { id: string; label: string; icon: string; kind: 'test' | 'ap' | 'class' };
 export const studyOptions = (): Opt[] => [
   { id: 'SAT', label: 'SAT', icon: 'sat', kind: 'test' },
   { id: 'ACT', label: 'ACT', icon: 'act', kind: 'test' },
   ...COURSES.filter((c) => c.ap).map((c) => ({ id: c.id, label: c.title, icon: courseIcon(c), kind: 'ap' as const })),
+  ...COURSES.filter((c) => HS_BANK.includes(c.id)).map((c) => ({ id: c.id, label: c.title, icon: courseIcon(c), kind: 'class' as const })),
 ];
 const byId = (id: string) => studyOptions().find((o) => o.id === id);
 

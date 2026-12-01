@@ -1,5 +1,5 @@
 // Page atmosphere for the main tabs: the website's forest glow at the top, with a few small StudyFox
-// shapes (leaves, fox-ear triangles, sparkles, rings, an amber squiggle) drifting slowly behind it.
+// shapes (a leaf, a sparkle, an amber squiggle) drifting slowly behind it. Kept to a few so pages stay calm.
 // Shapes stay still when Reduce Motion is on.
 import { LinearGradient } from 'expo-linear-gradient';
 import { memo, useEffect } from 'react';
@@ -26,12 +26,7 @@ type Spec = { kind: Kind; x: number; y: number; size: number; color: 'amber' | '
 const SPECS: Spec[] = [
   { kind: 'leaf', x: 0.78, y: 18, size: 34, color: 'brand', rot: 20, dx: 8, dy: 10, dur: 7000, delay: 0 },
   { kind: 'spark', x: 0.9, y: 120, size: 18, color: 'amber', rot: 0, dx: -6, dy: 8, dur: 5200, delay: 400 },
-  { kind: 'ear', x: 0.62, y: 70, size: 16, color: 'flame', rot: -14, dx: 6, dy: -8, dur: 6100, delay: 900 },
-  { kind: 'ring', x: 0.05, y: 200, size: 22, color: 'mint', rot: 0, dx: 10, dy: 6, dur: 8000, delay: 200 },
   { kind: 'squiggle', x: 0.44, y: 6, size: 40, color: 'amber', rot: -8, dx: -10, dy: 6, dur: 9000, delay: 600 },
-  { kind: 'dot', x: 0.28, y: 150, size: 8, color: 'cream', rot: 0, dx: 6, dy: -10, dur: 5600, delay: 1200 },
-  { kind: 'leaf', x: 0.92, y: 300, size: 22, color: 'mint', rot: 140, dx: -8, dy: 10, dur: 7600, delay: 300 },
-  { kind: 'spark', x: 0.12, y: 60, size: 12, color: 'cream', rot: 0, dx: 4, dy: 6, dur: 4800, delay: 1500 },
 ];
 
 const Drifter = memo(function Drifter({ spec, color, width, still }: { spec: Spec; color: string; width: number; still: boolean }) {

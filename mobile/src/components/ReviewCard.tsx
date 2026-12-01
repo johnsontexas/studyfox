@@ -13,7 +13,7 @@ export default function ReviewCard() {
     <Card style={{ marginHorizontal: 16, gap: 10 }}>
       <Text style={[type.headline, { color: c.label }]}>Review StudyFox</Text>
       <Text style={[type.subhead, { color: c.label2 }]}>Tell other students what you honestly think. Reviews are on Trustpilot, an independent site, so StudyFox can't edit or remove them.</Text>
-      <Button title="Write a Review on Trustpilot" onPress={() => openWeb(REVIEW_URL)} />
+      <Button title="Write a Review on Trustpilot" kind="tinted" size="medium" icon="star" onPress={() => openWeb(REVIEW_URL)} />
       <Pressable accessibilityRole="link" onPress={() => openWeb(SUPPORT_FORM_URL)}>
         <Text style={[type.subhead, { color: c.tint }]}>Found a bug or have an idea? Send it with the suggestion and bug form.</Text>
       </Pressable>

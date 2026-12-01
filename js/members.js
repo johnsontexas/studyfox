@@ -91,6 +91,7 @@ export const myAvatar = () => cleanAvatar(store.data().settings.avatar, store.us
 export async function saveAvatar(client, a) {
   const s = store.data().settings;
   s.avatar = cleanAvatar(a);
+  s.avatarAt = Date.now(); // so syncing keeps the newest fox from any device (store.js merge)
   store.save();
   const sb = await client;
   if (!sb || !store.user()?.cloud) return;

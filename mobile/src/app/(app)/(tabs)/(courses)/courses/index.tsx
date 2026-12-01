@@ -24,7 +24,7 @@ export default function Courses() {
 
   return (
     <>
-      <Screen header={{ title: 'Every', accent: 'class', subtitle: `${COURSES.length} free courses, including every AP class.` }}>
+      <Screen header={{ title: 'Every', accent: 'class', subtitle: `${COURSES.length} courses, including every AP class.` }}>
         <ClassesBar where="courses" />
         <SearchField value={q} onChangeText={setQ} placeholder='Try "APUSH" or "photosynthesis"' />
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingHorizontal: 16, paddingTop: 10 }}>

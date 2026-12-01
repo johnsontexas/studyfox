@@ -8,7 +8,9 @@ export const CREATOR = 'Daniel Johnson';
 export const INSTAGRAM = 'txdanieljohnson';
 // StudyFox's own Instagram, shown in the footer.
 export const STUDYFOX_INSTAGRAM = 'studyfoxapp';
-export const STUDYFOX_TIKTOK = 'studyfoxapp';
+// The iPhone app on the App Store (live Nov 2026).
+export const IOS_APP_URL = 'https://apps.apple.com/us/app/studyfox/id6818336079';
+export const STUDYFOX_TIKTOK = 'studyfox.org';
 // Daniel's personal address, shown on the About page; support@ stays the contact everywhere else.
 export const CREATOR_EMAIL = 'daniel@johnsontexas.com';
 export const BETTERU_URL = 'https://betterullc.com';
