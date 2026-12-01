@@ -86,6 +86,7 @@ export function homeView(root) {
         <a class="btn lg app-dl" href="https://apps.apple.com/us/app/studyfox/id6818336079" target="_blank" rel="noopener">Download the iPhone app</a>
         <nav class="hx-links" aria-label="Explore StudyFox"><a href="/courses/">All courses</a><a href="/ap/">AP classes</a><a href="/sat-act/">SAT &amp; ACT prep</a><a href="/flashcards/">Flashcards</a><a href="/sitemap/">Site map</a><a href="https://apps.apple.com/us/app/studyfox/id6818336079" target="_blank" rel="noopener">iPhone app</a></nav>
         <p class="join-n"${nStu ? '' : ' hidden'}><span class="join-ic">${joinFoxes(nStu)}</span><span><b class="stu-n">${nStu.toLocaleString()}</b><span class="stu-l">${nStu === 1 ? 'student already studies here. Join them.' : 'students already study here. Join them.'}</span></span></p>
+        <a class="hx-netlify" href="https://www.netlify.com" target="_blank" rel="noopener"><span>Built with</span><span class="nl-mark" role="img" aria-label="Netlify"></span></a>
       </div>
       <div class="hx-pop">
         <p class="hx-k">Popular right now</p>
