@@ -13,6 +13,7 @@
     "backup:db": "bash tools/backup-supabase.sh"
   },
   "devDependencies": {
+    "@sentry/bundler-plugins": "^11.23.0",
     "esbuild": "^0.24.2"
   }
 }
