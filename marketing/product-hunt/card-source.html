@@ -1,0 +1,67 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box}
+html,body{width:var(--w);height:var(--h);overflow:hidden}
+body{font-family:'Instrument Sans',sans-serif;color:#14231a;position:relative;background:#f3f7ee}
+.blob{position:absolute;border-radius:50%;filter:blur(calc(40px*var(--u)))}
+.u{width:calc(1px*var(--u))}
+.left{position:absolute;left:calc(60px*var(--u));top:0;bottom:0;width:calc(560px*var(--u));display:flex;flex-direction:column;justify-content:center}
+.brand{display:flex;align-items:center;gap:calc(14px*var(--u));font-weight:700;font-size:calc(38px*var(--u));letter-spacing:-.02em}
+.brand img{width:calc(66px*var(--u))}
+.k{display:inline-block;font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:calc(13px*var(--u));font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#155236;background:#d6ecd9;border-radius:999px;padding:calc(7px*var(--u)) calc(14px*var(--u));margin:calc(22px*var(--u)) 0 calc(14px*var(--u));align-self:flex-start}
+h1{font-weight:700;font-size:calc(92px*var(--u));line-height:.9;letter-spacing:-.055em;text-transform:lowercase}
+h1 span{color:#1f8a52;position:relative;white-space:nowrap}
+h1 span::after{content:'';position:absolute;left:2%;right:4%;bottom:.04em;height:.14em;background:#f2b33d;border-radius:99px;z-index:-1}
+.lead{color:#4d5e52;font-size:calc(20px*var(--u));line-height:1.4;margin-top:calc(20px*var(--u))}
+.facts{display:flex;gap:calc(10px*var(--u));margin-top:calc(22px*var(--u))}
+.facts span{background:#fff;border:2px solid #14231a;border-radius:999px;padding:calc(8px*var(--u)) calc(16px*var(--u));font-weight:700;font-size:calc(16px*var(--u));box-shadow:0 calc(3px*var(--u)) 0 #14231a}
+.facts span.g{background:#f2b33d}
+.stage{overflow:visible;position:absolute;right:calc(44px*var(--u));top:calc(44px*var(--u));bottom:calc(44px*var(--u));width:calc(500px*var(--u));border-radius:calc(28px*var(--u));background:#1f6b47;padding:calc(24px*var(--u));display:flex;flex-direction:column;box-shadow:0 2px 0 #155236,0 calc(16px*var(--u)) calc(36px*var(--u)) rgba(20,60,35,.18)}
+.sh{display:flex;justify-content:space-between;align-items:center;color:#cfe5d6;font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:calc(13px*var(--u));font-weight:700;letter-spacing:.09em;text-transform:uppercase;margin-bottom:calc(14px*var(--u))}
+.sh b{color:#f2b33d}
+.cols{flex:1;display:grid;grid-template-columns:1.05fr 1fr;gap:calc(12px*var(--u));min-height:0}
+.t{background:#fbf8f0;border-radius:calc(16px*var(--u));padding:calc(14px*var(--u));box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.lab{font-family:ui-monospace,Menlo,monospace;font-size:calc(11px*var(--u));font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#1f6b47}
+.list .r{display:flex;justify-content:space-between;align-items:center;padding:calc(9px*var(--u)) 0;border-top:1px solid #e6e2d6;font-weight:700;font-size:calc(15.5px*var(--u))}
+.list .r:first-of-type{border-top:0}
+.list .r small{color:#647368;font-weight:600;font-size:calc(13px*var(--u))}
+.list .more{color:#1f6b47}
+.right{display:flex;flex-direction:column;gap:calc(12px*var(--u))}
+.fc{flex:1;position:relative;display:flex;flex-direction:column}
+.fc .w{flex:1;padding:calc(6px*var(--u)) 0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Georgia,serif;font-weight:700;font-size:calc(22px*var(--u))}
+.fc .w small{font-family:'Instrument Sans';font-weight:600;color:#647368;font-size:calc(12.5px*var(--u));margin-top:calc(4px*var(--u))}
+.fc .btns{display:flex;gap:calc(6px*var(--u))}
+.fc .btns span{flex:1;text-align:center;border-radius:calc(8px*var(--u));padding:calc(5px*var(--u));font-weight:700;font-size:calc(12px*var(--u));background:#fde3d6;color:#a8431a}
+.fc .btns span.y{background:#d6ecd9;color:#1f6b47}
+.q p{font-weight:700;font-size:calc(14.5px*var(--u));margin:calc(6px*var(--u)) 0 calc(8px*var(--u))}
+.q .o{border:1.5px solid #e0dccf;border-radius:calc(8px*var(--u));padding:calc(5px*var(--u)) calc(9px*var(--u));font-weight:600;font-size:calc(13px*var(--u));margin-top:calc(5px*var(--u))}
+.q .o.ok{border-color:#2f7d4f;background:#e2f1e5;color:#155236}
+.list{display:flex;flex-direction:column}.foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;border-top:1px solid #e6e2d6;padding-top:calc(6px*var(--u));font-weight:700;font-size:calc(15px*var(--u))}.foot img{width:calc(54px*var(--u));height:calc(54px*var(--u));border-radius:50%;background:#e6efe4}.x{position:absolute;width:calc(92px*var(--u));height:calc(92px*var(--u));border-radius:50%;border:calc(4px*var(--u)) solid #fff;background:#e6efe4;right:calc(-18px*var(--u));bottom:calc(-18px*var(--u));box-shadow:0 calc(8px*var(--u)) calc(18px*var(--u)) rgba(0,0,0,.2)}
+.url{position:absolute;left:calc(60px*var(--u));bottom:calc(28px*var(--u));font-weight:700;color:#4d5e52;font-size:calc(17px*var(--u))}
+</style></head><body>
+<div class="blob" style="left:calc(-80px*var(--u));top:calc(-120px*var(--u));width:calc(420px*var(--u));height:calc(320px*var(--u));background:#cfeccf"></div>
+<div class="blob" style="left:calc(300px*var(--u));bottom:calc(-160px*var(--u));width:calc(380px*var(--u));height:calc(260px*var(--u));background:#fde3a6;opacity:.7"></div>
+<div class="left">
+ <div class="brand"><img src="file:///Users/danieljohnsonhtx/Downloads/Projects/PracTee/assets/logo-mark.svg">StudyFox</div>
+ <span class="k">Built by a student, for students</span>
+ <h1>study every class. <span>free.</span></h1>
+ <p class="lead">Every AP subject, flashcards, and a 4,066-question SAT &amp; ACT bank. Clean, calm, and made to keep you studying.</p>
+ <div class="facts"><span class="g">100% free</span><span>No ads, ever</span><span>No paywalls</span></div>
+</div>
+<div class="stage"><div class="sh"><span>What's inside</span><b>49 courses · 301 lessons</b></div><div class="cols">
+<div class="t list"><div class="lab">Courses</div>
+<div class="r">AP U.S. History<small>10 lessons</small></div>
+<div class="r">AP Chemistry<small>9 lessons</small></div>
+<div class="r">AP Biology<small>8 lessons</small></div>
+<div class="r">AP Psychology<small>6 lessons</small></div>
+<div class="r">AP World History<small>10 lessons</small></div>
+<div class="r">AP Calculus BC<small>5 lessons</small></div>
+<div class="r">SAT Math<small>13 lessons</small></div>
+<div class="foot"><span class="more">+ 41 more classes</span><img src="file:///private/tmp/claude-501/-Users-danieljohnsonhtx--claude-spares-spare-PCCG2p/89ee712c-53a0-46c1-ab60-415c904ad235/scratchpad/card/fox-grad.svg"></div></div>
+<div class="right">
+<div class="t fc"><div class="lab">Flashcards · AP Bio</div><div class="w">Mitochondria<small>Tap to flip</small></div><div class="btns"><span>Still learning</span><span class="y">Know it</span></div></div>
+<div class="t q"><div class="lab">SAT Math · 4,066 Qs</div><p>If 3x + 5 = 20, what is x?</p><div class="o">A) 3</div><div class="o ok">B) 5</div></div>
+</div></div></div>
+<div class="url">studyfox.org</div>
+</body></html>
