@@ -56,6 +56,8 @@ const importView = lazy(load_flashcards, 'importView');
 const load_formulas = () => import('./views/formulas.js');
 const formulasView = lazy(load_formulas, 'formulasView');
 const calculatorView = lazy(load_formulas, 'calculatorView');
+const load_daily = () => import('./views/daily.js');
+const dailyView = lazy(load_daily, 'dailyView');
 const load_speed = () => import('./views/speed.js');
 const speedView = lazy(load_speed, 'speedView');
 const load_learn = () => import('./views/learn.js');
@@ -88,7 +90,7 @@ export const BRAND = 'StudyFox';
 
 const routes = [
   ['/', homeView], ['/home', homeView], ['/login', loginView], ['/signup', signupView], ['/settings', settingsView], ['/fox', (root) => foxView(root, store.user()?.cloud ? db() : null)],
-  ['/dashboard', dashboardView], ['/classes', classesView], ['/classes/:id', classView], ['/join/:code', joinLinkView], ['/practice', practiceView], ['/review', reviewView], ['/exams', examsView],
+  ['/dashboard', dashboardView], ['/classes', classesView], ['/classes/:id', classView], ['/join/:code', joinLinkView], ['/practice', practiceView], ['/review', reviewView], ['/daily', dailyView], ['/exams', examsView],
   ['/test', runnerView], ['/results/:id', resultsView],
   ['/flashcards', libraryView], ['/flashcards/new', editView], ['/flashcards/:id', setView], ['/flashcards/:id/edit', editView],
   ['/flashcards/:id/learn', learnView], ['/flashcards/:id/test', testView], ['/flashcards/:id/match', matchView], ['/share/:data', importView],

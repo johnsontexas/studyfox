@@ -19,7 +19,7 @@ async function hashPw(email, pw) {
 const blank = () => ({
   attempts: [], mistakes: {}, saved: {}, stats: {}, skillStats: {}, activity: {},
   sets: [], setProgress: {}, settings: { theme: 'system', target: { SAT: 1400, ACT: 30 }, testDate: '', focus: 'SAT', lang: 'en', english: '' },
-  inProgress: null, speed: { best: {}, runs: [] }, learned: {}, bank: {}, ap: {}, deletedSets: {},
+  inProgress: null, speed: { best: {}, runs: [] }, learned: {}, bank: {}, ap: {}, deletedSets: {}, review: {}, freezes: {},
 });
 
 // Practice tests are kept forever so score history stays complete; other sessions keep the latest 200.
@@ -70,6 +70,10 @@ function merge(a, b) {
   out.bank = { ...b.bank };
   for (const k in a.bank) if (!out.bank[k] || a.bank[k].ts > out.bank[k].ts) out.bank[k] = a.bank[k];
   out.inProgress = a.inProgress || b.inProgress;
+  // Daily review schedule and streak freezes: each entry comes from whichever device changed it last.
+  out.review = { ...b.review };
+  for (const k in a.review || {}) if (!out.review[k] || (a.review[k].t || 0) >= (out.review[k].t || 0)) out.review[k] = a.review[k];
+  out.freezes = { ...b.freezes, ...a.freezes };
   return out;
 }
 
@@ -90,6 +94,14 @@ const dataKey = () => 'fm_data_' + (read(K_SESSION, null) || 'guest');
 const listeners = new Set(), saveListeners = new Set();
 
 export const today = () => new Date().toISOString().slice(0, 10);
+const dayPlus = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
+
+// Spaced daily review: a missed question comes back 1 day later, then 3, 7, and 14 days after each
+// correct answer in review. Getting it wrong again starts it over. Finished questions keep a tombstone
+// ({ done }) so another device's older copy can't bring them back.
+export const REVIEW_DAYS = [1, 3, 7, 14];
+// Streak freezes: one a week saves a streak when a single day is missed.
+const weekOf = (iso) => { const d = new Date(iso + 'T12:00Z'); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return d.toISOString().slice(0, 10); };
 
 export const store = {
   onChange(fn) { listeners.add(fn); return () => listeners.delete(fn); },
@@ -178,15 +190,50 @@ export const store = {
     // Numbered bank questions remember their latest result so the bank can show what's done
     if (bankNo(q.id)) d.bank[q.id] = { c: correct ? 1 : 0, ts: Date.now() };
     if (correct) delete d.mistakes[q.id];
-    else d.mistakes[q.id] = { ts: Date.now(), test: q.test, section: q.section, domain: q.domain, skill: q.skill, difficulty: q.difficulty };
+    else { d.mistakes[q.id] = { ts: Date.now(), test: q.test, section: q.section, domain: q.domain, skill: q.skill, difficulty: q.difficulty }; this.missed(q.id); }
   },
-  streak() {
-    const act = this.data().activity;
-    let n = 0; const dt = new Date();
-    if (!act[today()]) dt.setDate(dt.getDate() - 1); // today not done yet: streak still alive from yesterday
-    while (act[dt.toISOString().slice(0, 10)]) { n++; dt.setDate(dt.getDate() - 1); }
+  /** Put a missed question in tomorrow's review. key is the question id, or 'ap:' + id for AP (with { cid }). */
+  missed(key, extra) { (this.data().review ||= {})[key] = { step: 0, due: dayPlus(1), t: Date.now(), ...extra }; },
+  /** Result of a question answered in daily review: move it to its next gap, finish it, or start it over. */
+  reviewed(key, ok) {
+    const r = ((this.data().review ||= {})[key] ||= { step: 0 });
+    r.t = Date.now();
+    if (!ok) { r.step = 0; r.due = dayPlus(1); delete r.done; return; }
+    r.step = (r.step || 0) + 1;
+    if (r.step >= REVIEW_DAYS.length) { r.done = 1; delete r.due; } else r.due = dayPlus(REVIEW_DAYS[r.step]);
+  },
+  /** Keys due for review today, oldest first. Missed questions from before daily review existed join on first use. */
+  reviewDue() {
+    const d = this.data(), rv = (d.review ||= {}), t = today();
+    for (const [id, m] of Object.entries(d.mistakes || {})) if (!rv[id]) rv[id] = { step: 0, due: t, t: m.ts || 0 };
+    for (const [id, a] of Object.entries(d.ap || {})) if (!a.c && a.cid && !rv['ap:' + id]) rv['ap:' + id] = { step: 0, due: t, t: a.ts || 0, cid: a.cid };
+    return Object.entries(rv).filter(([, r]) => !r.done && r.due && r.due <= t).sort((a, b) => (a[1].due < b[1].due ? -1 : a[1].due > b[1].due ? 1 : (a[1].t || 0) - (b[1].t || 0))).map(([k]) => k);
+  },
+  /** Day of the next review after today, or null. */
+  nextReview() {
+    const t = today(); let n = null;
+    for (const r of Object.values(this.data().review || {})) if (!r.done && r.due > t && (!n || r.due < n)) n = r.due;
     return n;
   },
+  /** Days in a row with study, counting days saved by a streak freeze. */
+  streak() {
+    const act = this.data().activity, fz = this.data().freezes || {};
+    const on = (k) => act[k] || fz[k];
+    let n = 0; const dt = new Date();
+    if (!act[today()]) dt.setDate(dt.getDate() - 1); // today not done yet: streak still alive from yesterday
+    while (on(dt.toISOString().slice(0, 10))) { if (act[dt.toISOString().slice(0, 10)]) n++; dt.setDate(dt.getDate() - 1); }
+    return n;
+  },
+  /** If exactly yesterday was missed after a streak, spend this week's freeze on it. Returns the saved day or null. */
+  useFreeze() {
+    const d = this.data(), act = d.activity, fz = (d.freezes ||= {});
+    const y = dayPlus(-1), y2 = dayPlus(-2);
+    if (act[y] || fz[y] || !(act[y2] || fz[y2])) return null;
+    if (Object.keys(fz).some((k) => weekOf(k) === weekOf(y))) return null;
+    fz[y] = 1; return y;
+  },
+  /** True when this week's streak freeze hasn't been used. */
+  freezeLeft() { const w = weekOf(today()); return !Object.keys(this.data().freezes || {}).some((k) => weekOf(k) === w); },
   addAttempt(a) { const d = this.data(); a.id ||= uid(); d.attempts.unshift(a); d.attempts = trimAttempts(d.attempts); this.save(); return a.id; },
   getAttempt(id) { return this.data().attempts.find((a) => a.id === id); },
   toggleSaved(id) { const s = this.data().saved; if (s[id]) delete s[id]; else s[id] = Date.now(); this.save(); return !!s[id]; },

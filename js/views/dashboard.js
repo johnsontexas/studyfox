@@ -74,7 +74,11 @@ export function dashboardView(root) {
   const latest = exams[0];
   const target = d.settings.target[focus];
   const totals = Object.values(d.stats).reduce((a, s) => ({ c: a.c + s.c, t: a.t + s.t }), { c: 0, t: 0 });
+  // A single missed day after a streak uses this week's freeze automatically, so the streak survives.
+  const froze = store.useFreeze();
+  if (froze) { store.save(); setTimeout(() => toast('You missed yesterday, so a streak freeze kept your streak alive. You get one each week.', 'good'), 400); }
   const streak = store.streak();
+  const due = Math.min(10, store.reviewDue().length), freezeLeft = store.freezeLeft();
   const days = d.settings.testDate ? Math.ceil((new Date(d.settings.testDate + 'T08:00') - Date.now()) / 86400000) : null;
   const mistakes = Object.values(d.mistakes).filter((m) => m.test === focus).length;
   const weak = Object.entries(d.skillStats)
@@ -93,7 +97,7 @@ export function dashboardView(root) {
   if (hasInProgress()) next.push(['#/test', 'pause', 'Resume your test', esc(d.inProgress.title), true]);
   if (lc) next.push([lc.href, 'book', `Continue ${esc(lc.c.title.replace(/^AP /, ''))}`, `${lc.done} of ${lc.c.lessons.length} lessons done`]);
   else next.push(['#/learn', 'book', 'Start a course', 'Pick any class. Lessons take about 10 minutes.']);
-  if (mistakes) next.push(['#/review', 'clipboard', `Review ${mistakes} ${focus} mistake${mistakes === 1 ? '' : 's'}`, 'Redo the questions you missed']);
+  if (mistakes) next.push(['#/review', 'clipboard', `See your ${mistakes} ${focus} mistake${mistakes === 1 ? '' : 's'}`, 'Your full mistake log']);
   if (weak[0]) next.push([null, 'target', `Drill ${esc(weak[0].skill)}`, `Your weakest skill: ${weak[0].p}% right`, false, weak[0]]);
   if (sets[0]) next.push([`#/flashcards/${encodeURIComponent(sets[0].id)}`, 'cards', `Study ${esc(sets[0].title)}`, `${sets[0].cards.length} terms`]);
   else next.push(['#/flashcards/new', 'cards', 'Make a flashcard set', 'Paste your notes and they turn into cards']);
@@ -111,7 +115,7 @@ export function dashboardView(root) {
         <p class="kicker">${greeting()}</p>
         <h1 class="dash-name">${u ? `<a class="dash-fox" href="#/fox" title="Change your fox" aria-label="Change your fox">${foxSVG(myAvatar(), { size: 52 })}<span class="dash-fox-edit" aria-hidden="true">${icon('edit')}</span></a>` : ''}${u ? esc(u.name.split(' ')[0]) : 'Welcome back'}</h1>
         ${myNumber() ? `<a class="student-no" href="#/settings" title="You're the ${ordinal(myNumber())} student to join StudyFox">${icon('users')} Student #${myNumber()}</a>` : ''}
-        <p>${streak ? `You're on a ${streak}-day streak. Keep it going.` : 'Answer a few questions today to start a streak.'}</p>
+        <p>${streak ? (todayN ? `You're on a ${streak}-day streak. Keep it going.` : `Keep your ${streak}-day streak alive: study anything today.`) : 'Answer a few questions today to start a streak.'}</p>
       </div>
       <div class="dash-ring" style="--p:${Math.min(100, Math.round((100 * todayN) / goal))}">
         <div><b>${todayN}</b><span>of ${goal} today</span></div>
@@ -123,6 +127,15 @@ export function dashboardView(root) {
     <a class="banner app-banner row between wrap gap" href="${IOS_APP_URL}" target="_blank" rel="noopener"><span>${icon('star')} StudyFox is now live on the App Store. Get the iPhone app and keep your progress synced.</span><span class="btn primary sm">Get the app</span></a>
 
     ${reviewBannerHTML()}
+
+    <section class="card dash-today">
+      <div class="row between wrap gap"><h2 class="h3">${icon('check')} Today's plan</h2>${days != null && days >= 0 ? `<span class="muted small">${days} day${days === 1 ? '' : 's'} until your test</span>` : ''}</div>
+      <ol class="today-list">
+        <li class="${due ? '' : 'done'}"><a href="#/daily"><span class="nx-ic">${icon('repeat')}</span><span><b>Daily review</b><small>${due ? `${due} question${due === 1 ? '' : 's'} you missed before, about ${Math.max(2, Math.round(due * 0.7))} minutes` : 'All caught up for today'}</small></span>${icon(due ? 'arrow' : 'check')}</a></li>
+        <li class="${todayN >= goal ? 'done' : ''}"><a href="#/practice"><span class="nx-ic">${icon('target')}</span><span><b>Answer ${goal} questions</b><small>${Math.min(todayN, goal)} of ${goal} done today</small></span>${icon(todayN >= goal ? 'check' : 'arrow')}</a></li>
+        <li><a href="${lc ? lc.href : '#/learn'}"><span class="nx-ic">${icon('book')}</span><span><b>${lc ? `Next lesson in ${esc(lc.c.title.replace(/^AP /, ''))}` : 'Start a course'}</b><small>${lc ? `${lc.done} of ${lc.c.lessons.length} lessons done` : 'Lessons take about 10 minutes'}</small></span>${icon('arrow')}</a></li>
+      </ol>
+    </section>
 
     <div class="dash-top">
       <section class="card dash-next">
@@ -137,7 +150,7 @@ export function dashboardView(root) {
           <div><b>${days == null ? '—' : days >= 0 ? days : 'Done'}</b><span>${days == null || days >= 0 ? 'days to test' : 'test taken'}</span></div>
         </div>
         <div class="week">${week.map((w) => `<div class="wk"><i style="height:${Math.round((w.n / maxN) * 36) + 2}px" class="${w.n ? 'on' : ''}" title="${w.k}: ${w.n}"></i><span>${w.lbl}</span></div>`).join('')}</div>
-        <p class="muted small">${totals.t.toLocaleString()} questions answered in all</p>
+        <p class="muted small">${totals.t.toLocaleString()} questions answered in all · ${icon('snow')} ${freezeLeft ? '1 streak freeze left this week' : 'Streak freeze used this week'}</p>
       </section>
     </div>
 
