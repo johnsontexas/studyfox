@@ -1,7 +1,7 @@
 // Privacy Policy and Terms of Use.
 import { CONTACT_EMAIL } from '../config.js';
 
-const UPDATED = 'November 17, 2026';
+const UPDATED = 'December 4, 2026';
 // Bump when the Terms or Privacy Policy change materially; signed-in users are asked to accept again.
 export const TERMS_VERSION = '2026-11-17';
 const mail = `<a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>`;
@@ -21,11 +21,13 @@ export function privacyView(root) {
     <li><b>Your user number:</b> every account gets a number in the order people joined (for example, user #42). If you share your referral link and a friend enters your number, we count it toward your shares. Your first name may appear on the Top sharers list; you can hide it in Settings.</li>
     <li><b>Notifications in the app:</b> if you allow notifications, the StudyFox app saves a push token (a random device address from Apple or Google, sent through Expo's push service) so we can send announcements. It doesn't identify you by name, and you can turn announcements off in the app's Me tab or in your phone's settings. Study reminders are scheduled on your phone and never leave it.</li>
     <li><b>If you're under 13:</b> we don't create an account. We delete what you entered and only remember on your device that you can't sign up for a year.</li>
+    <li><b>Days you study and your country:</b> on each day you use StudyFox while signed in, we record that day, whether you used the website or the app, and your country as a two-letter code taken from our host's location data. We don't store your IP address for this. We use it only to count how many students come back and where they study from.</li>
+    <li><b>Error reports:</b> when something breaks on the website, details about the error (what went wrong, the page, and your browser and device type) are sent to our error monitoring provider, Sentry, so we can fix it. For sessions where an error happens, a short replay of clicks on the page may be included, with all text and images hidden. A small share of page loads also sends timing data so we can find slow pages. We don't send your name or email with these reports.</li>
     <li><b>Technical data:</b> our hosting and database providers may keep standard server logs (such as IP address, browser type, and time of request) for security and reliability.</li>
   </ul>
 
   <h2>What we don't collect</h2>
-  <p>We don't use advertising, analytics trackers, or tracking cookies, and we don't build profiles about you. We don't ask for your date of birth, school, address, or phone number.</p>
+  <p>We don't use advertising trackers, marketing analytics, or tracking cookies, and we don't build profiles about you. Error reports are used only to find and fix bugs. We don't ask for your date of birth, school, address, or phone number.</p>
 
   <h2>Cookies and local storage</h2>
   <p>StudyFox does not use advertising or analytics cookies. We use your browser's local storage, and our sign-in provider may set a session token, only to keep you signed in and to save your progress and settings. These are strictly necessary for the site to work, so we don't show a cookie banner. When pages load fonts, code libraries, or the Desmos calculator from the providers below, those providers receive your IP address as part of the normal web request.</p>
@@ -34,7 +36,7 @@ export function privacyView(root) {
   <p>To run the site and app: to sign you in, save and sync your progress, tailor what you see to your goals, show announcements, and keep the service secure. If you opt in, we use your email address to send occasional news about StudyFox and study opportunities; every email has a way to stop them, and you can turn them off in Settings. We do not sell, rent, or share your personal information for marketing.</p>
 
   <h2>Service providers</h2>
-  <p>We rely on a small number of providers to operate StudyFox: Supabase (authentication and database), Google, Apple, and Microsoft (sign-in), Expo and Apple Push Notification service (app notifications, only if you allow them), our website host, and content delivery networks that serve fonts and code libraries (Google Fonts, jsDelivr). The built-in calculator is provided by Desmos and loads from their servers. Each provider handles data under its own privacy policy.</p>
+  <p>We rely on a small number of providers to operate StudyFox: Supabase (authentication and database), Google, Apple, and Microsoft (sign-in), Expo and Apple Push Notification service (app notifications, only if you allow them), our website host (Netlify), Sentry (error monitoring), and content delivery networks that serve fonts and code libraries (Google Fonts, jsDelivr). The built-in calculator is provided by Desmos and loads from their servers. Each provider handles data under its own privacy policy.</p>
 
   <h2>Students and children</h2>
   <p>StudyFox is intended for students and other learners aged 13 and older. We do not knowingly collect personal information from children under 13. If you believe a child under 13 has created an account, contact us and we will delete it. Users under 18 should use StudyFox with the permission of a parent or guardian.</p>

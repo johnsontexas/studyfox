@@ -128,12 +128,14 @@ async function pull(user) {
   await push();
 }
 
-// One row per student per day (duplicates ignored) so retention can be measured in Supabase.
+// One row per student per day (duplicates ignored) so retention can be measured in Supabase, with the
+// visitor's country code only (from netlify/edge-functions/geo.ts; no IP address is kept).
 // Remembered per device so a page load only writes once a day.
-function logActivity(id) {
+async function logActivity(id) {
   const key = 'sf_act_' + id, today = new Date().toISOString().slice(0, 10);
   try { if (localStorage.getItem(key) === today) return; localStorage.setItem(key, today); } catch {}
-  sb.from('user_activity').upsert({ user_id: id, platform: 'web' }, { onConflict: 'user_id,day', ignoreDuplicates: true }).then(({ error }) => error && console.warn(error));
+  const country = await fetch('/api/geo').then((r) => (r.ok ? r.json() : {})).then((g) => g.country || null, () => null);
+  sb.from('user_activity').upsert({ user_id: id, platform: 'web', country }, { onConflict: 'user_id,day', ignoreDuplicates: true }).then(({ error }) => error && console.warn(error));
 }
 
 async function push() {
