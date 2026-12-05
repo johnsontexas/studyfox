@@ -68,8 +68,8 @@ function authPage(root, mode) {
     </div>
   </div>`;
   root.querySelectorAll('[data-oauth]').forEach((b) => b.addEventListener('click', async () => {
-    const err = $('#err', root); err.textContent = '';
-    try { b.disabled = true; await signInWith(b.dataset.oauth); } catch (ex) { err.textContent = ex.message; b.disabled = false; }
+    const err = $('#err', root); if (err) err.textContent = '';
+    try { b.disabled = true; await signInWith(b.dataset.oauth); } catch (ex) { if (err && err.isConnected) err.textContent = ex.message; b.disabled = false; }
   }));
   $('#authForm', root).addEventListener('submit', async (e) => {
     e.preventDefault();
