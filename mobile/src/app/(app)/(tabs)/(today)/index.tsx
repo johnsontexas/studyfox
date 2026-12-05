@@ -3,7 +3,7 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
-import { Pressable, RefreshControl, View } from 'react-native';
+import { Alert, Pressable, RefreshControl, View } from 'react-native';
 import { Text } from '../../../../components/AppText';
 import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -63,7 +63,10 @@ export default function Today() {
   const d = store.data();
   const u = store.user();
   const focus: Test = d.settings.focus || 'SAT';
+  // A single missed day after a streak uses this week's freeze automatically (same rule as the website).
+  useEffect(() => { if (store.useFreeze()) { store.save(); Alert.alert('Streak saved', 'You missed yesterday, so a streak freeze kept your streak alive. You get one each week.'); } }, []);
   const streak = store.streak();
+  const due = Math.min(10, store.reviewDue().length);
   const todayN = d.activity[today()] || 0;
   const sets = recentSets(3);
   const course = continueCourse();
@@ -116,6 +119,15 @@ export default function Today() {
           <Row icon="pause" iconColor={c.orange} title={`Resume ${store.data().inProgress.title}`} subtitle="You have a practice test in progress" onPress={() => router.push('/exam')} />
         </View>
       ) : null}
+
+      <Section header="Today's plan" style={{ marginTop: 12 }}>
+        <Row icon={due ? 'sync' : 'checkCircle'} iconColor={due ? c.tint : c.green} title="Daily review"
+          subtitle={due ? `${due} question${due === 1 ? '' : 's'} you missed before` : 'All caught up for today'} onPress={() => router.push('/daily')} />
+        <Row icon={todayN >= GOAL ? 'checkCircle' : 'target'} iconColor={todayN >= GOAL ? c.green : c.red} title={`Answer ${GOAL} questions`}
+          subtitle={`${Math.min(todayN, GOAL)} of ${GOAL} done today`} onPress={() => router.push('/practice')} />
+        {course ? <Row icon={courseIcon(course.c)} iconColor={c.teal} title={`Next lesson: ${course.next.title}`} subtitle={course.c.title}
+          onPress={() => router.push(`/courses/${course.c.id}/${course.next.id}`)} /> : null}
+      </Section>
 
       {/* Goal and streak, tilted like the website's mock cards */}
       <View style={{ flexDirection: 'row', gap: 12, paddingHorizontal: 20, marginTop: 20 }}>
