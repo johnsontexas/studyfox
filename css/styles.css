@@ -1804,3 +1804,9 @@ body.look-act .tr-top .look-switch[aria-checked="true"] .ls-track { background: 
 .app-pill:hover { text-decoration: underline; }
 a.app-banner { text-decoration: none; color: inherit; }
 .app-dl { display: flex; width: fit-content; margin-top: .75rem; }
+
+/* Admin retention table */
+.ret-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.ret-table th, .ret-table td { padding: 6px 8px; text-align: right; border-bottom: 1px solid var(--line); }
+.ret-table th:first-child, .ret-table td:first-child { text-align: left; }
+.ret-table th { font-weight: 600; font-size: .85em; color: var(--muted); }
