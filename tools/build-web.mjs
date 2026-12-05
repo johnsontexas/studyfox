@@ -2,8 +2,8 @@
 // Bundles and minifies js/app.js into build/ (one file per page group, loaded on demand), minifies the CSS,
 // and points index.html at the built files. File names carry a content hash so they can be cached forever.
 import { build } from 'esbuild';
-import { sentryEsbuildPlugin } from '@sentry/bundler-plugins/esbuild';
-import { readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -11,20 +11,10 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'build');
 rmSync(OUT, { recursive: true, force: true });
 
-// Source maps let Sentry show the real file and line for errors on studyfox.org. On Netlify, where
-// SENTRY_AUTH_TOKEN is set, the plugin uploads them to the studyfox-web project and then deletes the .map files
-// so they aren't served. Without the token (local builds) it is skipped and the maps stay in build/.
-const sentry = process.env.SENTRY_AUTH_TOKEN ? [sentryEsbuildPlugin({
-  org: 'studyfox', project: 'studyfox-web', authToken: process.env.SENTRY_AUTH_TOKEN,
-  release: { name: process.env.COMMIT_REF || undefined },
-  sourcemaps: { filesToDeleteAfterUpload: [join(OUT, '**/*.map')] },
-  telemetry: false,
-})] : [];
-
 const js = await build({
   entryPoints: [join(ROOT, 'js/app.js')], bundle: true, splitting: true, format: 'esm', minify: true, target: 'es2020',
   external: ['https://*'], outdir: OUT, entryNames: '[name]-[hash]', chunkNames: 'c-[hash]', metafile: true, legalComments: 'none',
-  sourcemap: true, plugins: sentry,
+  sourcemap: true,
 });
 const css = await build({
   entryPoints: [join(ROOT, 'css/styles.css')], bundle: true, minify: true, outdir: OUT, entryNames: '[name]-[hash]', metafile: true,
@@ -50,3 +40,21 @@ for (const [a, b] of swaps) {
 html = html.replace(`<link rel="modulepreload" href="build/${appJs}">`, `<link rel="modulepreload" href="build/${appJs}">\n  ${preloadTags}`);
 writeFileSync(file, html);
 console.log(`Built build/${appJs}, build/${stylesCss} and ${Object.keys(js.metafile.outputs).length - 1} more files.`);
+
+// Source maps let Sentry show the real file and line for errors on studyfox.org. On Netlify, where
+// SENTRY_AUTH_TOKEN is set, the Sentry CLI tags every built file (chunks included) with a debug ID, uploads the
+// maps to the studyfox-web project, and the .map files are then deleted so they aren't served. Locally (no token)
+// the maps stay in build/. A failed upload is logged but never fails the deploy.
+if (process.env.SENTRY_AUTH_TOKEN) {
+  const cli = join(ROOT, 'node_modules/.bin/sentry');
+  const env = { ...process.env, SENTRY_ORG: 'studyfox', SENTRY_PROJECT: 'studyfox-web' };
+  try {
+    execFileSync(cli, ['sourcemap', 'inject', OUT], { env, stdio: 'inherit' });
+    const release = process.env.COMMIT_REF ? ['--release', process.env.COMMIT_REF] : [];
+    execFileSync(cli, ['sourcemap', 'upload', ...release, '--url-prefix', '~/build', OUT], { env, stdio: 'inherit' });
+    console.log('Uploaded source maps to Sentry.');
+  } catch (e) {
+    console.warn('Sentry source map upload failed; deploying without it.', e.message);
+  }
+  for (const f of readdirSync(OUT)) if (f.endsWith('.map')) rmSync(join(OUT, f));
+}
