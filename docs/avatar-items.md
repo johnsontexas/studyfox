@@ -16,6 +16,7 @@ Only admins (`public.is_admin()`) can write to the table. Everyone can read rows
 | `art` | for every part except `fur` and `color`: an SVG fragment drawn in the fox's 100 x 100 space |
 | `colors` | `fur`: `{"fur":"#hex","dark":"#hex","light":"#hex"}`. `color`: `{"hex":"#hex"}` |
 | `unlock` | `null` for everyone, or an exclusive: `{"kind":"shares","n":10}`. Kinds: `shares` (friends who joined with their link), `streak` (days), `questions` (answered), `lessons` (finished). Tap-to-earn (tapping opens the page and unlocks it; we can't check): follow `{"kind":"follow","ig":"studyfoxapp"}` (or `"tiktok"`, `"yt"`, `"x"` instead of `"ig"`), or any page `{"kind":"link","url":"https://...","text":"Subscribe on YouTube"}`. Items that share the same follow/link form a set: tapping one unlocks them all. Website/app builds before Nov 22 2026 only know `ig` follows, so keep new kinds `hidden` until the update is live |
+| limited time | Add `"from"` and/or `"until"` (`YYYY-MM-DD`, inclusive, student's local time) to any stat unlock, or use `{"kind":"login","from":"2026-12-06","until":"2027-01-06"}` (earned just by opening StudyFox in the window). It can only be earned inside the window and stays forever once earned. It's hidden before it starts, and after it ends for anyone who didn't earn it. Builds before Dec 2026 don't know these, so keep the row `hidden` until the update is live |
 | `sort` | order within the part (built-ins come first) |
 | `hidden` | `true` hides it without deleting it. Anyone already wearing it falls back to their default for that part. |
 
@@ -56,6 +57,10 @@ insert into public.avatar_items (part, item_id, name, colors) values
 -- A new shirt color
 insert into public.avatar_items (part, item_id, name, colors) values
 ('color', 'rust', 'Rust', '{"hex":"#a8502f"}');
+
+-- A limited-time hat: log in through Jan 6
+-- unlock = '{"kind":"login","from":"2026-12-06","until":"2027-01-06"}'
+-- A limited-time stat goal: '{"kind":"streak","n":7,"until":"2027-01-06"}'
 
 -- Hide one
 update public.avatar_items set hidden = true where part = 'hat' and item_id = 'tophat';

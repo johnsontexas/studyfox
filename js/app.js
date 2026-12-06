@@ -14,7 +14,7 @@ import { initContent, onContent } from './content/live.js';
 import { creditLine } from './content/people.js';
 import { socials } from './content/socials.js';
 import { checkAnnouncements } from './announce.js';
-import { captureRef, loadMember, myNumber, myAvatar } from './members.js';
+import { captureRef, loadMember, myNumber, myAvatar, foxUnlocked } from './members.js';
 import { foxSVG, loadAvatarItems } from './avatar.js';
 import { foxView } from './avatar-editor.js';
 import { applyA11y } from './a11y.js';
@@ -220,7 +220,7 @@ function boot() {
   captureRef();
   // Extra fox items added in Supabase (avatar_items). Only the fox page redraws when they arrive,
   // so nothing else (like a test in progress) is interrupted.
-  if (cloudEnabled) loadAvatarItems(db()).then((n) => { if (n && /^#\/fox/.test(location.hash)) router(); });
+  if (cloudEnabled) loadAvatarItems(db()).then((n) => { if (n) foxUnlocked(); if (n && /^#\/fox/.test(location.hash)) router(); });
   const footer = `<footer class="site-foot"><div class="foot-inner">
       <div class="foot-brand"><b>${BRAND}</b><p>Free study material for school and the SAT and ACT. No ads, no paywalls, no limits.</p>
         <p class="foot-credit" id="footCredit"><a href="#/contributors">${esc(creditLine() || `Made by ${CREATOR}.`)}</a></p>

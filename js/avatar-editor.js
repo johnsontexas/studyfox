@@ -1,6 +1,6 @@
 // The fox editor: a big preview, a tab per part, every choice drawn on a small fox, and Shuffle.
 // Exclusive items show a lock and how to earn them. Used by the Your fox page (#/fox) and Settings.
-import { foxSVG, PARTS, PART_NAMES, defaultAvatar, isUnlocked, unlockText, followUrl, followSet } from './avatar.js';
+import { foxSVG, PARTS, PART_NAMES, defaultAvatar, isUnlocked, unlockText, followUrl, followSet, visibleItems } from './avatar.js';
 import { myAvatar, saveAvatar, foxStats, foxUnlocked, earnFoxItem } from './members.js';
 import { icon } from './icons.js';
 import { esc, toast } from './util.js';
@@ -21,7 +21,7 @@ export function wireAvatar(root, client) {
   const draw = () => {
     const stats = foxStats(), had = foxUnlocked();
     card.querySelector('#foxBig').innerHTML = foxSVG(a, { size: 150, title: 'Your fox' });
-    const list = [...PARTS[part]].sort((x, y) => !!x.unlock - !!y.unlock);
+    const list = visibleItems(PARTS[part], had).sort((x, y) => !!x.unlock - !!y.unlock);
     card.querySelector('#foxOpts').innerHTML = list.map((o) => {
       const open = isUnlocked(o, stats, had), on = a[part] === o.id;
       const how = o.unlock ? unlockText(o.unlock) : '';
@@ -42,8 +42,8 @@ export function wireAvatar(root, client) {
       const item = PARTS[part].find((x) => x.id === o.dataset.id);
       if (!isUnlocked(item, foxStats(), foxUnlocked()) && followUrl(item)) {
         window.open(followUrl(item), '_blank', 'noopener');
-        const set = followSet(item); set.forEach(([, x]) => earnFoxItem(x.id));
-        toast(`Thanks for following! Unlocked: ${set.map(([, x]) => x.name).join(', ')}.`);
+        const group = followSet(item); group.forEach(([, x]) => earnFoxItem(x.id));
+        toast(`Thanks for following! Unlocked: ${group.map(([, x]) => x.name).join(', ')}.`);
         return set({ ...a, [part]: o.dataset.id });
       }
       if (!isUnlocked(item, foxStats(), foxUnlocked())) return toast(`Locked. ${unlockText(item.unlock)} to earn the ${item.name.toLowerCase()}.`);
