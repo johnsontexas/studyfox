@@ -9,3 +9,26 @@ build/
 # Database backups (contain user emails + auth rows)
 backups/*
 !backups/README.md
+marketing/video-style/references/
+
+# Marketing / store assets: kept locally, not in the public repo
+app-store/
+marketing/
+instagram/
+youtube/
+mockups/
+
+# Keys and signing files
+.env.*
+!.env.example
+*.pem
+*.p8
+*.p12
+*.key
+*.keystore
+*.jks
+*.mobileprovision
+mobile/.env*
+
+# Social video render scripts
+tools/render-*.py
