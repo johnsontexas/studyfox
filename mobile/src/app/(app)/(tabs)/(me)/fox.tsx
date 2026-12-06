@@ -7,7 +7,7 @@ import Fox from '../../../../components/Fox';
 import Icon from '../../../../components/Icon';
 import { Button, Card, Screen, tap } from '../../../../components/ui';
 import { contentClient } from '../../../../lib/cloud';
-import { defaultAvatar, earnFoxItem, followSet, followUrl, foxStats, foxUnlocked, isUnlocked, myAvatar, PART_NAMES, PARTS, saveAvatar, store, unlockText } from '../../../../lib/shared';
+import { defaultAvatar, earnFoxItem, followSet, followUrl, foxStats, foxUnlocked, isUnlocked, myAvatar, PART_NAMES, PARTS, saveAvatar, store, unlockText, visibleItems } from '../../../../lib/shared';
 import { type, useColors } from '../../../../lib/theme';
 
 type Item = { id: string; name: string; unlock?: { kind: string; n?: number; ig?: string } };
@@ -20,7 +20,7 @@ export default function FoxScreen() {
   useEffect(() => { const off = store.onChange(() => setA(myAvatar())); return () => { off(); }; }, []);
   const stats = foxStats(), had = foxUnlocked();
   const set = (next: any) => { tap(); setA(next); saveAvatar(store.user()?.cloud ? contentClient() : null, next); };
-  const items = [...((PARTS as any)[part] as Item[])].sort((x, y) => Number(!!x.unlock) - Number(!!y.unlock));
+  const items = (visibleItems((PARTS as any)[part], had) as Item[]).sort((x, y) => Number(!!x.unlock) - Number(!!y.unlock));
   return (
     <Screen header={{ title: 'Your', accent: 'fox' }}>
       <View style={{ alignItems: 'center', marginTop: 8 }}><Fox avatar={a} size={160} /></View>

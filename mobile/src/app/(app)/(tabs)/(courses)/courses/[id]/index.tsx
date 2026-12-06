@@ -27,6 +27,14 @@ export default function CourseScreen() {
           <Text style={[type.subhead, { color: c.label2, textAlign: 'center' }]}>{course.blurb}</Text>
           <Text style={[type.footnote, { color: c.label2 }]}>{course.lessons.length} lessons · about {mins} min · {course.level}</Text>
         </View>
+        <View style={{ paddingHorizontal: 16, marginTop: 14 }}>
+        {(course as any).notice ? (
+          <View style={{ flexDirection: 'row', gap: 8, backgroundColor: c.card, borderRadius: 10, padding: 12, borderLeftWidth: 3, borderLeftColor: c.orange }}>
+            <Icon name="shield" size={18} color={c.orange} />
+            <Text style={[type.footnote, { color: c.label2, flex: 1 }]}>{(course as any).notice}</Text>
+          </View>
+        ) : null}
+        </View>
         <View style={{ paddingHorizontal: 16, marginTop: 18, gap: 12 }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
             <View style={{ flex: 1 }}><Bar value={done / course.lessons.length} color={c.good} height={6} /></View>
