@@ -1372,8 +1372,9 @@ h2, .section-title { font-weight: 700; letter-spacing: -.01em; font-size: 1.35re
 .hx-all .ico { width: 1rem; height: 1rem; }
 .hx-facts { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; padding: 1.1rem 0; margin: 0; border-block: 1px solid var(--line); color: var(--muted); font-weight: 600; }
 .hx-backers { border-bottom: 0; padding-bottom: 0; }
-.hx-backers a { display: inline-flex; color: var(--ink); }
-.hx-backers .nl-mark { width: 76px; height: 20px; }
+.hx-backers a { display: inline-flex; align-items: center; line-height: 0; color: var(--ink); }
+.hx-backers .nl-mark { display: block; width: 76px; height: 20px; transform: translateY(-2px); }
+.hx-backers .sn-mark { width: 96px; height: 22px; }
 .sn-mark { width: 84px; -webkit-mask-image: url(/assets/other/sentry-logo.png); mask-image: url(/assets/other/sentry-logo.png); }
 .hx-facts i { width: 4px; height: 4px; border-radius: 50%; background: var(--line-strong); }
 .hx-head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; flex-wrap: wrap; margin: 4.5rem 0 1.4rem; }
@@ -1840,3 +1841,14 @@ a.app-banner { text-decoration: none; color: inherit; }
 .daily-fb.good { background: var(--good-soft); } .daily-fb.good b { color: var(--good); }
 .daily-fb.bad { background: var(--bad-soft); } .daily-fb.bad b { color: var(--bad); }
 .daily-expl { margin: .4rem 0 .8rem; } .daily-expl summary { cursor: pointer; font-weight: 600; }
+
+/* Download page */
+.dl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+.dl-card { display: flex; align-items: center; gap: .9rem; padding: 1.1rem 1.2rem; color: var(--ink); text-decoration: none !important; }
+.dl-card > span:nth-child(2) { flex: 1; } .dl-card b { display: block; } .dl-card small { color: var(--muted); }
+.dl-card > .ico { color: var(--muted); }
+.dl-ic { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--surface-2); flex: none; }
+.dl-web { padding: 1.2rem; }
+.dl-web-head { display: flex; align-items: center; gap: .9rem; margin-bottom: .6rem; } .dl-web-head > div { flex: 1; } .dl-web-head h2 { margin: 0; }
+.dl-steps { border-top: 1px solid var(--line); padding: .7rem 0; } .dl-steps summary { cursor: pointer; font-weight: 600; }
+.dl-steps ol { margin: .5rem 0 0; padding-left: 1.3rem; display: grid; gap: .3rem; }
