@@ -27,8 +27,12 @@ export function contributorsView(root) {
       ${teamHTML()}
       <section class="stack">
         <h2 class="h3">Supported by</h2>
-        <p class="muted small">StudyFox is hosted on Netlify.</p>
-        <div class="card sponsor-logos"><a href="https://www.netlify.com" target="_blank" rel="noopener"><img class="netlify-logo" src="/assets/other/netlify-logo.png" alt="Netlify" width="151" height="40"></a></div>
+        <p class="muted small">These companies give StudyFox their paid plans at no cost, so the site stays free and ad-free for students.</p>
+        <ul class="sponsor-notes muted small">
+          <li><b>Netlify</b> hosts studyfox.org on its Open Source plan, which covers the website's hosting, builds and deploys.</li>
+          <li><b>Sentry</b> sponsors StudyFox through Sentry for Good with a Business plan. It reports errors on the website and the app so bugs get found and fixed quickly.</li>
+        </ul>
+        <div class="card sponsor-logos"><a href="https://www.netlify.com" target="_blank" rel="noopener"><img class="netlify-logo" src="/assets/other/netlify-logo.png" alt="Netlify" width="151" height="40"></a><a href="https://sentry.io" target="_blank" rel="noopener"><img class="netlify-logo sentry-logo" src="/assets/other/sentry-logo.png" alt="Sentry" width="178" height="40"></a></div>
       </section>
       <section class="stack">
         <h2 class="h3">Top sharers</h2>
