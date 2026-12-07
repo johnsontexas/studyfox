@@ -7,6 +7,7 @@ import LessonPlayer from '../../../../../../components/LessonPlayer';
 import { Rich, RichText } from '../../../../../../components/Rich';
 import { Button, buzz, Empty, Icon, Row, Screen, Section, tap } from '../../../../../../components/ui';
 import { setSession, skillSet } from '../../../../../../lib/questions';
+import { noteWin } from '../../../../../../lib/review';
 import { getCourse, store } from '../../../../../../lib/shared';
 import { useStore } from '../../../../../../lib/store-hooks';
 import { type, useColors } from '../../../../../../lib/theme';
@@ -30,9 +31,11 @@ export default function Lesson() {
   const interactive = Array.isArray((l as any).blocks) && (l as any).blocks.length > 0;
 
   const complete = () => {
+    const first = !learned[key];
     learned[key] = Date.now();
     store.save();
     buzz(true);
+    if (first) noteWin();
     if (next) router.replace(`/courses/${co.id}/${next.id}`); else router.back();
   };
 
@@ -43,6 +46,12 @@ export default function Lesson() {
         <Text style={[type.footnote, { color: c.tint, fontWeight: '600', textTransform: 'uppercase', marginTop: 8 }]}>{co.title}</Text>
         <Text style={[type.title1, { color: c.label, marginTop: 4, marginBottom: 4 }]}>{l.title}</Text>
         <Text style={[type.subhead, { color: c.label2, marginBottom: 18 }]}>{l.mins} min{interactive ? ' · Interactive' : ' read'}</Text>
+        <View style={{ marginBottom: 16 }}>{(co as any).notice ? (
+          <View style={{ flexDirection: 'row', gap: 8, backgroundColor: c.card, borderRadius: 10, padding: 12, borderLeftWidth: 3, borderLeftColor: c.orange }}>
+            <Icon name="shield" size={18} color={c.orange} />
+            <Text style={[type.footnote, { color: c.label2, flex: 1 }]}>{(co as any).notice}</Text>
+          </View>
+        ) : null}</View>
 
         {interactive ? (
           <LessonPlayer key={key} lesson={l} lessonKey={key} onScreen={() => scroll.current?.scrollTo({ y: 0, animated: true })}

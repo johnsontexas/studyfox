@@ -14,12 +14,26 @@ export const cloudSynced = (id) => !cloudEnabled || pulledFor === id;
 // The progress JSON last known to match the cloud copy; pushes that would send the same thing are skipped.
 let lastPushed = null;
 
+// jsdelivr is blocked or flaky on some school and mobile networks (Sentry STUDYFOX-WEB-5/7), so fall back to a second CDN.
+const SUPABASE_CDNS = ['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm', 'https://esm.sh/@supabase/supabase-js@2'];
+let loading = null;
+async function loadSupabase() {
+  let last;
+  for (const url of SUPABASE_CDNS) {
+    try { return await import(url); } catch (e) { last = e; }
+  }
+  console.warn(last);
+  throw new Error('Could not reach the sign-in service. Check your connection and try again.');
+}
+
 async function client() {
   if (!cloudEnabled) return null;
   if (!sb) {
-    const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+    // Share one load between callers; forget a failed one so the next call (e.g. a retap) tries again.
+    loading ||= loadSupabase().finally(() => { loading = null; });
+    const { createClient } = await loading;
     // PKCE puts the OAuth result in ?code=, which keeps it out of the hash router.
-    sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { flowType: 'pkce', detectSessionInUrl: true, persistSession: true } });
+    sb ||= createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { flowType: 'pkce', detectSessionInUrl: true, persistSession: true } });
   }
   return sb;
 }
@@ -183,6 +197,8 @@ export function initCloud() {
       if (event === 'SIGNED_IN' && s?.user && store.user()?.id !== s.user.id) adopt(s.user, true);
     });
   })();
+  // Offline or CDN blocked: the site still works locally; don't surface this as an unhandled rejection.
+  ready.catch((e) => console.warn('Cloud sync unavailable:', e?.message || e));
   // Debounced push 20s after the last local save (keeps database writes low); flush when the tab is hidden.
   store.onSave(() => { clearTimeout(pushTimer); pushTimer = setTimeout(push, 20000); });
   // Coming back to a tab left open: pull again (at most once a minute) so changes from the app or another device show up

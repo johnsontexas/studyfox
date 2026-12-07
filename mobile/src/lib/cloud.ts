@@ -4,6 +4,7 @@ import { memberCards } from '../../../js/members.js';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createClient, type SupabaseClient, type User } from '@supabase/supabase-js';
 import * as AppleAuthentication from 'expo-apple-authentication';
+import Constants from 'expo-constants';
 import * as Linking from 'expo-linking';
 import * as WebBrowser from 'expo-web-browser';
 import { AppState, Platform } from 'react-native';
@@ -66,7 +67,9 @@ async function logActivity(id: string) {
   try { if ((await AsyncStorage.getItem(key)) === today) return; await AsyncStorage.setItem(key, today); } catch {}
   // Country code only (studyfox.org/api/geo, netlify/edge-functions/geo.ts); no IP address is kept.
   const country = await fetch(`${SITE_URL}/api/geo`).then((r) => (r.ok ? r.json() : {})).then((g: { country?: string }) => g.country || null, () => null);
-  sb!.from('user_activity').upsert({ user_id: id, platform: 'ios', country }, { onConflict: 'user_id,day', ignoreDuplicates: true }).then(({ error }) => { if (error) console.warn(error); });
+  sb!.from('user_activity').upsert({ user_id: id, platform: Platform.OS, country }, { onConflict: 'user_id,day', ignoreDuplicates: true }).then(({ error }) => { if (error) console.warn(error); });
+  // Which platforms this account uses; the first one ever recorded is where it signed up (user_platforms).
+  sb!.rpc('track_platform', { p: Platform.OS }).then(({ error }) => { if (error) console.warn(error); });
 }
 
 async function push() {
@@ -134,7 +137,12 @@ let pendingName: string | undefined;
 
 // Supabase always accepts studyfox.org, so the browser returns to studyfox.org/app-auth.html, which hands the
 // sign-in code to this app's link (exp://... in Expo Go, studyfox://... in the App Store build).
-const appUrl = () => Linking.createURL('auth-callback');
+// Expo Go only answers exp:// links (studyfox:// belongs to the store build), so build that one there.
+const appUrl = () => {
+  const host = Constants.expoConfig?.hostUri;
+  if ((Constants as any).expoGoConfig && host) return `exp://${host}/--/auth-callback`;
+  return Linking.createURL('auth-callback');
+};
 const handoff = () => `${SITE_URL}/app-auth.html?to=${encodeURIComponent(appUrl())}`;
 
 async function finishInBrowser(url: string) {
@@ -146,9 +154,30 @@ async function finishInBrowser(url: string) {
   if (err) throw new Error(err);
   const code = u.searchParams.get('code');
   if (!code) throw new Error('Sign-in did not finish. Please try again.');
-  const { error } = await c.auth.exchangeCodeForSession(code);
-  if (error) throw error;
+  await exchangeCode(code);
   return true;
+}
+
+// Each sign-in code works once. On Android the browser often hands the code to the auth-callback screen
+// instead of resolving openAuthSessionAsync, so both paths call this and share one exchange.
+const exchanged = new Map<string, Promise<void>>();
+export function exchangeCode(code: string) {
+  const c = client();
+  if (!c) return Promise.reject(new Error('Sign-in is not set up yet.'));
+  if (!exchanged.has(code)) {
+    exchanged.set(code, c.auth.exchangeCodeForSession(code).then(({ error }) => { if (error) throw error; }));
+  }
+  return exchanged.get(code)!;
+}
+
+/** Finish a Google sign-in from an incoming auth-callback link (Android often reopens the app with it). */
+export function handleAuthLink(url: string | null) {
+  if (!url || !url.includes('auth-callback')) return;
+  const q = new URL(url.replace(/^[a-z]+:\/\//, 'https://x/')).searchParams;
+  const err = q.get('error_description');
+  const code = q.get('code');
+  if (err) return Promise.reject(new Error(err));
+  if (code) return exchangeCode(code);
 }
 
 /** Providers connected to this account (website: Settings → Sign-in methods). */

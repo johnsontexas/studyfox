@@ -54,7 +54,15 @@
       ],
       "expo-font",
       "expo-image",
-      "expo-status-bar"
+      "expo-status-bar",
+      [
+        "@sentry/react-native",
+        {
+          "organization": "studyfox",
+          "project": "studyfox-app",
+          "url": "https://sentry.io/"
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": false

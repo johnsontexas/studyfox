@@ -660,6 +660,8 @@ h3 { font-weight: 650; }
 .foot-netlify { border-top: 0; padding-top: 0; margin-top: .25rem; font-size: .95rem; font-weight: 700; }
 .foot-netlify a { color: var(--ink, inherit); text-decoration: none; display: inline-flex; align-items: center; gap: .5rem; }
 .foot-netlify a:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.foot-sentry { margin-top: 0; }
+.netlify-logo.sentry-logo { height: 21px; }
 .netlify-logo { display: block; height: 24px; width: auto; }
 .hx-netlify { display: inline-flex; align-items: center; gap: .45rem; margin-top: .9rem; color: var(--ink); font-size: .85rem; font-weight: 600; text-decoration: none; }
 .hx-netlify:hover span:first-child { text-decoration: underline; text-underline-offset: 3px; }

@@ -130,4 +130,4 @@ export const rounded = Platform.select({ ios: 'ui-rounded', default: undefined }
 
 /** Icon color for a course subject (colored tiles). */
 export const subjectColor = (c: Colors, s: string) =>
-  ({ Math: c.blue, Science: c.green, English: c.purple, History: c.orange, 'Social Science': c.teal, 'Computer Science': c.indigo, Arts: c.pink, 'World Languages': c.mint, 'Study Skills': c.yellow, 'SAT & ACT': c.red } as Record<string, string>)[s] || c.tint;
+  ({ Math: c.blue, Science: c.green, English: c.purple, History: c.orange, 'Social Science': c.teal, 'Computer Science': c.indigo, Arts: c.pink, 'World Languages': c.mint, 'Health Science': c.red, Business: c.teal, 'Study Skills': c.yellow, 'SAT & ACT': c.red } as Record<string, string>)[s] || c.tint;

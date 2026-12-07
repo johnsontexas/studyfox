@@ -71,7 +71,7 @@ export function toggleCalculator(defaultKind = 'graphing') {
     const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); };
     addEventListener('pointermove', mv); addEventListener('pointerup', up);
   });
-  new ResizeObserver(() => Object.values(floatCalc.calcs).forEach((c) => c.calc.resize?.())).observe(el);
+  new ResizeObserver(() => Object.values(floatCalc?.calcs || {}).forEach((c) => c.calc.resize?.())).observe(el);
   show(defaultKind);
 }
 export function hideCalculator() { floatCalc?.el.classList.add('hidden'); }
