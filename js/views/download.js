@@ -39,10 +39,11 @@ export function downloadView(root) {
       ${order.map((s, i) => `<details class="dl-steps" ${i === 0 ? 'open' : ''}><summary>${s.name}</summary><ol>${s.steps.map((t) => `<li>${t}</li>`).join('')}</ol></details>`).join('')}
     </section>
   </div>`;
-  root.querySelector('.dl-install').onclick = async (e) => {
+  const btn = root.querySelector('.dl-install');
+  btn.onclick = async () => {
     if (!installPrompt) return;
     installPrompt.prompt();
     await installPrompt.userChoice.catch(() => {});
-    installPrompt = window.sfInstall = null; e.currentTarget.hidden = true;
+    installPrompt = window.sfInstall = null; btn.hidden = true;
   };
 }

@@ -1371,9 +1371,9 @@ h2, .section-title { font-weight: 700; letter-spacing: -.01em; font-size: 1.35re
 .hx-all { display: flex; align-items: center; gap: .4rem; justify-content: center; padding: .9rem; border-top: 1px solid var(--line); font-weight: 600; color: var(--brand); }
 .hx-all .ico { width: 1rem; height: 1rem; }
 .hx-facts { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; padding: 1.1rem 0; margin: 0; border-block: 1px solid var(--line); color: var(--muted); font-weight: 600; }
-.hx-backers { border-bottom: 0; padding-bottom: 0; }
+.hx-backers { border-bottom: 0; }
 .hx-backers a { display: inline-flex; align-items: center; line-height: 0; color: var(--ink); }
-.hx-backers .nl-mark { display: block; width: 76px; height: 20px; transform: translateY(-2px); }
+.hx-backers .nl-mark { display: block; width: 76px; height: 20px; }
 .hx-backers .sn-mark { width: 96px; height: 22px; }
 .sn-mark { width: 84px; -webkit-mask-image: url(/assets/other/sentry-logo.png); mask-image: url(/assets/other/sentry-logo.png); }
 .hx-facts i { width: 4px; height: 4px; border-radius: 50%; background: var(--line-strong); }
@@ -1852,3 +1852,7 @@ a.app-banner { text-decoration: none; color: inherit; }
 .dl-web-head { display: flex; align-items: center; gap: .9rem; margin-bottom: .6rem; } .dl-web-head > div { flex: 1; } .dl-web-head h2 { margin: 0; }
 .dl-steps { border-top: 1px solid var(--line); padding: .7rem 0; } .dl-steps summary { cursor: pointer; font-weight: 600; }
 .dl-steps ol { margin: .5rem 0 0; padding-left: 1.3rem; display: grid; gap: .3rem; }
+
+/* Keep the full nav on one line now that it has a Download link: icon-only Share and tighter links until it collapses at 1120px. */
+@media (max-width: 1440px) and (min-width: 1121px) { .nav-right .share-btn span { display: none; } .links a, .nav-study a { padding-inline: .5rem; } }
+@media (max-width: 1220px) and (min-width: 1121px) { .links a, .nav-study a { padding-inline: .38rem; } .links { gap: 0; } .nav-study { margin: 0 .15rem; } }

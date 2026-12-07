@@ -99,7 +99,7 @@ export function homeView(root) {
 
   <section class="page home2 hx">
     <p class="hx-facts hx-backers"><span>Supported by</span><a href="https://www.netlify.com" target="_blank" rel="noopener"><span class="nl-mark" role="img" aria-label="Netlify"></span></a><i></i><a href="https://sentry.io" target="_blank" rel="noopener"><span class="nl-mark sn-mark" role="img" aria-label="Sentry"></span></a></p>
-    <p class="hx-facts"><span class="course-n">${COURSES.length}</span> courses <i></i> <span class="lesson-n">${lessonCount()}</span> lessons <i></i> <span class="all-q">${(nSat + nAct + nAp).toLocaleString()}</span> practice questions <i></i> 25+ languages <i></i> free for everyone</p>
+    <p class="hx-facts"><span><span class="course-n">${COURSES.length}</span> courses</span> <i></i> <span><span class="lesson-n">${lessonCount()}</span> lessons</span> <i></i> <span><span class="all-q">${(nSat + nAct + nAp).toLocaleString()}</span> practice questions</span> <i></i> 25+ languages <i></i> free for everyone</p>
 
     <div class="hx-head"><h2>Try today's question.</h2><a href="#/practice">Open the SAT &amp; ACT bank ${icon('arrow')}</a></div>
     <div class="hx-bento">
