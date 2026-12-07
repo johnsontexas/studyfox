@@ -1841,3 +1841,14 @@ a.app-banner { text-decoration: none; color: inherit; }
 .daily-fb.good { background: var(--good-soft); } .daily-fb.good b { color: var(--good); }
 .daily-fb.bad { background: var(--bad-soft); } .daily-fb.bad b { color: var(--bad); }
 .daily-expl { margin: .4rem 0 .8rem; } .daily-expl summary { cursor: pointer; font-weight: 600; }
+
+/* Download page */
+.dl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+.dl-card { display: flex; align-items: center; gap: .9rem; padding: 1.1rem 1.2rem; color: var(--ink); text-decoration: none !important; }
+.dl-card > span:nth-child(2) { flex: 1; } .dl-card b { display: block; } .dl-card small { color: var(--muted); }
+.dl-card > .ico { color: var(--muted); }
+.dl-ic { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--surface-2); flex: none; }
+.dl-web { padding: 1.2rem; }
+.dl-web-head { display: flex; align-items: center; gap: .9rem; margin-bottom: .6rem; } .dl-web-head > div { flex: 1; } .dl-web-head h2 { margin: 0; }
+.dl-steps { border-top: 1px solid var(--line); padding: .7rem 0; } .dl-steps summary { cursor: pointer; font-weight: 600; }
+.dl-steps ol { margin: .5rem 0 0; padding-left: 1.3rem; display: grid; gap: .3rem; }
