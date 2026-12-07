@@ -227,6 +227,15 @@ export function adminView(root) {
         <div class="row between wrap gap"><div><h2 class="h3">${icon('mail')} Email list</h2><p class="muted small" id="subLabel">Loading people who opted in to emails...</p></div>
           <button class="btn primary" id="copyEmails" disabled>Copy emails</button></div>
       </section>
+      <section class="card stack" id="retention">
+        <div><h2 class="h3">${icon('chart')} Retention</h2><p class="muted small">Of the students who signed up each week, the share who came back the next day, within their first week, and later in their first month (days 8 to 30). Blank means that window hasn't finished yet. Visits are only logged from Nov 11, 2026, so earlier weeks read low.</p></div>
+        <div class="seg" id="retSeg"><button data-rc="" class="on">All students</button><button data-rc="US">US only</button></div>
+        <div id="retRows" class="muted small">Loading...</div>
+      </section>
+      <section class="card stack" id="countries">
+        <div><h2 class="h3">${icon('globe')} Students by country</h2><p class="muted small">Signed-in students active in the last 7 and 30 days, by the country they last studied from. Countries are recorded from Dec 5, 2026 (country code only, no IP address).</p></div>
+        <div id="ctyRows" class="muted small">Loading...</div>
+      </section>
       <a class="card hover row between gap" href="#/admin/content"><span><b>${icon('book')} Lessons, decks, and questions</b><br><span class="muted small">Edit courses and lessons, add or remove questions, and change flashcard decks. Updates the website and the app right away.</span></span>${icon('right')}</a>
       <section class="card stack" id="socials">
         <div><h2 class="h3">${icon('instagram')} Socials</h2><p class="muted small">StudyFox's accounts in the website footer, the About page, and the app's Me and About screens. Changes show up right away, with no app update.</p></div>
@@ -246,6 +255,28 @@ export function adminView(root) {
         <span class="row gap"><button class="btn danger" data-remove="${esc(r.reported_user)}">Remove their times</button><button class="btn ghost" data-dismiss="${r.id}">Dismiss</button></span></div>`).join('') || '<p class="muted">No open reports.</p>';
     };
     drawReports();
+    // Retention by weekly sign-up cohort (supabase/admin_retention.sql, activity_country.sql). Totals only, admins only.
+    const drawRetention = (country) => db().then((c) => c.rpc('admin_retention', country ? { p_country: country } : {})).then(({ data, error }) => {
+      const el = $('#retRows', root);
+      if (error || !data) { el.textContent = 'Could not load retention.'; return; }
+      const pct = (n, of) => (n == null ? '' : `${((100 * n) / of).toFixed(1)}%`);
+      el.classList.remove('muted', 'small');
+      el.innerHTML = `<table class="ret-table"><thead><tr><th>Week of</th><th>Sign-ups</th><th>Next day</th><th>First week</th><th>Days 8 to 30</th></tr></thead><tbody>${data.slice().reverse().map((r) => `<tr><td>${esc(new Date(r.week + 'T12:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric' }))}</td><td>${r.signups.toLocaleString()}</td><td>${pct(r.back_day1, r.signups)}</td><td>${pct(r.back_week1, r.signups)}</td><td>${pct(r.back_day8_30, r.signups)}</td></tr>`).join('')}</tbody></table>`;
+    });
+    drawRetention('');
+    $('#retSeg', root).onclick = (e) => {
+      const b = e.target.closest('[data-rc]'); if (!b) return;
+      $('#retSeg', root).querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
+      drawRetention(b.dataset.rc);
+    };
+    const countryName = (cc) => { try { return new Intl.DisplayNames(undefined, { type: 'region' }).of(cc); } catch { return cc; } };
+    db().then((c) => c.rpc('admin_countries')).then(({ data, error }) => {
+      const el = $('#ctyRows', root);
+      if (error || !data) { el.textContent = 'Could not load countries.'; return; }
+      if (!data.length) { el.textContent = 'No countries recorded yet. They appear as students visit.'; return; }
+      el.classList.remove('muted', 'small');
+      el.innerHTML = `<table class="ret-table"><thead><tr><th>Country</th><th>Last 7 days</th><th>Last 30 days</th></tr></thead><tbody>${data.slice(0, 25).map((r) => `<tr><td>${esc(countryName(r.country))}</td><td>${r.active_7d.toLocaleString()}</td><td>${r.active_30d.toLocaleString()}</td></tr>`).join('')}</tbody></table>`;
+    });
     $('#reports', root).addEventListener('click', async (e) => {
       const rm = e.target.closest('[data-remove]'); const dis = e.target.closest('[data-dismiss]');
       if (!rm && !dis) return;

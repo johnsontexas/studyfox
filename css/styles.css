@@ -1805,4 +1805,32 @@ body.look-act .tr-top .look-switch[aria-checked="true"] .ls-track { background: 
 .app-pill { display: inline-flex; align-items: center; gap: .4rem; margin: 0 0 1rem; color: var(--ink); font-size: .95rem; font-weight: 600; text-decoration: none; }
 .app-pill:hover { text-decoration: underline; }
 a.app-banner { text-decoration: none; color: inherit; }
-.app-dl { display: flex; width: fit-content; margin-top: .75rem; }
+.app-dls { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .75rem; }
+.app-pill + .app-pill { margin-left: 1rem; }
+.app-dl { display: inline-flex; align-items: center; gap: .45rem; width: fit-content; }
+
+/* Admin retention table */
+.ret-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.ret-table th, .ret-table td { padding: 6px 8px; text-align: right; border-bottom: 1px solid var(--line); }
+.ret-table th:first-child, .ret-table td:first-child { text-align: left; }
+.ret-table th { font-weight: 600; font-size: .85em; color: var(--muted); }
+
+/* Today's plan (dashboard) */
+.dash-today { margin-bottom: 1rem; }
+.today-list { list-style: none; margin: .4rem 0 0; padding: 0; }
+.today-list li + li { border-top: 1px solid var(--line); }
+.today-list a { display: grid; grid-template-columns: auto 1fr auto; gap: .8rem; align-items: center; padding: .7rem .2rem; color: var(--ink); text-decoration: none !important; border-radius: 8px; }
+.today-list a:hover { background: var(--surface-2); }
+.today-list b { display: block; font-weight: 700; } .today-list small { color: var(--muted); font-size: .85rem; }
+.today-list a > .ico { width: 1rem; height: 1rem; color: var(--muted); }
+.today-list li.done b { text-decoration: line-through; text-decoration-color: var(--muted); color: var(--muted); }
+.today-list li.done .nx-ic, .today-list li.done a > .ico { background: var(--good-soft); color: var(--good); }
+
+/* Daily review */
+.daily-bar { width: 160px; height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+.daily-bar i { display: block; height: 100%; background: var(--brand); border-radius: 99px; transition: width .3s; }
+.daily-q { margin-top: .8rem; }
+.daily-fb { margin: .8rem 0 .4rem; padding: .6rem .8rem; border-radius: 10px; }
+.daily-fb.good { background: var(--good-soft); } .daily-fb.good b { color: var(--good); }
+.daily-fb.bad { background: var(--bad-soft); } .daily-fb.bad b { color: var(--bad); }
+.daily-expl { margin: .4rem 0 .8rem; } .daily-expl summary { cursor: pointer; font-weight: 600; }

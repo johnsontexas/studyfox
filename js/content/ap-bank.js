@@ -121,6 +121,7 @@ export function pickAP(pool, n, mode = 'smart') {
 /** Remember the latest result for a question and count it toward today's activity. Caller saves. */
 export function recordAP(cid, q, ok) {
   apDone()[q.id] = { c: ok ? 1 : 0, ts: Date.now(), cid };
+  if (!ok) store.missed('ap:' + q.id, { cid });
   const d = store.data();
   d.activity[today()] = (d.activity[today()] || 0) + 1;
 }

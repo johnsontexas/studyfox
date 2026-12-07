@@ -158,8 +158,33 @@ export const UNLOCKS = {
   follow: (n, u) => `Follow @${u.ig || u.tiktok || u.yt || u.x} on ${u.ig ? 'Instagram' : u.tiktok ? 'TikTok' : u.yt ? 'YouTube' : 'X'}`,
   // Any other page, with your own wording: { kind: 'link', url: 'https://...', text: 'Subscribe on YouTube' }.
   link: (n, u) => u.text,
+  // Just open StudyFox while the item's window is open (needs from/until, e.g. a Santa hat through Jan 6).
+  login: () => 'Log in',
 };
-export const unlockText = (u) => (u && UNLOCKS[u.kind] ? UNLOCKS[u.kind](u.n, u) : '');
+
+/* Limited-time items: any unlock can add from / until dates ('YYYY-MM-DD', inclusive, the student's local time).
+   The item can only be earned inside that window; once earned it stays. Not shown before it starts,
+   and not shown after it ends unless the student earned it. */
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const day = (d) => { const [y, m, dd] = String(d).split('-').map(Number); return new Date(y, m - 1, dd); };
+const short = (d) => { const x = day(d); return `${MONTHS[x.getMonth()]} ${x.getDate()}`; };
+/** 'soon', 'open' or 'ended' for a limited-time item; null if it has no window. */
+export function windowState(item, now = new Date()) {
+  const u = item?.unlock;
+  if (!u || (!u.from && !u.until)) return null;
+  if (u.from && now < day(u.from)) return 'soon';
+  if (u.until && now >= new Date(day(u.until).getTime() + 864e5)) return 'ended';
+  return 'open';
+}
+export function unlockText(u) {
+  if (!u || !UNLOCKS[u.kind]) return '';
+  const base = UNLOCKS[u.kind](u.n, u);
+  if (!u.until && !u.from) return base;
+  if (windowState({ unlock: u }) === 'ended') return `Was limited time, until ${short(u.until)}`;
+  return u.until ? `${base} by ${short(u.until)}` : `${base} from ${short(u.from)}`;
+}
+/** The items a student can see for a part: hides limited-time items that haven't started, or ended unearned. */
+export const visibleItems = (list, had = []) => list.filter((x) => had.includes(x.id) || !['soon', 'ended'].includes(windowState(x)));
 const TAP = ['follow', 'link'];
 /** For tap-to-earn items (follow, review): the page to open. null for every other item. */
 export function followUrl(item) {
@@ -179,6 +204,9 @@ export function isUnlocked(item, stats = {}, had = []) {
   if (!item?.unlock) return true;
   if (had.includes(item.id)) return true;
   if (TAP.includes(item.unlock.kind)) return false;
+  const w = windowState(item);
+  if (w && w !== 'open') return false;
+  if (item.unlock.kind === 'login') return w === 'open';
   return (stats[item.unlock.kind] || 0) >= item.unlock.n;
 }
 
@@ -248,6 +276,11 @@ export function addItems(rows) {
     if (site) item.unlock = { kind: 'follow', [site]: r.unlock[site] };
     else if (r.unlock?.kind === 'link' && /^https:\/\/[^\s"<>]{4,300}$/.test(r.unlock.url || '') && r.unlock.text) item.unlock = { kind: 'link', url: r.unlock.url, text: String(r.unlock.text).slice(0, 80) };
     else if (r.unlock && UNLOCKS[r.unlock.kind] && Number(r.unlock.n) > 0) item.unlock = { kind: r.unlock.kind, n: Number(r.unlock.n) };
+    const date = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(v || '') ? v : null);
+    const from = date(r.unlock?.from), until = date(r.unlock?.until);
+    if (r.unlock?.kind === 'login') { if (!from && !until) continue; item.unlock = { kind: 'login' }; }
+    if (item.unlock && (from || until)) Object.assign(item.unlock, from && { from }, until && { until });
+    else if (r.unlock && (r.unlock.from || r.unlock.until)) continue;
     const hex = (v) => (/^#[0-9a-f]{6}$/i.test(v || '') ? v : null);
     if (r.part === 'fur') { const c = r.colors || {}; if (!hex(c.fur)) continue; Object.assign(item, { fur: c.fur, dark: hex(c.dark) || c.fur, light: hex(c.light) || '#ffffff' }); }
     else if (r.part === 'color') { if (!hex(r.colors?.hex)) continue; item.hex = r.colors.hex; }

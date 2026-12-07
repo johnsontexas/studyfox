@@ -19,6 +19,7 @@ export default function AppLayout() {
       <Stack.Screen name="class/[id]" options={full} />
       <Stack.Screen name="quiz" options={{ ...full, gestureEnabled: false }} />
       <Stack.Screen name="ap-quiz" options={{ ...full, gestureEnabled: false }} />
+      <Stack.Screen name="daily" options={{ ...full, gestureEnabled: false }} />
       <Stack.Screen name="speed" options={{ ...full, gestureEnabled: false }} />
       <Stack.Screen name="exam" options={{ ...full, gestureEnabled: false }} />
       <Stack.Screen name="results/[id]" options={full} />

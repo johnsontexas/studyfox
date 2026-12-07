@@ -65,7 +65,9 @@ async function pull(user: User) {
 async function logActivity(id: string) {
   const key = 'sf_act_' + id, today = new Date().toISOString().slice(0, 10);
   try { if ((await AsyncStorage.getItem(key)) === today) return; await AsyncStorage.setItem(key, today); } catch {}
-  sb!.from('user_activity').upsert({ user_id: id, platform: Platform.OS }, { onConflict: 'user_id,day', ignoreDuplicates: true }).then(({ error }) => { if (error) console.warn(error); });
+  // Country code only (studyfox.org/api/geo, netlify/edge-functions/geo.ts); no IP address is kept.
+  const country = await fetch(`${SITE_URL}/api/geo`).then((r) => (r.ok ? r.json() : {})).then((g: { country?: string }) => g.country || null, () => null);
+  sb!.from('user_activity').upsert({ user_id: id, platform: Platform.OS, country }, { onConflict: 'user_id,day', ignoreDuplicates: true }).then(({ error }) => { if (error) console.warn(error); });
   // Which platforms this account uses; the first one ever recorded is where it signed up (user_platforms).
   sb!.rpc('track_platform', { p: Platform.OS }).then(({ error }) => { if (error) console.warn(error); });
 }
