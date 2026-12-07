@@ -1372,8 +1372,9 @@ h2, .section-title { font-weight: 700; letter-spacing: -.01em; font-size: 1.35re
 .hx-all .ico { width: 1rem; height: 1rem; }
 .hx-facts { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; padding: 1.1rem 0; margin: 0; border-block: 1px solid var(--line); color: var(--muted); font-weight: 600; }
 .hx-backers { border-bottom: 0; padding-bottom: 0; }
-.hx-backers a { display: inline-flex; color: var(--ink); }
-.hx-backers .nl-mark { width: 76px; height: 20px; }
+.hx-backers a { display: inline-flex; align-items: center; line-height: 0; color: var(--ink); }
+.hx-backers .nl-mark { display: block; width: 76px; height: 20px; transform: translateY(-2px); }
+.hx-backers .sn-mark { width: 96px; height: 22px; }
 .sn-mark { width: 84px; -webkit-mask-image: url(/assets/other/sentry-logo.png); mask-image: url(/assets/other/sentry-logo.png); }
 .hx-facts i { width: 4px; height: 4px; border-radius: 50%; background: var(--line-strong); }
 .hx-head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; flex-wrap: wrap; margin: 4.5rem 0 1.4rem; }
