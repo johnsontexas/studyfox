@@ -8,6 +8,8 @@ import { COURSES, SUBJECTS, lessonCount } from '../content/courses.js';
 import { CREATOR } from '../config.js';
 import { newsWidget } from './news.js';
 import { db, cloudEnabled } from '../cloud.js';
+import { onContent } from '../content/live.js';
+import { bank } from '../gen/bank.js';
 
 export function qotdWidget(root, test) {
   const q = questionOfTheDay(test);
@@ -33,7 +35,7 @@ export function qotdWidget(root, test) {
   });
 }
 
-const SUBJECT_ICON = { Math: 'integral', Science: 'flask', English: 'book', History: 'landmark', 'Social Science': 'scale', 'Computer Science': 'code', Arts: 'palette', 'World Languages': 'globe', 'Study Skills': 'brain', 'SAT & ACT': 'target' };
+const SUBJECT_ICON = { Math: 'integral', Science: 'flask', English: 'book', History: 'landmark', 'Social Science': 'scale', 'Computer Science': 'code', Arts: 'palette', 'World Languages': 'globe', 'Health Science': 'heart', Business: 'chart', 'Study Skills': 'brain', 'SAT & ACT': 'target' };
 // Subject rows list a few course names, then a count, so busy subjects stay readable.
 const tileList = (cs) => cs.slice(0, 3).map((c) => esc(c.title)).join(', ') + (cs.length > 3 ? `, and ${cs.length - 3} more` : '');
 
@@ -69,6 +71,7 @@ export function homeView(root) {
   // the last time another page built it (js/gen/bank.js), or the current totals on a first visit.
   let saved = null; try { saved = JSON.parse(localStorage.getItem('sf_bank_counts')); } catch {}
   const nSat = saved?.sat || 1754, nAct = saved?.act || 2312;
+  const nAp = +(localStorage.getItem('sf_ap_q_count') || 7074);
   let nStu = 0; try { nStu = +localStorage.getItem('sf_student_count') || 0; } catch {}
   const ap = COURSES.filter((c) => /^AP /.test(c.title));
   const apNames = [...new Set(ap.map((c) => c.title.replace(/^AP /, '').replace(/:.*$/, '').replace(/ and Composition$/, '').trim()))];
@@ -79,25 +82,24 @@ export function homeView(root) {
   <section class="hero2 hx">
     <div class="hero2-inner">
       <div class="hero2-copy">
-        <a class="app-pill" href="https://apps.apple.com/us/app/studyfox/id6818336079" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.61 2.79-.41 6.92 1.16 9.18.77 1.1 1.68 2.35 2.88 2.3 1.16-.05 1.6-.75 3-.75s1.79.75 3.01.72c1.24-.02 2.03-1.12 2.79-2.23.88-1.28 1.24-2.52 1.26-2.58-.03-.01-2.42-.93-2.45-3.7zM14.1 5.86c.64-.77 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.78-.97 2.83 1.02.08 2.07-.52 2.71-1.29z"/></svg> Now live on the App Store</a><a class="app-pill" href="https://play.google.com/store/apps/details?id=org.studyfox" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.87 3.23A11.4 11.4 0 0 0 12 8.150c-1.78 0-3.46.37-4.91 1L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48C3.25 11.2 1.1 14.4.75 18h22.5c-.35-3.6-2.5-6.8-5.65-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg> Now on Google Play</a>
         <h1 class="hx-h1">Study every<br>class. <span>Free.</span></h1>
-        <p class="lead">Courses for ${COURSES.length} classes including every AP subject, flashcards, and a <span class="bank-n">${(nSat + nAct).toLocaleString()}</span>-question SAT and ACT bank. Built by a student, for students. No ads, ever.</p>
+        <p class="lead">Courses for <span class="course-n">${COURSES.length}</span> classes including every AP subject, flashcards, and a <span class="bank-n">${(nSat + nAct).toLocaleString()}</span>-question SAT and ACT bank. Built by a student, for students. No ads, ever.</p>
         <div class="row gap wrap">${cta}<a class="btn lg ghost" href="#/learn">Browse courses</a></div>
-        <div class="app-dls"><a class="btn lg app-dl" href="https://apps.apple.com/us/app/studyfox/id6818336079" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.61 2.79-.41 6.92 1.16 9.18.77 1.1 1.68 2.35 2.88 2.3 1.16-.05 1.6-.75 3-.75s1.79.75 3.01.72c1.24-.02 2.03-1.12 2.79-2.23.88-1.28 1.24-2.52 1.26-2.58-.03-.01-2.42-.93-2.45-3.7zM14.1 5.86c.64-.77 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.78-.97 2.83 1.02.08 2.07-.52 2.71-1.29z"/></svg> Download iOS</a><a class="btn lg app-dl" href="https://play.google.com/store/apps/details?id=org.studyfox" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.87 3.23A11.4 11.4 0 0 0 12 8.150c-1.78 0-3.46.37-4.91 1L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48C3.25 11.2 1.1 14.4.75 18h22.5c-.35-3.6-2.5-6.8-5.65-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg> Download Android</a></div>
+        <div class="app-dls"><a class="btn lg app-dl" href="https://apps.apple.com/us/app/studyfox/id6818336079" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.61 2.79-.41 6.92 1.16 9.18.77 1.1 1.68 2.35 2.88 2.3 1.16-.05 1.6-.75 3-.75s1.79.75 3.01.72c1.24-.02 2.03-1.12 2.79-2.23.88-1.28 1.24-2.52 1.26-2.58-.03-.01-2.42-.93-2.45-3.7zM14.1 5.86c.64-.77 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.78-.97 2.83 1.02.08 2.07-.52 2.71-1.29z"/></svg> Download iOS</a><a class="btn lg app-dl" href="https://play.google.com/store/apps/details?id=org.studyfox" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.87 3.23A11.4 11.4 0 0 0 12 8.15c-1.78 0-3.46.37-4.91 1L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48C3.25 11.2 1.1 14.4.75 18h22.5c-.35-3.6-2.5-6.8-5.65-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg> Download Android</a></div>
         <nav class="hx-links" aria-label="Explore StudyFox"><a href="/courses/">All courses</a><a href="/ap/">AP classes</a><a href="/sat-act/">SAT &amp; ACT prep</a><a href="/flashcards/">Flashcards</a><a href="/sitemap/">Site map</a><a href="https://apps.apple.com/us/app/studyfox/id6818336079" target="_blank" rel="noopener">iPhone app</a><a href="https://play.google.com/store/apps/details?id=org.studyfox" target="_blank" rel="noopener">Android app</a></nav>
         <p class="join-n"${nStu ? '' : ' hidden'}><span class="join-ic">${joinFoxes(nStu)}</span><span><b class="stu-n">${nStu.toLocaleString()}</b><span class="stu-l">${nStu === 1 ? 'student already studies here. Join them.' : 'students already study here. Join them.'}</span></span></p>
-        <a class="hx-netlify" href="https://www.netlify.com" target="_blank" rel="noopener"><span>Built with</span><span class="nl-mark" role="img" aria-label="Netlify"></span></a>
       </div>
       <div class="hx-pop">
         <p class="hx-k">Popular right now</p>
         ${popular.map(([id, tag, sub]) => `<a class="hx-row" href="#/learn/${id}"><span class="hx-tag hx-tag-${tag.toLowerCase()}">${icon(tag.toLowerCase())}<i>${tag}</i></span><span><b>${esc(byId[id].title.replace(/^AP /, ''))}</b><small>${sub}</small></span>${icon('arrow')}</a>`).join('')}
-        <a class="hx-all" href="#/learn">All ${COURSES.length} courses ${icon('arrow')}</a>
+        <a class="hx-all" href="#/learn">All <span class="course-n">${COURSES.length}</span> courses ${icon('arrow')}</a>
       </div>
     </div>
   </section>
 
   <section class="page home2 hx">
-    <p class="hx-facts">${COURSES.length} courses <i></i> ${lessonCount()} lessons <i></i> <span class="bank-n">${(nSat + nAct).toLocaleString()}</span> practice questions <i></i> 25+ languages <i></i> free for everyone</p>
+    <p class="hx-facts hx-backers"><span>Supported by</span><a href="https://www.netlify.com" target="_blank" rel="noopener"><span class="nl-mark" role="img" aria-label="Netlify"></span></a><i></i><a href="https://sentry.io" target="_blank" rel="noopener"><span class="nl-mark sn-mark" role="img" aria-label="Sentry"></span></a></p>
+    <p class="hx-facts"><span class="course-n">${COURSES.length}</span> courses <i></i> <span class="lesson-n">${lessonCount()}</span> lessons <i></i> <span class="all-q">${(nSat + nAct + nAp).toLocaleString()}</span> practice questions <i></i> 25+ languages <i></i> free for everyone</p>
 
     <div class="hx-head"><h2>Try today's question.</h2><a href="#/practice">Open the SAT &amp; ACT bank ${icon('arrow')}</a></div>
     <div class="hx-bento">
@@ -149,6 +151,8 @@ export function homeView(root) {
   </section>`;
   fill(root, html);
   liveStudentCount(root);
+  liveQuestionCount(root, nSat + nAct);
+  liveCounts(root);
   qotdWidget(root.querySelector('#hxQotd'), 'SAT');
   newsWidget(root.querySelector('#newsSlot'));
 }
@@ -168,5 +172,36 @@ async function liveStudentCount(root) {
     el.querySelector('.join-ic').innerHTML = joinFoxes(data);
     el.querySelector('.stu-l').textContent = data === 1 ? 'student already studies here. Join them.' : 'students already study here. Join them.';
     el.hidden = false;
+  } catch {}
+}
+
+// Real course, lesson and SAT/ACT bank counts: now, and again whenever live content from Supabase arrives.
+function liveCounts(root) {
+  const set = (sel, n) => root.querySelectorAll(sel).forEach((el) => { el.textContent = n.toLocaleString(); });
+  const run = () => {
+    if (!root.isConnected) return off();
+    set('.course-n', COURSES.length); set('.lesson-n', lessonCount());
+    try {
+      const sat = bank('SAT').length, act = bank('ACT').length;
+      set('.bank-sat', sat); set('.bank-act', act); set('.bank-n', sat + act);
+      const ap = +(localStorage.getItem('sf_ap_q_count') || 0);
+      if (ap) set('.all-q', sat + act + ap);
+      root.dataset.bankBase = sat + act;
+    } catch {}
+  };
+  const off = onContent(run);
+  (window.requestIdleCallback || setTimeout)(run);
+}
+
+// Course question count from Supabase (head-only count), cached so the facts line stays current.
+async function liveQuestionCount(root, base) {
+  if (!cloudEnabled) return;
+  try {
+    const sb = await db();
+    const { count, error } = await sb.from('ap_questions').select('id', { count: 'exact', head: true });
+    if (error || !(count > 0)) return;
+    try { localStorage.setItem('sf_ap_q_count', String(count)); } catch {}
+    const el = root.querySelector('.all-q');
+    if (el) el.textContent = ((+root.dataset.bankBase || base) + count).toLocaleString();
   } catch {}
 }
