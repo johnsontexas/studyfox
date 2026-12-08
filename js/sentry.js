@@ -19,5 +19,7 @@
     replaysSessionSampleRate: 0,
     replaysOnErrorSampleRate: 1.0,
     enableLogs: true,
+    // Injected by in-app browsers' native bridges (Android WebViews, some iOS apps), not StudyFox code (STUDYFOX-WEB-K/G).
+    ignoreErrors: [/WebViewJavascriptBridge/, /Java bridge method invocation error/],
   });
 })();
