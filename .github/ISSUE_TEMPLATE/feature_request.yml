@@ -1,0 +1,21 @@
+name: Feature or content request
+description: Suggest a feature, or report a wrong answer or missing topic
+labels: [enhancement]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Type
+      options:
+        - New feature
+        - Content fix (wrong answer, typo)
+        - Missing topic or course
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Describe the idea or the fix. For content, include the course, unit, and question.
+    validations:
+      required: true
