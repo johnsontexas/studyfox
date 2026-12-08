@@ -65,7 +65,8 @@ export async function linkProvider(provider) {
 }
 
 // Shared client for public tables (news, site status). Waits for the session so admin writes carry it.
-export async function db() { const c = await client(); if (ready) await ready.catch(() => {}); return c; }
+// Null when supabase-js could not load (blocked CDN, offline); callers already treat null as "no cloud" (Sentry STUDYFOX-WEB-F/E).
+export async function db() { let c; try { c = await client(); } catch (e) { console.warn(e); return null; } if (ready) await ready.catch(() => {}); return c; }
 
 let adminCheck = null;
 // Server decides admin rights (public.is_admin); this only hides admin UI from everyone else.

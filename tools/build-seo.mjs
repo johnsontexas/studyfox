@@ -30,6 +30,24 @@ async function loadLive() {
 }
 await loadLive();
 
+// AP practice questions (table ap_questions), grouped by course. Units are tagged with the lesson title they belong to.
+async function loadAPQuestions() {
+  const out = new Map();
+  try {
+    for (let from = 0; ; from += 1000) {
+      const r = await fetch(`${SUPABASE_URL}/rest/v1/ap_questions?select=id,course_id,unit,difficulty,stem,choices,answer,expl&hidden=eq.false&challenge=eq.false&order=id`,
+        { headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, Range: `${from}-${from + 999}` } });
+      if (!r.ok) throw new Error(`ap_questions: ${r.status}`);
+      const rows = await r.json();
+      for (const q of rows) { if (!out.has(q.course_id)) out.set(q.course_id, []); out.get(q.course_id).push(q); }
+      if (rows.length < 1000) break;
+    }
+    console.log(`Loaded ${[...out.values()].reduce((n, a) => n + a.length, 0)} AP practice questions.`);
+  } catch (e) { console.warn('Could not load AP questions, skipping practice pages:', e.message); }
+  return out;
+}
+const AP_QS = await loadAPQuestions();
+
 // ---------- helpers ----------
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const strip = (html) => String(html ?? '').replace(/<[^>]+>/g, ' ').replace(/\$([^$]+)\$/g, '$1').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
@@ -153,11 +171,35 @@ page({
   body: `<p class="lede">Free flashcard decks you can study in the app with Learn, Test and Match modes, or copy and edit as your own.</p><ul class="cards">${BUILTIN_DECKS.map((d) => `<li><a href="${deckUrl(d)}"><b>${esc(d.title)}</b></a><span class="meta">${esc(d.tag)} · ${d.cards.length} cards</span><p>${esc(d.desc)}</p></li>`).join('')}</ul>`,
 });
 
+// ---------- AP practice question pages ----------
+const PER_PAGE = 20;
+const practiceUrl = (c, unit) => `/courses/${c.id}/practice/${unit ? slug(unit) + '/' : ''}`;
+const fmtQ = (x) => (/<[a-z/]/i.test(String(x ?? '')) ? String(x) : esc(x));
+function practiceUnits(c) {
+  const qs = AP_QS.get(c.id) || [];
+  const titles = c.lessons.map((l) => l.title);
+  const by = new Map();
+  for (const q of qs) { if (!by.has(q.unit)) by.set(q.unit, []); by.get(q.unit).push(q); }
+  return [...by.entries()]
+    .sort(([a], [b]) => ((titles.indexOf(a) + 1 || 999) - (titles.indexOf(b) + 1 || 999)) || a.localeCompare(b, undefined, { numeric: true }))
+    .map(([unit, list]) => {
+      // A fixed, even spread across difficulty, so the page stays the same between builds.
+      const sorted = [...list].sort((x, y) => (x.difficulty || 0) - (y.difficulty || 0) || x.id - y.id);
+      const step = Math.max(1, sorted.length / PER_PAGE);
+      const shown = [];
+      for (let i = 0; i < sorted.length && shown.length < PER_PAGE; i += step) shown.push(sorted[Math.floor(i)]);
+      return { unit, total: list.length, shown, lesson: c.lessons.find((l) => l.title === unit) };
+    });
+}
+const unitHeading = (c, unit) => (/^unit\b/i.test(unit) ? `${c.title} ${unit}` : `${c.title}: ${unit}`);
+
 // ---------- courses and lessons ----------
 for (const c of COURSES) {
   const crumbsC = [{ name: c.ap ? 'AP classes' : c.subject === 'SAT & ACT' ? 'SAT & ACT prep' : 'Courses', path: c.ap ? '/ap/' : c.subject === 'SAT & ACT' ? '/sat-act/' : '/courses/' }, { name: c.title, path: courseUrl(c) }];
   const deck = BUILTIN_DECKS.find((d) => slug(d.title).startsWith(slug(c.title)) || d.title.startsWith(c.title + ' '));
   const mins = c.lessons.reduce((n, l) => n + (l.mins || 0), 0);
+  const pUnits = c.ap ? practiceUnits(c) : [];
+  const pTotal = pUnits.reduce((n, u) => n + u.total, 0);
   const cImg = card(`course-${c.id}`, c.title, c.ap ? `Free review notes for every unit · ${c.lessons.length} lessons` : `Free course · ${c.lessons.length} lessons`, c.ap ? 'AP review' : (c.subject || 'Course'));
   page({
     path: courseUrl(c), title: c.ap ? `${c.title} Review: Free Notes for Every Unit` : `${c.title}: Free Course`, h1: c.title, crumbs: crumbsC,
@@ -165,6 +207,7 @@ for (const c of COURSES) {
     desc: clip(`Free ${c.title} ${c.ap ? 'review' : 'course'}: ${c.blurb}`),
     body: `<p class="lede">${esc(c.blurb)}</p><p class="meta">${esc(c.level || c.subject)} · ${c.lessons.length} lessons · about ${mins} minutes</p>
 <h2>Lessons</h2><ol class="lessons">${c.lessons.map((l) => `<li><a href="${lessonUrl(c, l)}">${esc(l.title)}</a><span class="meta">${l.mins ? l.mins + ' min' : ''}</span><p>${esc(clip(strip(l.body), 160))}</p></li>`).join('')}</ol>
+${pUnits.length ? `<h2>Practice questions</h2><p>${pTotal} ${esc(c.title)} practice questions with answers and explanations. <a href="${practiceUrl(c)}">See all practice questions</a>.</p><ul class="plain cols">${pUnits.map((u) => `<li><a href="${practiceUrl(c, u.unit)}">${esc(u.unit)}</a></li>`).join('')}</ul>` : ''}
 ${deck ? `<h2>Flashcards</h2><p><a href="${deckUrl(deck)}">${esc(deck.title)}</a>: ${deck.cards.length} cards.</p>` : ''}`,
     jsonld: [{ '@type': 'Course', name: c.title, description: c.blurb, url: SITE + courseUrl(c), inLanguage: 'en', isAccessibleForFree: true, educationalLevel: c.level || 'High school',
       provider: { '@type': 'Organization', name: 'StudyFox', sameAs: SITE, logo: SITE + '/assets/logo-512.png' }, image: imgUrl(cImg), offers: { '@type': 'Offer', category: 'Free', price: 0, priceCurrency: 'USD' },
@@ -184,7 +227,7 @@ ${deck ? `<h2>Flashcards</h2><p><a href="${deckUrl(deck)}">${esc(deck.title)}</a
       priority: 0.6, section: 'Lessons', image: cImg, showImage: false, appLink: `/#/learn/${c.id}/${l.id}`,
       desc: clip(`${c.title}, ${l.title}: ${text}`),
       body: `<p class="meta">${esc(c.title)} · Lesson ${i + 1} of ${c.lessons.length}${l.mins ? ` · ${l.mins} min read` : ''}</p>
-<article class="lesson">${l.body}</article>${checkHtml}
+<article class="lesson">${l.body}</article>${checkHtml}${(() => { const pu = pUnits.find((u) => u.lesson === l); return pu ? `<p class="cta"><a class="btn" href="${practiceUrl(c, pu.unit)}">Practice ${esc(pu.unit)}</a> <span>${pu.total} questions with answers and explanations.</span></p>` : ''; })()}
 <nav class="pager">${prev ? `<a href="${lessonUrl(c, prev)}">Previous: ${esc(prev.title)}</a>` : '<span></span>'}${next ? `<a href="${lessonUrl(c, next)}">Next: ${esc(next.title)}</a>` : `<a href="${courseUrl(c)}">Back to ${esc(c.title)}</a>`}</nav>`,
       jsonld: [
         { '@type': 'LearningResource', name: l.title, description: clip(text, 300), url: SITE + lessonUrl(c, l), learningResourceType: 'Lesson', isAccessibleForFree: true, image: imgUrl(cImg), inLanguage: 'en', educationalLevel: c.level || 'High school', timeRequired: l.mins ? `PT${l.mins}M` : undefined, isPartOf: { '@type': 'Course', name: c.title, url: SITE + courseUrl(c) }, author: { '@type': 'Person', name: CREATOR } },
@@ -192,6 +235,35 @@ ${deck ? `<h2>Flashcards</h2><p><a href="${deckUrl(deck)}">${esc(deck.title)}</a
       ],
     });
   });
+
+  if (pUnits.length) {
+    const crumbsP = [...crumbsC, { name: 'Practice questions', path: practiceUrl(c) }];
+    page({
+      path: practiceUrl(c), title: `${c.title} Practice Questions by Unit`, h1: `${c.title} Practice Questions`, crumbs: crumbsP,
+      priority: 0.8, section: 'Practice', appLink: `/#/ap/${c.id}`, image: cImg, showImage: false,
+      desc: clip(`${pTotal} free ${c.title} practice questions sorted by unit, each with the answer and an explanation. Multiple choice in the style of the AP exam.`),
+      body: `<p class="lede">${pTotal} multiple-choice ${esc(c.title)} practice questions, written to match the AP course units. Every question has the answer and an explanation. Pick a unit to start.</p>
+<ol class="lessons">${pUnits.map((u) => `<li><a href="${practiceUrl(c, u.unit)}">${esc(u.unit)}</a><span class="meta">${u.total} questions</span></li>`).join('')}</ol>`,
+    });
+    pUnits.forEach((u, i) => {
+      const prev = pUnits[i - 1], next = pUnits[i + 1];
+      const head = unitHeading(c, u.unit);
+      const qsHtml = u.shown.map((q, n) => `<section class="check"><h2>Question ${n + 1}</h2><p>${fmtQ(q.stem)}</p><ol type="A">${(q.choices || []).map((x) => `<li>${fmtQ(x)}</li>`).join('')}</ol>
+<details><summary>Show answer</summary><p><b>Answer: ${String.fromCharCode(65 + q.answer)}.</b> ${fmtQ(q.expl || '')}</p></details></section>`).join('\n');
+      page({
+        path: practiceUrl(c, u.unit), title: `${head} Practice Questions`, h1: `${head} Practice Questions`, crumbs: [...crumbsP, { name: u.unit, path: practiceUrl(c, u.unit) }],
+        priority: 0.7, section: 'Practice', appLink: `/#/ap/${c.id}`, image: cImg, showImage: false,
+        desc: clip(`Free ${head} practice questions with answers and explanations. ${strip(u.shown[0]?.stem || '')}`),
+        body: `<p class="meta">${esc(c.title)} · ${u.shown.length} of ${u.total} questions shown · answers and explanations included</p>
+${u.lesson ? `<p>Review first: <a href="${lessonUrl(c, u.lesson)}">${esc(u.lesson.title)} lesson</a>.</p>` : ''}
+${qsHtml}
+<p class="cta"><a class="btn" href="/#/ap/${c.id}">Practice all ${u.total} questions</a> <span>The app picks questions you missed, tracks your score and explains every choice.</span></p>
+<nav class="pager">${prev ? `<a href="${practiceUrl(c, prev.unit)}">Previous: ${esc(prev.unit)}</a>` : '<span></span>'}${next ? `<a href="${practiceUrl(c, next.unit)}">Next: ${esc(next.unit)}</a>` : `<a href="${practiceUrl(c)}">All ${esc(c.title)} units</a>`}</nav>`,
+        jsonld: [{ '@type': 'Quiz', name: `${head} Practice Questions`, about: { '@type': 'Thing', name: u.unit }, educationalLevel: 'High school', isAccessibleForFree: true, inLanguage: 'en', url: SITE + practiceUrl(c, u.unit),
+          hasPart: u.shown.map((q) => ({ '@type': 'Question', eduQuestionType: 'Multiple choice', text: strip(q.stem), acceptedAnswer: { '@type': 'Answer', text: strip(q.choices[q.answer]) }, suggestedAnswer: q.choices.filter((_, j) => j !== q.answer).map((x) => ({ '@type': 'Answer', text: strip(x) })) })) }],
+      });
+    });
+  }
 }
 
 // ---------- flashcard decks ----------
@@ -207,7 +279,7 @@ for (const d of BUILTIN_DECKS) {
 }
 
 // ---------- HTML site map ----------
-const sections = ['Hubs', 'Courses', 'Lessons', 'Flashcards'];
+const sections = ['Hubs', 'Courses', 'Practice', 'Lessons', 'Flashcards'];
 page({
   path: '/sitemap/', title: 'Site Map', priority: 0.3, section: 'Hubs', showImage: false,
   desc: `Every page on StudyFox: ${COURSES.length} courses, ${totalLessons} lessons and ${BUILTIN_DECKS.length} flashcard decks for high school, AP, SAT and ACT.`,
@@ -215,6 +287,7 @@ page({
   body: `<p class="lede">Every page on StudyFox, grouped by course.</p>
 <h2>Main pages</h2><ul class="plain"><li><a href="/">Home</a></li><li><a href="/courses/">All courses</a></li><li><a href="/ap/">AP classes</a></li><li><a href="/sat-act/">SAT and ACT prep</a></li><li><a href="/flashcards/">Flashcards</a></li></ul>
 ${SUBJECTS.filter((s) => coursesIn(s).length).map((s) => `<h2>${esc(s)}</h2>${coursesIn(s).map((c) => `<h3><a href="${courseUrl(c)}">${esc(c.title)}</a></h3><ul class="plain cols">${c.lessons.map((l) => `<li><a href="${lessonUrl(c, l)}">${esc(l.title)}</a></li>`).join('')}</ul>`).join('')}`).join('')}
+<h2>AP practice questions</h2><ul class="plain cols">${ap.filter((c) => AP_QS.has(c.id)).map((c) => `<li><a href="${practiceUrl(c)}">${esc(c.title)} practice questions</a></li>`).join('')}</ul>
 <h2>Flashcard decks</h2><ul class="plain cols">${BUILTIN_DECKS.map((d) => `<li><a href="${deckUrl(d)}">${esc(d.title)}</a></li>`).join('')}</ul>`,
 });
 
@@ -238,6 +311,7 @@ const xml = `<?xml version="1.0" encoding="UTF-8"?>
   Sections:
     Home and hubs ....... ${urls.filter((u) => u.section === 'Hubs').length + 1} pages: home, all courses, AP classes, SAT and ACT prep, flashcards, site map
     Courses ............. ${urls.filter((u) => u.section === 'Courses').length} pages: one overview per course with its lesson list
+    Practice ............ ${urls.filter((u) => u.section === 'Practice').length} pages: AP practice questions by unit, with answers and explanations
     Lessons ............. ${urls.filter((u) => u.section === 'Lessons').length} pages: full lesson text, worked examples and a check question with the answer
     Flashcards .......... ${urls.filter((u) => u.section === 'Flashcards').length} pages: every card in each free deck
 
