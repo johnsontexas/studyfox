@@ -71,6 +71,8 @@ const load_donate = () => import('./views/donate.js');
 const donateView = lazy(load_donate, 'donateView');
 const load_sponsor = () => import('./views/sponsor.js');
 const sponsorView = lazy(load_sponsor, 'sponsorView');
+const load_stats = () => import('./views/stats.js');
+const statsView = lazy(load_stats, 'statsView');
 const load_download = () => import('./views/download.js');
 const downloadView = lazy(load_download, 'downloadView');
 // Chrome and Edge offer "install this site" once, at load; keep it for the Download page's Install button.
@@ -101,7 +103,7 @@ const routes = [
   ['/learn', learnHubView], ['/learn/:course', courseView], ['/learn/:course/:lesson', lessonView],
   ['/formulas', formulasView], ['/calculator', calculatorView], ['/speed', speedView],
   ['/ap', apHubView], ['/ap/:course', apCourseView], ['/hardest', (m) => apCourseView(m, { course: 'hardest' })], ['/about', aboutView], ['/contributors', contributorsView], ['/contributors/sharers', sharersView], ['/news', newsView], ['/admin', adminView], ['/admin/content', contentAdminView], ['/contact', contactView],
-  ['/donate', donateView], ['/sponsor', sponsorView], ['/download', downloadView], ['/privacy', privacyView], ['/terms', termsView], ['/welcome', welcomeView], ['/too-young', ageBlockedView],
+  ['/donate', donateView], ['/sponsor', sponsorView], ['/stats', statsView], ['/download', downloadView], ['/privacy', privacyView], ['/terms', termsView], ['/welcome', welcomeView], ['/too-young', ageBlockedView],
 ];
 
 function match(path) {
@@ -159,7 +161,7 @@ function tabShell(main, m, tabs) {
   return r;
 }
 
-const PUBLIC = ['/', '/about', '/contributors', '/contributors/sharers', '/news', '/contact', '/donate', '/sponsor', '/download', '/login', '/signup', '/privacy', '/terms', '/too-young'];
+const PUBLIC = ['/', '/about', '/contributors', '/contributors/sharers', '/news', '/contact', '/donate', '/sponsor', '/stats', '/download', '/login', '/signup', '/privacy', '/terms', '/too-young'];
 export const AFTER_LOGIN = 'sf_after_login';
 
 let cleanup = null;
@@ -202,7 +204,7 @@ function router() {
   try { cleanup = (tabGroup(m.pat) ? tabShell(main, m, tabGroup(m.pat)[1]) : m.view(main, m.params)) || null; }
   catch (e) { console.error(e); main.innerHTML = `<div class="page narrow"><h1>Something went wrong</h1><pre class="err">${esc(e.stack || e)}</pre><a class="btn" href="#/">Go home</a></div>`; }
   delete main.dataset.shell;
-  const title = { '/': store.user() ? 'Dashboard' : 'Free Study Material for School', '/learn': 'Free Courses', '/privacy': 'Privacy Policy', '/terms': 'Terms of Use', '/speed': 'Speed Practice', '/donate': 'Donate', '/sponsor': 'Sponsor', '/download': 'Download the App', '/news': 'News', '/contact': 'Contact', '/about': 'About', '/contributors': 'Contributors', '/contributors/sharers': 'Top sharers', '/admin': 'Admin', '/welcome': 'Welcome', '/too-young': 'Welcome' }[path] || (path.startsWith('/learn') ? 'Free Courses' : path.startsWith('/ap') ? 'Class Practice' : null) || path.split('/')[1]?.replace(/^\w/, (c) => c.toUpperCase());
+  const title = { '/': store.user() ? 'Dashboard' : 'Free Study Material for School', '/learn': 'Free Courses', '/privacy': 'Privacy Policy', '/terms': 'Terms of Use', '/speed': 'Speed Practice', '/donate': 'Donate', '/sponsor': 'Sponsor', '/stats': 'Usage Report', '/download': 'Download the App', '/news': 'News', '/contact': 'Contact', '/about': 'About', '/contributors': 'Contributors', '/contributors/sharers': 'Top sharers', '/admin': 'Admin', '/welcome': 'Welcome', '/too-young': 'Welcome' }[path] || (path.startsWith('/learn') ? 'Free Courses' : path.startsWith('/ap') ? 'Class Practice' : null) || path.split('/')[1]?.replace(/^\w/, (c) => c.toUpperCase());
   document.title = `${BRAND} · ${title || 'Free Study Material for School'}`;
 }
 
@@ -232,7 +234,7 @@ function boot() {
         <a class="foot-ig" id="iosLink" href="${IOS_APP_URL}" target="_blank" rel="noopener">${icon('down')}Get the iPhone app</a>
         <p class="foot-mail">Support: <a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a></p></div>
       <nav class="foot-links" aria-label="Study guides"><a href="/courses/">All study guides</a><a href="/ap/">AP study guides</a><a href="/sat-act/">SAT &amp; ACT guides</a><a href="/flashcards/">Flashcard decks</a><a href="/sitemap/">Site map</a></nav>
-      <nav class="foot-links" aria-label="Footer"><a href="#/news">News</a><a href="#/about">About</a><a href="#/contributors">Contributors</a><a href="#/contact">Contact</a><a href="#/donate">Donate</a><a href="#/sponsor">Sponsor</a><a href="#/privacy">Privacy</a><a href="#/terms">Terms</a></nav>
+      <nav class="foot-links" aria-label="Footer"><a href="#/news">News</a><a href="#/about">About</a><a href="#/contributors">Contributors</a><a href="#/contact">Contact</a><a href="#/donate">Donate</a><a href="#/sponsor">Sponsor</a><a href="#/stats">Stats</a><a href="#/privacy">Privacy</a><a href="#/terms">Terms</a></nav>
       <p class="foot-legal">SAT®, AP®, and ACT® are trademarks of their respective owners, which are not affiliated with and do not endorse this site. Questions are original and generated for practice; scores are estimates.</p>
       <p class="foot-legal foot-netlify"><a href="https://www.netlify.com" target="_blank" rel="noopener" aria-label="This site is powered by Netlify"><span>This site is powered by</span><img class="netlify-logo" src="/assets/other/netlify-logo.png" alt="Netlify" width="91" height="24"></a></p>
       <p class="foot-legal foot-netlify foot-sentry"><a href="https://sentry.io" target="_blank" rel="noopener" aria-label="Error monitoring by Sentry"><span>Error monitoring by</span><img class="netlify-logo sentry-logo" src="/assets/other/sentry-logo.png" alt="Sentry" width="96" height="22"></a></p>

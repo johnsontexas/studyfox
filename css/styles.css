@@ -1841,6 +1841,7 @@ a.app-banner { text-decoration: none; color: inherit; }
 .daily-fb.good { background: var(--good-soft); } .daily-fb.good b { color: var(--good); }
 .daily-fb.bad { background: var(--bad-soft); } .daily-fb.bad b { color: var(--bad); }
 .daily-expl { margin: .4rem 0 .8rem; } .daily-expl summary { cursor: pointer; font-weight: 600; }
+.course-notice { display: flex; gap: .6rem; align-items: flex-start; background: var(--surface-2); border-left: 3px solid var(--warn, #d08a00); border-radius: 8px; padding: .7rem 1rem; margin: .8rem 0 1rem; font-size: .92rem; } .course-notice svg { flex: none; margin-top: .15rem; width: 18px; height: 18px; }
 
 /* Download page */
 .dl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
@@ -1856,3 +1857,17 @@ a.app-banner { text-decoration: none; color: inherit; }
 /* Keep the full nav on one line now that it has a Download link: icon-only Share and tighter links until it collapses at 1120px. */
 @media (max-width: 1440px) and (min-width: 1121px) { .nav-right .share-btn span { display: none; } .links a, .nav-study a { padding-inline: .5rem; } }
 @media (max-width: 1220px) and (min-width: 1121px) { .links a, .nav-study a { padding-inline: .38rem; } .links { gap: 0; } .nav-study { margin: 0 .15rem; } }
+
+/* Usage report (#/stats) */
+.st-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; } @media (max-width: 560px) { .st-tiles { grid-template-columns: 1fr 1fr; } }
+.st-tile { display: grid; gap: .15rem; padding: 1rem; } .st-tile b { font-size: 1.7rem; font-variant-numeric: tabular-nums; } .st-tile span { font-weight: 600; } .st-tile small { color: var(--muted); font-size: .8rem; }
+.st-delta { font-size: .78rem; font-weight: 600; } .st-delta.up { color: var(--brand); } .st-delta.down { color: #c0392b; }
+.st-range { display: flex; gap: .35rem; }
+.st-chart { width: 100%; height: auto; display: block; overflow: visible; }
+.st-grid { stroke: var(--line); } .st-ax { fill: var(--muted); font-size: 11px; }
+.st-bar { fill: var(--accent); opacity: .75; } .st-line { fill: none; stroke: var(--brand); stroke-width: 2.5; stroke-linejoin: round; }
+.st-legend { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; margin: 0; }
+.st-k { display: inline-block; width: 14px; height: 10px; border-radius: 2px; } .st-k.line { height: 3px; background: var(--brand); } .st-k.bar { background: var(--accent); opacity: .75; margin-left: .6rem; }
+.st-two { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; } @media (max-width: 760px) { .st-two { grid-template-columns: 1fr; } }
+.st-goat { border-left: 4px solid var(--brand); } .st-goat p { margin: 0; }
+@media print { .stats { max-width: none; } .st-tile b { font-size: 1.4rem; } }
