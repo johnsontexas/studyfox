@@ -2,7 +2,7 @@
  {
   "file": "courses",
   "title": "Free Courses",
-  "sub": "49 classes, 301 lessons, all free",
+  "sub": "55 classes, 349 lessons, all free",
   "kicker": "StudyFox courses"
  },
  {
@@ -25,20 +25,20 @@
  },
  {
   "file": "course-algebra-1",
-  "title": "Algebra 1 Essentials",
-  "sub": "Free course · 6 lessons",
+  "title": "Algebra 1",
+  "sub": "Free course · 8 lessons",
   "kicker": "Math"
  },
  {
   "file": "course-geometry",
-  "title": "Geometry Essentials",
-  "sub": "Free course · 5 lessons",
+  "title": "Geometry",
+  "sub": "Free course · 8 lessons",
   "kicker": "Math"
  },
  {
   "file": "course-precalc",
-  "title": "Algebra 2 & Precalculus",
-  "sub": "Free course · 4 lessons",
+  "title": "Algebra 2 and Precalculus",
+  "sub": "Free course · 8 lessons",
   "kicker": "Math"
  },
  {
@@ -67,20 +67,20 @@
  },
  {
   "file": "course-biology",
-  "title": "Biology Essentials",
-  "sub": "Free course · 5 lessons",
+  "title": "Biology",
+  "sub": "Free course · 8 lessons",
   "kicker": "Science"
  },
  {
   "file": "course-chemistry",
-  "title": "Chemistry Essentials",
-  "sub": "Free course · 5 lessons",
+  "title": "Chemistry",
+  "sub": "Free course · 8 lessons",
   "kicker": "Science"
  },
  {
   "file": "course-physics",
-  "title": "Physics Essentials",
-  "sub": "Free course · 5 lessons",
+  "title": "Physics",
+  "sub": "Free course · 8 lessons",
   "kicker": "Science"
  },
  {
@@ -190,6 +190,12 @@
   "title": "AP U.S. Government and Politics",
   "sub": "Free review notes for every unit · 6 lessons",
   "kicker": "AP review"
+ },
+ {
+  "file": "course-civics-econ",
+  "title": "Civics & Economics Essentials",
+  "sub": "Free course · 6 lessons",
+  "kicker": "Social Science"
  },
  {
   "file": "course-ap-comp-gov",
@@ -316,6 +322,36 @@
   "title": "ACT Science",
   "sub": "Free course · 4 lessons",
   "kicker": "SAT & ACT"
+ },
+ {
+  "file": "course-cna-prep",
+  "title": "CNA Exam Prep",
+  "sub": "Free course · 5 lessons",
+  "kicker": "Health Science"
+ },
+ {
+  "file": "course-emt-basic",
+  "title": "EMT-Basic Exam Prep",
+  "sub": "Free course · 5 lessons",
+  "kicker": "Health Science"
+ },
+ {
+  "file": "course-health-science",
+  "title": "Health Science Foundations",
+  "sub": "Free course · 4 lessons",
+  "kicker": "Health Science"
+ },
+ {
+  "file": "course-anatomy-physiology",
+  "title": "Anatomy & Physiology",
+  "sub": "Free course · 5 lessons",
+  "kicker": "Science"
+ },
+ {
+  "file": "course-deca-prep",
+  "title": "DECA Exam Prep",
+  "sub": "Free course · 5 lessons",
+  "kicker": "Business"
  },
  {
   "file": "deck-sat-vocab-1",

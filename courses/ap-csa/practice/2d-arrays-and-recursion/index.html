@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AP Computer Science A: 2D arrays and recursion Practice Questions · StudyFox</title>
+<meta name="description" content="Free AP Computer Science A: 2D arrays and recursion practice questions with answers and explanations. How do you access the element in row 1, column 2 of…">
+<meta name="author" content="Daniel Johnson">
+<link rel="canonical" href="https://studyfox.org/courses/ap-csa/practice/2d-arrays-and-recursion/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="StudyFox">
+<meta property="og:title" content="AP Computer Science A: 2D arrays and recursion Practice Questions · StudyFox">
+<meta property="og:description" content="Free AP Computer Science A: 2D arrays and recursion practice questions with answers and explanations. How do you access the element in row 1, column 2 of…">
+<meta property="og:url" content="https://studyfox.org/courses/ap-csa/practice/2d-arrays-and-recursion/">
+<meta property="og:image" content="https://studyfox.org/assets/cards/course-ap-csa.png">
+<meta property="og:image:alt" content="AP Computer Science A: Free review notes for every unit · 6 lessons">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://studyfox.org/assets/cards/course-ap-csa.png">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/studyfox-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&family=Instrument+Sans:wght@400..700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="/css/seo.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"StudyFox","item":"https://studyfox.org/"},{"@type":"ListItem","position":2,"name":"AP classes","item":"https://studyfox.org/ap/"},{"@type":"ListItem","position":3,"name":"AP Computer Science A","item":"https://studyfox.org/courses/ap-csa/"},{"@type":"ListItem","position":4,"name":"Practice questions","item":"https://studyfox.org/courses/ap-csa/practice/"},{"@type":"ListItem","position":5,"name":"2D arrays and recursion","item":"https://studyfox.org/courses/ap-csa/practice/2d-arrays-and-recursion/"}]},{"@type":"Quiz","name":"AP Computer Science A: 2D arrays and recursion Practice Questions","about":{"@type":"Thing","name":"2D arrays and recursion"},"educationalLevel":"High school","isAccessibleForFree":true,"inLanguage":"en","url":"https://studyfox.org/courses/ap-csa/practice/2d-arrays-and-recursion/","hasPart":[{"@type":"Question","eduQuestionType":"Multiple choice","text":"How do you access the element in row 1, column 2 of int[][] g?","acceptedAnswer":{"@type":"Answer","text":"g[1][2]"},"suggestedAnswer":[{"@type":"Answer","text":"g[2][1]"},{"@type":"Answer","text":"g[1, 2]"},{"@type":"Answer","text":"g(1)(2)"}]},{"@type":"Question","eduQuestionType":"Multiple choice","text":"After int[][] g = new int[2][3];, every element of g is:","acceptedAnswer":{"@type":"Answer","text":"0"},"suggestedAnswer":[{"@type":"Answer","text":"null"},{"@type":"Answer","text":"1"},{"@type":"Answer","text":"undefined"}]},{"@type":"Question","eduQuestionType":"Multiple choice","text":"A recursive method is one that:","acceptedAnswer":{"@type":"Answer","text":"calls itself"},"suggestedAnswer":[{"@type":"Answer","text":"uses a loop"},{"@type":"Answer","text":"returns void"},{"@type":"Answer","text":"has no parameters"}]},{"@type":"Question","eduQuestionType":"Multiple choice","text":"For the same g, g[0].length is:","acceptedAnswer":{"@type":"Answer","text":"4"},"suggestedAnswer":[{"@type":"Answer","text":"3"},{"@type":"Answer","text":"12"},{"@type":"Answer","text":"0"}]},{"@type":"Question","eduQuestionType":"Multiple choice","text":"Every recursive method needs a:","acceptedAnswer":{"@type":"Answer","text":"Base case"},"suggestedAnswer":[{"@type":"Answer","text":"Loop"},{"@type":"Answer","text":"Static variable"},{"@type":"Answer","text":"Array"}]},{"@type":"Question","eduQuestionType":"Multiple choice","text":"In Java, a 2D array is really:","acceptedAnswer":{"@type":"Answer","text":"An array of arrays"},"suggestedAnswer":[{"@type":"Answer","text":"A single list"},{"@type":"Answer","text":"A Map"},{"@type":"Answer","text":"A String"}]},{"@type":"Question","eduQuestionType":"Multiple choice","text":"How many elements are in new int[4][5]?","acceptedAnswer":{"@type":"Answer","text":"20"},"suggestedAnswer":[{"@type":"Answer","text":"9"},{"@type":"Answer","text":"5"},{"@type":"Answer","text":"4"}]},{"@type":"Question","eduQuestionType":"Multiple choice","text":"int[][] m = {{1, 2, 3}, {4, 5, 6}}; A nested loop adds every element. What is the sum?","acceptedAnswer":{"@type":"Answer","text":"21"},"suggestedAnswer":[{"@type":"Answer","text":"6"},{"@type":"Answer","text":"15"},{"@type":"Answer","text":"12"}]},{"@type":"Question","eduQuestionType":"Multiple choice","text":"int f(int n) { if (n \u003c= 0) return 0; return 2 + f(n - 1); } What does f(3) return?","acceptedAnswer":{"@type":"Answer","text":"6"},"suggestedAnswer":[{"@type":"Answer","text":"3"},{"@type":"Answer","text":"8"},{"@type":"Answer","text":"0"}]},{"@type":"Question","eduQuestionType":"Multiple choice","text":"int fib(int n) { if (n \u003c= 1) return n; return fib(n - 1) + fib(n - 2); } What does fib(5) return?","acceptedAnswer":{"@type":"Answer","text":"5"},"suggestedAnswer":[{"@type":"Answer","text":"8"},{"@type":"Answer","text":"3"},{"@type":"Answer","text":"13"}]},{"@type":"Question","eduQuestionType":"Multiple choice","text":"Row-major traversal visits:","acceptedAnswer":{"@type":"Answer","text":"Each row left to right, row by row"},"suggestedAnswer":[{"@type":"Answer","text":"Each column top to bottom first"},{"@type":"Answer","text":"Diagonals"},{"@type":"Answer","text":"Randomly"}]},{"@type":"Question","eduQuestionType":"Multiple choice","text":"To sum the main diagonal of a square grid m, use:","acceptedAnswer":{"@type":"Answer","text":"for (i) sum += m[i][i];"},"suggestedAnswer":[{"@type":"Answer","text":"for (i) sum += m[0][i];"},{"@type":"Answer","text":"for (i) sum += m[i][0];"},{"@type":"Answer","text":"sum = m.length;"}]},{"@type":"Question","eduQuestionType":"Multiple choice","text":"What does g(3) return? int g(int n) { if (n \u003c= 1) return 1; return n * g(n - 1); }","acceptedAnswer":{"@type":"Answer","text":"6"},"suggestedAnswer":[{"@type":"Answer","text":"3"},{"@type":"Answer","text":"9"},{"@type":"Answer","text":"1"}]},{"@type":"Question","eduQuestionType":"Multiple choice","text":"Missing a base case causes:","acceptedAnswer":{"@type":"Answer","text":"StackOverflowError"},"suggestedAnswer":[{"@type":"Answer","text":"Faster code"},{"@type":"Answer","text":"Nothing"},{"@type":"Answer","text":"Compile error always"}]},{"@type":"Question","eduQuestionType":"Multiple choice","text":"Merge sort is recursive and runs in about:","acceptedAnswer":{"@type":"Answer","text":"O(n log n)"},"suggestedAnswer":[{"@type":"Answer","text":"O(n²)"},{"@type":"Answer","text":"O(n)"},{"@type":"Answer","text":"O(1)"}]},{"@type":"Question","eduQuestionType":"Multiple choice","text":"Column-major traversal uses an outer loop over:","acceptedAnswer":{"@type":"Answer","text":"Columns"},"suggestedAnswer":[{"@type":"Answer","text":"Rows"},{"@type":"Answer","text":"Diagonals"},{"@type":"Answer","text":"Nothing"}]},{"@type":"Question","eduQuestionType":"Multiple choice","text":"int mystery(int n) { if (n \u003c 10) return n; return mystery(n / 10); } What does mystery(4721) return?","acceptedAnswer":{"@type":"Answer","text":"4"},"suggestedAnswer":[{"@type":"Answer","text":"1"},{"@type":"Answer","text":"4721"},{"@type":"Answer","text":"14"}]},{"@type":"Question","eduQuestionType":"Multiple choice","text":"int power(int b, int e) { if (e == 0) return 1; return b * power(b, e - 1); } What does power(2, 5) return?","acceptedAnswer":{"@type":"Answer","text":"32"},"suggestedAnswer":[{"@type":"Answer","text":"10"},{"@type":"Answer","text":"25"},{"@type":"Answer","text":"64"}]},{"@type":"Question","eduQuestionType":"Multiple choice","text":"int[][] m = {{1, 2}, {3, 4}}; for (int c = 0; c \u003c m[0].length; c++) for (int r = 0; r \u003c m.length; r++) System.out.print(m[r][c]); What is printed?","acceptedAnswer":{"@type":"Answer","text":"1324"},"suggestedAnswer":[{"@type":"Answer","text":"1234"},{"@type":"Answer","text":"2143"},{"@type":"Answer","text":"4321"}]},{"@type":"Question","eduQuestionType":"Multiple choice","text":"int[][] m = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}}; What is the sum of m[i][m.length - 1 - i] for i = 0 to 2?","acceptedAnswer":{"@type":"Answer","text":"15"},"suggestedAnswer":[{"@type":"Answer","text":"12"},{"@type":"Answer","text":"45"},{"@type":"Answer","text":"18"}]}]}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/assets/logo-mark.svg" alt="" width="28" height="28">StudyFox</a>
+<nav><a href="/courses/">Courses</a><a href="/ap/">AP</a><a href="/sat-act/">SAT &amp; ACT</a><a href="/flashcards/">Flashcards</a></nav></div></header>
+<main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">StudyFox</a> <span>/</span> <a href="/ap/">AP classes</a> <span>/</span> <a href="/courses/ap-csa/">AP Computer Science A</a> <span>/</span> <a href="/courses/ap-csa/practice/">Practice questions</a> <span>/</span> <span aria-current="page">2D arrays and recursion</span></nav>
+<h1>AP Computer Science A: 2D arrays and recursion Practice Questions</h1>
+
+<p class="cta"><a class="btn" href="/#/ap/ap-csa">Open in StudyFox</a> <span>Free, no ads. Practice, track progress and quiz yourself in the app.</span></p>
+<p class="meta">AP Computer Science A · 20 of 27 questions shown · answers and explanations included</p>
+<p>Review first: <a href="/courses/ap-csa/2d-recursion/">2D arrays and recursion lesson</a>.</p>
+<section class="check"><h2>Question 1</h2><p>How do you access the element in row 1, column 2 of int[][] g?</p><ol type="A"><li>g[1][2]</li><li>g[2][1]</li><li>g[1, 2]</li><li>g(1)(2)</li></ol>
+<details><summary>Show answer</summary><p><b>Answer: A.</b> Java 2D arrays use [row][column].</p></details></section>
+<section class="check"><h2>Question 2</h2><p>After int[][] g = new int[2][3];, every element of g is:</p><ol type="A"><li>0</li><li>null</li><li>1</li><li>undefined</li></ol>
+<details><summary>Show answer</summary><p><b>Answer: A.</b> int elements default to 0.</p></details></section>
+<section class="check"><h2>Question 3</h2><p>A recursive method is one that:</p><ol type="A"><li>calls itself</li><li>uses a loop</li><li>returns void</li><li>has no parameters</li></ol>
+<details><summary>Show answer</summary><p><b>Answer: A.</b> Recursion means a method calls itself on a smaller problem.</p></details></section>
+<section class="check"><h2>Question 4</h2><p>For the same g, g[0].length is:</p><ol type="A"><li>3</li><li>4</li><li>12</li><li>0</li></ol>
+<details><summary>Show answer</summary><p><b>Answer: B.</b> Number of columns.</p></details></section>
+<section class="check"><h2>Question 5</h2><p>Every recursive method needs a:</p><ol type="A"><li>Loop</li><li>Base case</li><li>Static variable</li><li>Array</li></ol>
+<details><summary>Show answer</summary><p><b>Answer: B.</b> Stops recursion.</p></details></section>
+<section class="check"><h2>Question 6</h2><p>In Java, a 2D array is really:</p><ol type="A"><li>A single list</li><li>An array of arrays</li><li>A Map</li><li>A String</li></ol>
+<details><summary>Show answer</summary><p><b>Answer: B.</b> Rows are arrays.</p></details></section>
+<section class="check"><h2>Question 7</h2><p>How many elements are in new int[4][5]?</p><ol type="A"><li>20</li><li>9</li><li>5</li><li>4</li></ol>
+<details><summary>Show answer</summary><p><b>Answer: A.</b> 4 rows times 5 columns = 20.</p></details></section>
+<section class="check"><h2>Question 8</h2><p>int[][] m = {{1, 2, 3}, {4, 5, 6}}; A nested loop adds every element. What is the sum?</p><ol type="A"><li>21</li><li>6</li><li>15</li><li>12</li></ol>
+<details><summary>Show answer</summary><p><b>Answer: A.</b> 1 + 2 + 3 + 4 + 5 + 6 = 21.</p></details></section>
+<section class="check"><h2>Question 9</h2><p>int f(int n) { if (n &lt;= 0) return 0; return 2 + f(n - 1); } What does f(3) return?</p><ol type="A"><li>6</li><li>3</li><li>8</li><li>0</li></ol>
+<details><summary>Show answer</summary><p><b>Answer: A.</b> f(3) = 2 + f(2) = 2 + 2 + f(1) = 2 + 2 + 2 + f(0) = 6.</p></details></section>
+<section class="check"><h2>Question 10</h2><p>int fib(int n) { if (n &lt;= 1) return n; return fib(n - 1) + fib(n - 2); } What does fib(5) return?</p><ol type="A"><li>5</li><li>8</li><li>3</li><li>13</li></ol>
+<details><summary>Show answer</summary><p><b>Answer: A.</b> fib: 0, 1, 1, 2, 3, 5 for n = 0 to 5.</p></details></section>
+<section class="check"><h2>Question 11</h2><p>Row-major traversal visits:</p><ol type="A"><li>Each column top to bottom first</li><li>Each row left to right, row by row</li><li>Diagonals</li><li>Randomly</li></ol>
+<details><summary>Show answer</summary><p><b>Answer: B.</b> Outer loop rows.</p></details></section>
+<section class="check"><h2>Question 12</h2><p>To sum the main diagonal of a square grid m, use:</p><ol type="A"><li>for (i) sum += m[i][i];</li><li>for (i) sum += m[0][i];</li><li>for (i) sum += m[i][0];</li><li>sum = m.length;</li></ol>
+<details><summary>Show answer</summary><p><b>Answer: A.</b> Same row and column index.</p></details></section>
+<section class="check"><h2>Question 13</h2><p>What does g(3) return? int g(int n) { if (n &lt;= 1) return 1; return n * g(n - 1); }</p><ol type="A"><li>3</li><li>6</li><li>9</li><li>1</li></ol>
+<details><summary>Show answer</summary><p><b>Answer: B.</b> 3! = 6.</p></details></section>
+<section class="check"><h2>Question 14</h2><p>Missing a base case causes:</p><ol type="A"><li>Faster code</li><li>StackOverflowError</li><li>Nothing</li><li>Compile error always</li></ol>
+<details><summary>Show answer</summary><p><b>Answer: B.</b> Infinite recursion.</p></details></section>
+<section class="check"><h2>Question 15</h2><p>Merge sort is recursive and runs in about:</p><ol type="A"><li>O(n²)</li><li>O(n log n)</li><li>O(n)</li><li>O(1)</li></ol>
+<details><summary>Show answer</summary><p><b>Answer: B.</b> Divide and conquer.</p></details></section>
+<section class="check"><h2>Question 16</h2><p>Column-major traversal uses an outer loop over:</p><ol type="A"><li>Rows</li><li>Columns</li><li>Diagonals</li><li>Nothing</li></ol>
+<details><summary>Show answer</summary><p><b>Answer: B.</b> Then rows inside.</p></details></section>
+<section class="check"><h2>Question 17</h2><p>int mystery(int n) { if (n &lt; 10) return n; return mystery(n / 10); } What does mystery(4721) return?</p><ol type="A"><li>4</li><li>1</li><li>4721</li><li>14</li></ol>
+<details><summary>Show answer</summary><p><b>Answer: A.</b> Each call drops the last digit: 4721, 472, 47, 4. Then 4 &lt; 10 returns 4.</p></details></section>
+<section class="check"><h2>Question 18</h2><p>int power(int b, int e) { if (e == 0) return 1; return b * power(b, e - 1); } What does power(2, 5) return?</p><ol type="A"><li>32</li><li>10</li><li>25</li><li>64</li></ol>
+<details><summary>Show answer</summary><p><b>Answer: A.</b> This multiplies b by itself e times: 2^5 = 32.</p></details></section>
+<section class="check"><h2>Question 19</h2><p>int[][] m = {{1, 2}, {3, 4}}; for (int c = 0; c &lt; m[0].length; c++) for (int r = 0; r &lt; m.length; r++) System.out.print(m[r][c]); What is printed?</p><ol type="A"><li>1324</li><li>1234</li><li>2143</li><li>4321</li></ol>
+<details><summary>Show answer</summary><p><b>Answer: A.</b> The outer loop is columns. Column 0 gives 1, 3; column 1 gives 2, 4.</p></details></section>
+<section class="check"><h2>Question 20</h2><p>int[][] m = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}}; What is the sum of m[i][m.length - 1 - i] for i = 0 to 2?</p><ol type="A"><li>15</li><li>12</li><li>45</li><li>18</li></ol>
+<details><summary>Show answer</summary><p><b>Answer: A.</b> This is the other diagonal: m[0][2] = 3, m[1][1] = 5, m[2][0] = 7. Sum 15.</p></details></section>
+<p class="cta"><a class="btn" href="/#/ap/ap-csa">Practice all 27 questions</a> <span>The app picks questions you missed, tracks your score and explains every choice.</span></p>
+<nav class="pager"><a href="/courses/ap-csa/practice/arrays-and-arraylists/">Previous: Arrays and ArrayLists</a><a href="/courses/ap-csa/practice/">All AP Computer Science A units</a></nav>
+</main>
+<footer class="foot"><div class="wrap"><p>StudyFox is free study material for school, made by Daniel Johnson. No ads, no paywalls.</p>
+<p><a href="/courses/">All courses</a> · <a href="/ap/">AP classes</a> · <a href="/sat-act/">SAT &amp; ACT prep</a> · <a href="/flashcards/">Flashcards</a> · <a href="/sitemap/">Site map</a> · <a href="/#/about">About</a> · <a href="/#/privacy">Privacy</a></p>
+<p class="netlify-badge"><a href="https://www.netlify.com" target="_blank" rel="noopener"><img src="https://www.netlify.com/assets/badges/netlify-badge-color-accent.svg" alt="Deploys by Netlify" width="114" height="51"></a></p></div></footer>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+</body>
+</html>
