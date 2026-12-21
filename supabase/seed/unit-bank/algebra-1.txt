@@ -122,13 +122,6 @@
 = Add 1: $-6 \le 3x < 6$. Divide by 3: $-2 \le x < 2$. The integers are $-2, -1, 0, 1$.
 
 # algebra-1 | Functions and their graphs
-## Evaluating functions | 1
-? If $f(x) = 5 - 2x$, what is $f(-3)$?
-* $11$ ~ Right: $5 - 2(-3) = 5 + 6$.
-- $-1$ ~ This plugs in $3$ instead of $-3$.
-- $-9$ ~ This subtracts first: $(5 - 2)(-3)$.
-- $2$ ~ This adds 5 and $-3$ and forgets the 2.
-= $f(-3) = 5 - 2(-3) = 5 + 6 = 11$.
 
 ## Domain and range | 2
 ? What is the domain of $f(x) = \frac{x + 1}{x^2 - 9}$?
@@ -227,14 +220,6 @@
 - $14$ ~ This divides 56 by 4.
 - $10$ ~ This splits the heads evenly, which gives 60 legs.
 = Let $c$ = chickens and $w$ = cows. $c + w = 20$ and $2c + 4w = 56$. Doubling the first: $2c + 2w = 40$. Subtract: $2w = 16$, so $w = 8$.
-
-## Number of solutions | 3
-? For what value of $k$ does the system $2x - 3y = 6$ and $4x + ky = 12$ have infinitely many solutions?
-* $-6$ ~ Right: then the second equation is exactly twice the first.
-- $6$ ~ This gives a different line, not the same line.
-- $-3$ ~ The second equation must be twice the first, so $k = 2 \cdot (-3)$.
-- No value works ~ $k = -6$ makes the two equations the same line.
-= Infinitely many solutions means the same line. Doubling $2x - 3y = 6$ gives $4x - 6y = 12$, so $k = -6$.
 
 ## Systems of inequalities | 3
 ? Which point is a solution of $y \ge 2x - 1$ and $x + y < 3$?

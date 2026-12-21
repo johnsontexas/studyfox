@@ -1,11 +1,4 @@
 # chemistry | Atoms and the periodic table
-## Subatomic particles | 1
-? Which particle has a negative charge?
-* Electron ~ Right: electrons carry a $-1$ charge.
-- Proton ~ Protons are positive.
-- Neutron ~ Neutrons have no charge.
-- Nucleus ~ The nucleus is positive overall because of its protons.
-= Protons are positive, neutrons are neutral, and electrons are negative.
 
 ## Ions | 2
 ? How many electrons does $\text{Mg}^{2+}$ have? (Mg has atomic number 12.)
@@ -23,14 +16,6 @@
 - Fluorine (F) ~ F is near the top right, among the smallest atoms.
 = Radius grows down a group (more electron shells) and shrinks left to right. K is lowest and left-most here.
 
-## Electron configuration | 3
-? Which is the electron configuration of sodium (atomic number 11)?
-* $1s^2 2s^2 2p^6 3s^1$ ~ Right: 2 + 2 + 6 + 1 = 11 electrons.
-- $1s^2 2s^2 2p^7$ ~ A p sublevel holds at most 6 electrons.
-- $1s^2 2s^2 2p^6 3s^2$ ~ That has 12 electrons (magnesium).
-- $1s^2 2s^2 2p^6 3p^1$ ~ 3s fills before 3p.
-= Fill in order: $1s^2$, $2s^2$, $2p^6$, then the last electron goes into $3s$.
-
 ## Ionization energy | 3
 ? Which element needs the most energy to remove one electron?
 * Neon ~ Right: noble gases have full shells and the highest ionization energies in their rows.
@@ -40,13 +25,6 @@
 = Ionization energy rises left to right and falls down a group. Neon is top right of these, with a full, stable shell.
 
 # chemistry | Chemical bonding and formulas
-## Naming | 1
-? What is the name of $\text{NaCl}$?
-* Sodium chloride ~ Right: metal name, then the nonmetal with "-ide".
-- Sodium chlorine ~ The nonmetal ending changes to "-ide".
-- Monosodium monochloride ~ Prefixes are only for compounds of two nonmetals.
-- Sodium chlorate ~ Chlorate is the ion $\text{ClO}_3^-$.
-= Ionic compounds name the metal first, then the nonmetal with the ending changed to "-ide".
 
 ## Naming | 2
 ? What is the name of $\text{N}_2\text{O}_5$?
@@ -56,54 +34,7 @@
 - Pentanitrogen dioxide ~ This swaps the prefixes.
 = Molecular compounds use prefixes: di- for 2 nitrogens and pent(a)- for 5 oxygens.
 
-## Formulas | 2
-? What is the formula for magnesium nitride? ($\text{Mg}^{2+}$, $\text{N}^{3-}$)
-* $\text{Mg}_3\text{N}_2$ ~ Right: $3(+2) + 2(-3) = 0$.
-- $\text{MgN}$ ~ $+2$ and $-3$ don't cancel.
-- $\text{Mg}_2\text{N}_3$ ~ This puts the charges on the wrong elements.
-- $\text{MgN}_2$ ~ $+2 + 2(-3) = -4$, not zero.
-= Cross the charges: Mg gets subscript 3 and N gets subscript 2, giving a total charge of $+6 - 6 = 0$.
-
-## Molecular shape | 3
-? What is the shape of a methane molecule ($\text{CH}_4$)?
-* Tetrahedral ~ Right: four bonds and no lone pairs spread out at about $109.5^\circ$.
-- Square planar ~ That needs lone pairs on a larger central atom.
-- Trigonal planar ~ That has three groups around the center.
-- Bent ~ Bent shapes need lone pairs, like water.
-= Carbon has four bonding pairs and no lone pairs. VSEPR puts them as far apart as possible: a tetrahedron.
-
-## Polarity | 3
-? Carbon dioxide has polar bonds, but the molecule is nonpolar. Why?
-* It is linear, so the two bond dipoles cancel ~ Right: they point in opposite directions.
-- Carbon and oxygen have equal electronegativity ~ Oxygen is more electronegative.
-- It has no electrons to share ~ It has double bonds.
-- It is an ionic compound ~ $\text{CO}_2$ is molecular.
-= Each C=O bond is polar, but the molecule is straight (O=C=O), so the pulls cancel and there is no net dipole.
-
 # chemistry | Balancing chemical equations
-## Balancing | 1
-? Balance: $\_\text{Na} + \_\text{Cl}_2 \to \_\text{NaCl}$
-* $2, 1, 2$ ~ Right: 2 Na and 2 Cl on each side.
-- $1, 1, 1$ ~ That leaves 2 Cl on the left and 1 on the right.
-- $1, 1, 2$ ~ That leaves 1 Na on the left and 2 on the right.
-- $2, 2, 2$ ~ That gives 4 Cl on the left.
-= $\text{Cl}_2$ has 2 chlorine atoms, so you need 2 NaCl, which needs 2 Na.
-
-## Balancing | 2
-? Balance: $\_\text{C}_3\text{H}_8 + \_\text{O}_2 \to \_\text{CO}_2 + \_\text{H}_2\text{O}$
-* $1, 5, 3, 4$ ~ Right: 3 C, 8 H, and 10 O on each side.
-- $1, 3, 3, 4$ ~ The right side has $6 + 4 = 10$ oxygens.
-- $1, 5, 3, 8$ ~ 8 water molecules would have 16 hydrogens.
-- $2, 7, 6, 8$ ~ The right side then has 20 oxygens, but the left has 14.
-= Carbon: 3 $\text{CO}_2$. Hydrogen: 4 $\text{H}_2\text{O}$. Oxygen on the right: $6 + 4 = 10$, so 5 $\text{O}_2$.
-
-## Reaction types | 2
-? $\text{CaCO}_3 \to \text{CaO} + \text{CO}_2$ is a:
-* Decomposition reaction ~ Right: one compound breaks into simpler ones.
-- Synthesis reaction ~ Synthesis combines substances into one.
-- Single replacement reaction ~ No element replaces another.
-- Combustion reaction ~ Combustion needs oxygen as a reactant.
-= One reactant splitting into two or more products is decomposition.
 
 ## Activity series | 3
 ? Which reaction happens? (Activity series, most to least active: Mg > Zn > Cu > Ag)
@@ -122,13 +53,6 @@
 = In double replacement, the ions swap partners: $\text{Pb(NO}_3)_2 + 2\text{KI} \to \text{PbI}_2 + 2\text{KNO}_3$. Lead iodide is the yellow precipitate.
 
 # chemistry | Moles and stoichiometry
-## Molar mass | 1
-? What is the molar mass of $\text{O}_2$? (O = 16)
-* 32 g/mol ~ Right: two oxygen atoms.
-- 16 g/mol ~ That is one oxygen atom.
-- 8 g/mol ~ That is the atomic number of oxygen.
-- 64 g/mol ~ This counts four oxygen atoms.
-= $\text{O}_2$ has two atoms of 16 g/mol each: $2 \times 16 = 32$ g/mol.
 
 ## Grams to moles | 2
 ? How many moles are in 18 g of water? ($\text{H}_2\text{O}$ = 18 g/mol)
@@ -170,14 +94,6 @@
 - $273^\circ\text{C}$ ~ This adds instead of subtracting.
 - $-100^\circ\text{C}$ ~ Absolute zero is much colder than that.
 = $^\circ\text{C} = \text{K} - 273$, so $0 - 273 = -273^\circ\text{C}$, which is absolute zero.
-
-## Charles's law | 2
-? A balloon holds 2.0 L at 300 K. At constant pressure, what is its volume at 450 K?
-* 3.0 L ~ Right: $V$ is proportional to $T$, and $450 \div 300 = 1.5$.
-- 1.3 L ~ This divides instead of multiplying.
-- 2.0 L ~ Volume changes with temperature at constant pressure.
-- 4.5 L ~ This uses the temperature change in place of the ratio.
-= Charles's law: $\frac{V_1}{T_1} = \frac{V_2}{T_2}$, so $V_2 = 2.0 \cdot \frac{450}{300} = 3.0$ L.
 
 ## Ideal gas law | 2
 ? How many moles of gas fill 44.8 L at STP?
@@ -293,14 +209,6 @@
 - Strongly basic ~ Bases have pH above 7.
 - Slightly acidic ~ Exactly 7 is neutral.
 = On the pH scale at $25^\circ\text{C}$, 7 is neutral, below 7 is acidic, and above 7 is basic.
-
-## Neutralization | 2
-? What are the products of $\text{HCl} + \text{NaOH}$?
-* $\text{NaCl} + \text{H}_2\text{O}$ ~ Right: an acid plus a base makes a salt and water.
-- $\text{NaH} + \text{HClO}$ ~ The ions don't combine that way.
-- $\text{Na} + \text{Cl}_2 + \text{H}_2\text{O}$ ~ The elements aren't released.
-- $\text{NaCl} + \text{H}_2$ ~ The $\text{H}^+$ and $\text{OH}^-$ form water, not hydrogen gas.
-= $\text{H}^+$ from the acid and $\text{OH}^-$ from the base form water; $\text{Na}^+$ and $\text{Cl}^-$ form the salt.
 
 ## pH calculation | 2
 ? What is the pH of a solution with $[\text{OH}^-] = 1 \times 10^{-3}$ M?

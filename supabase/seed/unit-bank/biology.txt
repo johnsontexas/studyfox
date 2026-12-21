@@ -40,13 +40,6 @@
 = Monomers are joined by removing an $-\text{OH}$ from one and an $-\text{H}$ from the other, which leaves as $\text{H}_2\text{O}$.
 
 # biology | Cells and organelles
-## Organelles | 1
-? Which organelle contains the cell's DNA in a eukaryotic cell?
-* Nucleus ~ Right: the nucleus holds the chromosomes.
-- Ribosome ~ Ribosomes make proteins.
-- Vacuole ~ Vacuoles store water and other materials.
-- Cell membrane ~ The membrane controls what enters and leaves.
-= In eukaryotes, almost all of the DNA is inside the nucleus, wrapped into chromosomes.
 
 ## Organelles | 2
 ? A cell that makes and exports lots of protein, like a pancreas cell, would have a lot of:
@@ -64,22 +57,6 @@
 - Osmosis ~ Osmosis is the diffusion of water.
 = Endocytosis brings large particles in by folding the membrane into a pocket that pinches off as a vesicle.
 
-## Surface area to volume | 3
-? Why are cells small?
-* A small cell has more membrane surface for its volume, so materials move in and out fast enough ~ Right: surface area grows slower than volume.
-- Small cells need no energy ~ Every cell uses energy.
-- DNA can only fit in a small space ~ Cell size isn't limited by DNA size.
-- Large cells would pop from osmosis ~ Size limits come from exchange, not bursting.
-= As a cell grows, its volume increases faster than its surface area. Past a point, the membrane can't move nutrients in and wastes out fast enough.
-
-## Tonicity | 3
-? A plant cell is placed in pure water. What happens?
-* It swells, but the cell wall keeps it from bursting ~ Right: water moves in until the wall pushes back.
-- It shrinks as water leaves ~ That happens in salty (hypertonic) water.
-- It bursts like a red blood cell ~ The cell wall prevents bursting.
-- Nothing, because plant cells block water ~ Water crosses the membrane by osmosis.
-= Pure water is hypotonic to the cell, so water moves in. The cell wall resists and the cell becomes firm (turgid).
-
 # biology | Photosynthesis and cellular respiration
 ## Photosynthesis | 1
 ? Which pigment absorbs light for photosynthesis?
@@ -88,14 +65,6 @@
 - Melanin ~ Melanin colors skin and hair.
 - Keratin ~ Keratin is a protein in hair and nails.
 = Chlorophyll in the chloroplasts absorbs mostly red and blue light, and reflects green.
-
-## Cellular respiration | 2
-? Where does glycolysis take place?
-* Cytoplasm ~ Right: glycolysis happens outside the mitochondria.
-- Mitochondrial matrix ~ The Krebs cycle happens there.
-- Inner mitochondrial membrane ~ The electron transport chain is there.
-- Chloroplast ~ Chloroplasts are for photosynthesis.
-= Glycolysis splits glucose into two pyruvate molecules in the cytoplasm, and it doesn't need oxygen.
 
 ## Photosynthesis | 2
 ? The oxygen released by photosynthesis comes from:
@@ -138,14 +107,6 @@
 - DNA ~ DNA stays in the nucleus.
 = Transfer RNA (tRNA) matches its anticodon to a codon on the mRNA and brings the right amino acid.
 
-## Codons | 2
-? An mRNA strand has 30 bases after the start codon, with no stop codon among them. How many amino acids can they code for?
-* $10$ ~ Right: each codon is 3 bases.
-- $30$ ~ Each amino acid needs 3 bases, not 1.
-- $15$ ~ This uses 2 bases per codon.
-- $90$ ~ This multiplies instead of dividing.
-= Codons are 3 bases long, so 30 bases make $30 \div 3 = 10$ codons, each for one amino acid.
-
 ## Mutations | 3
 ? Which mutation usually changes a protein the most?
 * Inserting one base near the start of a gene ~ Right: it shifts the reading frame for every codon after it.
@@ -171,14 +132,6 @@
 - Cytokinesis ~ Cytokinesis is the final split.
 = Interphase (G1, S, G2) takes up most of the cell cycle; mitosis is relatively quick.
 
-## Mitosis phases | 2
-? During which phase does the nuclear membrane re-form around two sets of chromosomes?
-* Telophase ~ Right: two new nuclei form.
-- Prophase ~ The nuclear membrane breaks down in prophase.
-- Metaphase ~ Chromosomes line up in the middle.
-- Anaphase ~ Chromatids are pulled apart.
-= In telophase, the chromosomes reach the poles, unwind, and a nuclear membrane forms around each set.
-
 ## Chromosome number | 2
 ? A cat body cell has 38 chromosomes. How many are in a cat egg cell?
 * $19$ ~ Right: gametes have half the chromosomes.
@@ -195,14 +148,6 @@
 - Spindle fibers form ~ Both use spindle fibers.
 = Only in meiosis I do homologous pairs line up together, cross over, and get pulled to opposite poles.
 
-## Nondisjunction | 3
-? If chromosomes fail to separate during meiosis, the result can be:
-* A gamete with an extra or missing chromosome ~ Right: this is nondisjunction.
-- A gamete with exactly half the chromosomes ~ That is normal meiosis.
-- Identical twins ~ Twins come from an embryo splitting, not meiosis errors.
-- Extra mitochondria ~ Mitochondria aren't part of chromosome separation.
-= When homologs or sister chromatids don't separate, one gamete gets an extra copy and another gets none. Down syndrome (three copies of chromosome 21) can result.
-
 # biology | Genetics and Punnett squares
 ## Vocabulary | 1
 ? An organism with two identical alleles for a trait, like BB, is:
@@ -211,14 +156,6 @@
 - Recessive ~ Recessive describes an allele, and BB is dominant.
 - Codominant ~ Codominance is a pattern of inheritance.
 = Homozygous means both alleles are the same (BB or bb). Heterozygous means they differ (Bb).
-
-## Punnett squares | 2
-? A Bb parent crosses with a bb parent. What percent of offspring show the recessive trait?
-* $50\%$ ~ Right: half are Bb and half are bb.
-- $25\%$ ~ That is for Bb × Bb.
-- $75\%$ ~ That is the dominant share in Bb × Bb.
-- $0\%$ ~ The bb parent always passes b, so bb is possible.
-= The Punnett square gives Bb, Bb, bb, bb. Two of four are bb, which is $50\%$.
 
 ## Dihybrid crosses | 2
 ? In a cross of AaBb × AaBb, what fraction of offspring show both dominant traits?
@@ -260,14 +197,6 @@
 - Mutations ~ They are inherited structures, not new changes.
 - Adaptations for swimming ~ They don't help the whale swim.
 = Vestigial structures are reduced parts that had a use in ancestors, here land mammals that walked.
-
-## Energy pyramid | 2
-? Producers in an ecosystem hold 50,000 kcal of energy. About how much reaches the secondary consumers?
-* 500 kcal ~ Right: about 10% passes at each step, and there are two steps.
-- 5,000 kcal ~ That is the primary consumers.
-- 50 kcal ~ That is the tertiary consumers.
-- 25,000 kcal ~ Only about 10%, not half, passes up each level.
-= About 10% of energy passes to each level: $50{,}000 \to 5{,}000 \to 500$.
 
 ## Population growth | 3
 ? A population grows quickly, then levels off near the carrying capacity. What kind of curve is this?

@@ -40,13 +40,6 @@
 = Multiply top and bottom by $1 + i$: top $= 3 + 3i + i + i^2 = 2 + 4i$, bottom $= 1 - i^2 = 2$. So the answer is $1 + 2i$.
 
 # precalc | Radicals and rational exponents
-## Simplifying radicals | 1
-? Simplify $\sqrt{72}$.
-* $6\sqrt2$ ~ Right: $72 = 36 \cdot 2$.
-- $2\sqrt{18}$ ~ True but not fully simplified: $\sqrt{18} = 3\sqrt2$.
-- $8\sqrt{9}$ ~ This misreads $72$ as $8 \cdot 9$ under one root.
-- $36\sqrt2$ ~ This forgets to take the square root of 36.
-= Pull out the largest perfect square: $\sqrt{72} = \sqrt{36 \cdot 2} = 6\sqrt2$.
 
 ## Rational exponents | 2
 ? Simplify $(x^{3/4})^{8}$.
@@ -64,14 +57,6 @@
 - $6$ ~ This only multiplies the first term.
 = Distribute: $\sqrt{36} - \sqrt{9} = 6 - 3 = 3$.
 
-## Radical equations | 3
-? Solve $\sqrt{x + 7} = x + 1$.
-* $x = 2$ ~ Right: $x = -3$ also comes out of the algebra but doesn't check.
-- $x = 2$ or $x = -3$ ~ $x = -3$ gives $\sqrt4 = -2$, which is false.
-- $x = -3$ ~ This keeps the extraneous root and drops the real one.
-- $x = 3$ ~ This squares $x + 1$ as $x^2 + 1$; $x = 3$ gives $\sqrt{10} \ne 4$.
-= Square: $x + 7 = x^2 + 2x + 1$, so $x^2 + x - 6 = 0$ and $x = 2$ or $-3$. Check: $x = -3$ gives $2 = -2$, so only $x = 2$ works.
-
 ## Negative exponents | 3
 ? What is $\left(\frac{4}{9}\right)^{-3/2}$?
 * $\frac{27}{8}$ ~ Right: flip to $\left(\frac94\right)^{3/2} = \left(\frac32\right)^3$.
@@ -81,13 +66,6 @@
 = Negative exponent flips: $\left(\frac94\right)^{3/2}$. Square root: $\frac32$. Cube: $\frac{27}{8}$.
 
 # precalc | Functions and transformations
-## Shifts | 1
-? How does $g(x) = f(x) + 4$ compare to $f(x)$?
-* Shifted up 4 ~ Right: adding outside the function moves the graph up.
-- Shifted down 4 ~ $+4$ outside moves up, not down.
-- Shifted left 4 ~ That would be $f(x + 4)$.
-- Shifted right 4 ~ That would be $f(x - 4)$.
-= Adding a number to the output moves every point up by that amount.
 
 ## Inverses | 2
 ? What is the inverse of $f(x) = \frac{x - 1}{2}$?
@@ -104,14 +82,6 @@
 - $2x^3 + 2x$ ~ That is $f(x) \cdot g(x)$.
 - $2x^2 + 1$ ~ This only doubles the $x^2$.
 = Put $f(x)$ into $g$: $g(f(x)) = 2(x^2 + 1) = 2x^2 + 2$.
-
-## Even and odd | 3
-? Which function is odd?
-* $f(x) = x^3 - x$ ~ Right: $f(-x) = -x^3 + x = -f(x)$.
-- $f(x) = x^2 + 1$ ~ This one is even.
-- $f(x) = x^3 + 1$ ~ The $+1$ breaks the symmetry; it is neither.
-- $f(x) = |x|$ ~ This one is even.
-= A function is odd when $f(-x) = -f(x)$. For $x^3 - x$: $f(-x) = -x^3 + x = -(x^3 - x)$.
 
 ## Transformations | 3
 ? The graph of $y = \sqrt{x}$ is reflected over the x-axis, then shifted right 2 and up 3. What is the new equation?
@@ -137,14 +107,6 @@
 - $\log(x^2 + 5)$ ~ Adding logs multiplies the insides.
 - $\log(2x + 5)$ ~ This keeps the 2 inside as a coefficient.
 = Power rule: $2\log x = \log x^2$. Product rule: $\log x^2 + \log 5 = \log(5x^2)$.
-
-## Solving exponential equations | 2
-? Solve $4^{x} = 8$.
-* $x = \frac32$ ~ Right: $2^{2x} = 2^3$.
-- $x = 2$ ~ $4^2 = 16$, not 8.
-- $x = \frac23$ ~ This flips the fraction.
-- $x = 4$ ~ This subtracts the bases.
-= Write both sides as powers of 2: $2^{2x} = 2^3$, so $2x = 3$ and $x = \frac32$.
 
 ## Compound interest | 3
 ? 2,000 dollars earns 6% a year, compounded monthly. Which expression gives the balance after 5 years?
@@ -220,14 +182,6 @@
 - $\frac{81}{5}$ ~ This divides 81 by the term number.
 = Each term is $\frac13$ of the one before: 81, 27, 9, 3, 1. So $a_5 = 1$.
 
-## Arithmetic series | 2
-? What is the sum of the first 20 terms of 3, 7, 11, ...?
-* $820$ ~ Right: $a_{20} = 79$ and $S = \frac{20(3 + 79)}{2}$.
-- $1640$ ~ This forgets to divide by 2.
-- $79$ ~ That is the 20th term, not the sum.
-- $800$ ~ This uses $a_{20} = 77$.
-= $a_{20} = 3 + 19(4) = 79$. $S_{20} = \frac{20}{2}(3 + 79) = 10 \cdot 82 = 820$.
-
 ## Infinite series | 3
 ? What is $\sum_{n=1}^{\infty} 6\left(\frac{2}{3}\right)^{n-1}$?
 * $18$ ~ Right: $\frac{6}{1 - \frac23} = \frac{6}{1/3}$.
@@ -294,22 +248,6 @@
 - Undefined ~ Cosine is defined for every angle.
 = On the unit circle, $0^\circ$ lands on $(1, 0)$, and cosine is the x-coordinate.
 
-## Radians | 2
-? Convert $\frac{7\pi}{4}$ to degrees.
-* $315^\circ$ ~ Right: $\frac{7\pi}{4} \cdot \frac{180}{\pi} = 315$.
-- $225^\circ$ ~ That is $\frac{5\pi}{4}$.
-- $157.5^\circ$ ~ This uses $90$ in place of $180$.
-- $630^\circ$ ~ This multiplies by 360 instead of 180.
-= Multiply by $\frac{180^\circ}{\pi}$: $\frac{7 \cdot 180}{4} = 315^\circ$.
-
-## Reference angles | 2
-? What is $\tan 135^\circ$?
-* $-1$ ~ Right: the reference angle is $45^\circ$ and tangent is negative in quadrant II.
-- $1$ ~ Tangent is negative in quadrant II.
-- $-\frac{\sqrt2}{2}$ ~ That is $-\sin 45^\circ$, not a tangent.
-- Undefined ~ Tangent is undefined at $90^\circ$ and $270^\circ$, not $135^\circ$.
-= $135^\circ$ has reference angle $45^\circ$. In quadrant II, sine is positive and cosine is negative, so tangent is $-1$.
-
 ## Graphs | 3
 ? What is the period of $y = 3\sin\left(\frac{\pi}{2}x\right)$?
 * $4$ ~ Right: $\frac{2\pi}{\pi/2} = 4$.
@@ -317,11 +255,3 @@
 - $3$ ~ That is the amplitude.
 - $\frac{\pi^2}{4}$ ~ This multiplies $\frac\pi2$ by $\frac\pi2$.
 = The period of $\sin(bx)$ is $\frac{2\pi}{b} = \frac{2\pi}{\pi/2} = 4$.
-
-## Identities | 3
-? Simplify $\frac{1 - \cos^2\theta}{\sin\theta}$ (where $\sin\theta \ne 0$).
-* $\sin\theta$ ~ Right: $1 - \cos^2\theta = \sin^2\theta$.
-- $\cos\theta$ ~ This mixes up the identity: $1 - \cos^2\theta$ is $\sin^2\theta$.
-- $1$ ~ This cancels the top and bottom completely.
-- $\tan\theta$ ~ This divides $\sin$ by $\cos$ from nowhere.
-= By $\sin^2\theta + \cos^2\theta = 1$, the top is $\sin^2\theta$. Then $\frac{\sin^2\theta}{\sin\theta} = \sin\theta$.
