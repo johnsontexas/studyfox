@@ -7,14 +7,6 @@
 - If a shape is a square, then it does not have four sides. ~ This only negates the conclusion.
 = The inverse negates the hypothesis and the conclusion but keeps their order. Like this one, an inverse can be false even when the original is true.
 
-## Contrapositive | 2
-? Which statement always has the same truth value as "If $p$, then $q$"?
-* If not $q$, then not $p$. ~ Right: the contrapositive is logically equivalent.
-- If $q$, then $p$. ~ The converse can be false when the original is true.
-- If not $p$, then not $q$. ~ The inverse can be false when the original is true.
-- $p$ and $q$. ~ This is a conjunction, not a conditional.
-= A conditional and its contrapositive are always both true or both false.
-
 ## Segment addition | 2
 ? Point $B$ is between $A$ and $C$. $AB = 2x + 3$, $BC = 4x - 1$, and $AC = 32$. What is $BC$?
 * $19$ ~ Right: $6x + 2 = 32$ gives $x = 5$, so $BC = 19$.
@@ -71,14 +63,6 @@
 - $78$ ~ That is the angle measure, not $x$.
 - $-18$ ~ This makes a sign slip when moving the 30.
 = Corresponding angles are congruent: $4x + 6 = 6x - 30$, so $36 = 2x$ and $x = 18$.
-
-## Polygon angles | 3
-? Each interior angle of a regular polygon is $150^\circ$. How many sides does it have?
-* $12$ ~ Right: each exterior angle is $30^\circ$, and $360 \div 30 = 12$.
-- $10$ ~ A regular decagon has $144^\circ$ angles.
-- $15$ ~ This divides 150 by 10.
-- $6$ ~ A regular hexagon has $120^\circ$ angles.
-= Interior and exterior angles add to $180^\circ$, so each exterior angle is $30^\circ$. Exterior angles add to $360^\circ$: $360 \div 30 = 12$.
 
 # geometry | Triangles and the Pythagorean theorem
 ## Triangle classification | 1
@@ -253,30 +237,6 @@
 - $36$ ~ This adds them and doubles.
 = The area of a rhombus is half the product of the diagonals: $\frac{8 \cdot 10}{2} = 40$.
 
-## Volume of pyramids | 2
-? A pyramid has a square base 6 by 6 and height 10. What is its volume?
-* $120$ ~ Right: $\frac13 \cdot 36 \cdot 10$.
-- $360$ ~ This forgets the $\frac13$.
-- $180$ ~ This uses $\frac12$ instead of $\frac13$.
-- $60$ ~ This uses one side, 6, as the base area.
-= Volume $= \frac13 Bh = \frac13 (6 \cdot 6)(10) = 120$.
-
-## Surface area | 2
-? What is the surface area of a box 2 by 3 by 4?
-* $52$ ~ Right: $2(6 + 8 + 12)$.
-- $24$ ~ That is the volume.
-- $26$ ~ This counts each face once instead of twice.
-- $48$ ~ This uses $2(2 \cdot 3 \cdot 4)$.
-= Surface area $= 2(lw + lh + wh) = 2(6 + 8 + 12) = 52$.
-
-## Volume of cylinders | 3
-? A cylinder holds $72\pi$ cubic units and has height 8. What is its radius?
-* $3$ ~ Right: $\pi r^2 (8) = 72\pi$ gives $r^2 = 9$.
-- $9$ ~ That is $r^2$, not $r$.
-- $\sqrt{8}$ ~ This divides 72 by 9 instead of 8.
-- $4.5$ ~ This solves $2r \cdot 8 = 72$.
-= $V = \pi r^2 h$: $72\pi = \pi r^2 \cdot 8$, so $r^2 = 9$ and $r = 3$.
-
 ## Composite figures | 3
 ? A square of side 10 has a circle of radius 5 cut out of its center. What area is left?
 * $100 - 25\pi$ ~ Right: square minus circle.
@@ -286,13 +246,6 @@
 = Square area is $100$. Circle area is $\pi(5)^2 = 25\pi$. What is left is $100 - 25\pi \approx 21.5$.
 
 # geometry | Circles
-## Circumference and area | 1
-? A circle has circumference $18\pi$. What is its radius?
-* $9$ ~ Right: $2\pi r = 18\pi$.
-- $18$ ~ That is the diameter.
-- $3$ ~ This takes the square root of 9.
-- $81$ ~ This squares the radius.
-= $C = 2\pi r$, so $2\pi r = 18\pi$ and $r = 9$.
 
 ## Arc length | 2
 ? What is the length of a $120^\circ$ arc in a circle with radius 9?
@@ -301,14 +254,6 @@
 - $27\pi$ ~ That is a sector area, not an arc length.
 - $12\pi$ ~ This uses $\frac23$ of the circle.
 = Arc length $= \frac{120}{360} \cdot 2\pi(9) = \frac13 \cdot 18\pi = 6\pi$.
-
-## Equation of a circle | 2
-? What is the equation of a circle with center $(-1, 4)$ and radius 3?
-* $(x + 1)^2 + (y - 4)^2 = 9$ ~ Right: $(x - h)^2 + (y - k)^2 = r^2$.
-- $(x - 1)^2 + (y + 4)^2 = 9$ ~ This flips both signs of the center.
-- $(x + 1)^2 + (y - 4)^2 = 3$ ~ The right side is $r^2$, not $r$.
-- $(x - 1)^2 + (y - 4)^2 = 9$ ~ This flips the sign of the x-coordinate.
-= Plug $h = -1$, $k = 4$, $r = 3$ into $(x - h)^2 + (y - k)^2 = r^2$.
 
 ## Tangents | 3
 ? From a point outside a circle, two tangent segments are drawn. One has length $3x + 2$ and the other $5x - 6$. What is $x$?

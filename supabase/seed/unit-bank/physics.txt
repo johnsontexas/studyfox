@@ -40,13 +40,6 @@
 = At the top, $v = 0$: $0 = 14.7 - 9.8t$, so $t = 1.5$ s.
 
 # physics | Vectors and projectile motion
-## Vectors | 1
-? Which of these is a scalar?
-* Mass ~ Right: mass has size but no direction.
-- Velocity ~ Velocity has a direction.
-- Force ~ Force has a direction.
-- Displacement ~ Displacement has a direction.
-= A scalar has only magnitude. Mass, time, speed, and energy are scalars; velocity, force, and displacement are vectors.
 
 ## Adding vectors | 2
 ? A plane flies north at 200 km/h with a wind blowing east at 50 km/h. What is its speed over the ground?
@@ -301,14 +294,6 @@
 - 6 A ~ This uses only the 2 Ω resistor.
 - 72 A ~ This multiplies voltage by total resistance.
 = In series, resistances add: $2 + 4 = 6$ Ω. $I = \frac{V}{R} = \frac{12}{6} = 2$ A.
-
-## Parallel circuits | 2
-? A 3 Ω and a 6 Ω resistor are in parallel. What is the total resistance?
-* 2 Ω ~ Right: $\frac{1}{R} = \frac13 + \frac16 = \frac12$.
-- 9 Ω ~ That is the series total.
-- 4.5 Ω ~ This averages them.
-- $\frac12$ Ω ~ That is $\frac{1}{R}$, not $R$.
-= $\frac{1}{R} = \frac13 + \frac16 = \frac{3}{6} = \frac12$, so $R = 2$ Ω. Parallel totals are always smaller than the smallest resistor.
 
 ## Wave speed | 3
 ? Sound travels about 340 m/s in air. What is the wavelength of a 680 Hz note?
