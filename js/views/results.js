@@ -7,6 +7,7 @@ import { reviewHTML, answerText, correctText } from '../qview.js';
 import { launchPractice } from './practice.js';
 import { codeFor } from './exams.js';
 import { openShare } from '../share.js';
+import { homeScreenDue, homeScreenHTML } from '../home-screen.js';
 
 export function resultsView(root, { id }) {
   const a = store.getAttempt(id);
@@ -35,7 +36,10 @@ export function resultsView(root, { id }) {
   // week, and never on the first set, which already has its own next step.
   const SHARE_ASK = 'sf_share_ask';
   let lastAsk = 0; try { lastAsk = +localStorage.getItem(SHARE_ASK) || 0; } catch {}
-  let askShare = !firstRun && pctv >= 70 && Date.now() - lastAsk > 7 * 864e5;
+  // A phone that hasn't put StudyFox on its home screen gets that offer first (js/home-screen.js); it brings
+  // students back, which the share card doesn't.
+  let homeCard = homeScreenDue() ? homeScreenHTML(pctv >= 70 ? 'Nice work!' : 'Set done!') : '';
+  let askShare = !homeCard && !firstRun && pctv >= 70 && Date.now() - lastAsk > 7 * 864e5;
   if (askShare) try { localStorage.setItem(SHARE_ASK, String(Date.now())); } catch {}
 
   function draw() {
@@ -50,6 +54,7 @@ export function resultsView(root, { id }) {
         <p class="muted">Students who come back the next day improve the most. Answer at least one question tomorrow to keep your streak going.</p>
         <div class="row wrap gap"><button class="btn primary" id="nextSet">Do 10 more ${esc(a.test)} questions</button><a class="btn" href="#/learn">Browse lessons</a><a class="btn" href="#/dashboard">Go to my dashboard</a></div>
       </div>` : ''}
+      ${homeCard}
       ${askShare ? `<div class="card row between wrap gap share-ask">
         <div><b>${pctv >= 90 ? 'Great set!' : 'Nice work!'}</b> <span class="muted">Know someone studying for the ${esc(a.test)}? StudyFox is free for them too.</span></div>
         <div class="row gap"><button class="btn primary sm" id="shareAsk">${icon('upload')} Share StudyFox</button><button class="btn ghost sm" id="shareSkip">Not now</button></div>
@@ -68,6 +73,7 @@ export function resultsView(root, { id }) {
   }
   root.addEventListener('click', (e) => {
     if (e.target.dataset.f) { st.filter = e.target.dataset.f; return draw(); }
+    if (e.target.closest('[data-home-add], [data-home-skip]')) { homeCard = ''; return; }
     if (e.target.closest('#shareAsk')) { askShare = false; openShare('site'); return draw(); }
     if (e.target.closest('#shareSkip')) { askShare = false; return draw(); }
     if (e.target.closest('#nextSet')) {

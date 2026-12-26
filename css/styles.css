@@ -1894,3 +1894,4 @@ a.app-banner { text-decoration: none; color: inherit; }
 .more-opts > summary { cursor: pointer; font-weight: 600; }
 .more-opts[open] > summary { margin-bottom: .75rem; }
 .more-opts > :not(summary) + :not(summary) { margin-top: .85rem; }
+.lp-done .home-ask { text-align: left; }
