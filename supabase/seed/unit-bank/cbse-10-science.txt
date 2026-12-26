@@ -1,0 +1,428 @@
+# cbse-10-science | Ch 1: Chemical Reactions and Equations
+## Balancing equations | 1
+? Which law means a chemical equation must be balanced?
+* Law of conservation of mass ~ Right: atoms are not created or destroyed, so mass stays the same.
+- Law of constant proportions ~ That law is about the fixed ratio of elements in a compound.
+- Ohm's law ~ That is about current and voltage in a circuit.
+- Law of reflection ~ That is about light bouncing off a surface.
+= Mass is conserved in a reaction, so every atom on the reactant side must appear on the product side.
+
+## Types of reactions | 2
+? $\text{Zn} + \text{CuSO}_4 \rightarrow \text{ZnSO}_4 + \text{Cu}$ is an example of which type of reaction?
+* Displacement ~ Right: zinc is more reactive and pushes copper out.
+- Combination ~ Combination forms one product from two or more substances.
+- Decomposition ~ Decomposition breaks one substance into several.
+- Double displacement ~ In double displacement two compounds swap ions; here an element replaces another.
+= Zinc is above copper in the reactivity series, so it displaces copper from copper sulphate.
+
+## Oxidation and reduction | 2
+? In $\text{ZnO} + \text{C} \rightarrow \text{Zn} + \text{CO}$, which substance is reduced?
+* $\text{ZnO}$ ~ Right: it loses oxygen.
+- $\text{C}$ ~ Carbon gains oxygen, so it is oxidised.
+- $\text{Zn}$ ~ Zinc is a product, formed when ZnO is reduced.
+- $\text{CO}$ ~ CO is a product formed when carbon is oxidised.
+= Reduction is loss of oxygen. ZnO loses oxygen and becomes Zn, while carbon gains oxygen.
+
+## Balancing equations | 3
+? What coefficients balance $\text{Al} + \text{O}_2 \rightarrow \text{Al}_2\text{O}_3$?
+* 4, 3, 2 ~ Right: 4 Al and 6 O on each side.
+- 2, 3, 1 ~ That gives 2 Al but 6 O on the left and only 3 O on the right.
+- 4, 2, 2 ~ That gives 4 O on the left and 6 O on the right.
+- 1, 1, 1 ~ The aluminium and oxygen atoms don't match.
+= $4\text{Al} + 3\text{O}_2 \rightarrow 2\text{Al}_2\text{O}_3$ has 4 Al and 6 O on both sides.
+
+# cbse-10-science | Ch 2: Acids, Bases and Salts
+## Indicators | 1
+? What colour does blue litmus turn in an acid?
+* Red ~ Right: acids turn blue litmus red.
+- Blue ~ It stays blue in a base or neutral solution.
+- Pink ~ Pink is phenolphthalein's colour in a base.
+- Yellow ~ Yellow is methyl orange's colour in a base.
+= Acids turn blue litmus red; bases turn red litmus blue.
+
+## pH | 2
+? Which pH value is the most acidic?
+* 2 ~ Right: the lower the pH, the more acidic.
+- 6 ~ Acidic, but far less than pH 2.
+- 7 ~ pH 7 is neutral.
+- 12 ~ pH above 7 is basic.
+= Each step down the pH scale means ten times more H$^+$ ions, so pH 2 is the strongest acid here.
+
+## Reactions of acids | 2
+? Which gas is given off when an acid reacts with sodium carbonate?
+* Carbon dioxide ~ Right: it turns lime water milky.
+- Hydrogen ~ Hydrogen comes from acid + metal.
+- Oxygen ~ Oxygen isn't produced in this reaction.
+- Chlorine ~ Chlorine isn't produced here.
+= Acid + metal carbonate → salt + water + carbon dioxide.
+
+## Important salts | 3
+? Which salt is used to set broken bones in a cast?
+* Plaster of Paris ~ Right: it sets hard when mixed with water.
+- Bleaching powder ~ That is used to disinfect water.
+- Baking soda ~ That is used in cooking and antacids.
+- Washing soda ~ That is used for cleaning and softening water.
+= Plaster of Paris ($\text{CaSO}_4\cdot\frac{1}{2}\text{H}_2\text{O}$) turns into hard gypsum when water is added.
+
+# cbse-10-science | Ch 3: Metals and Non-metals
+## Properties | 1
+? Which non-metal is a good conductor of electricity?
+* Graphite ~ Right: graphite conducts because of free electrons in its layers.
+- Sulphur ~ Sulphur does not conduct.
+- Iodine ~ Iodine is shiny but does not conduct well.
+- Diamond ~ Diamond is carbon but does not conduct.
+= Graphite is the classic exception: a non-metal that conducts electricity.
+
+## Reactivity series | 2
+? Which metal is the most reactive?
+* Potassium ~ Right: it is at the top of the reactivity series.
+- Zinc ~ Zinc is in the middle of the series.
+- Copper ~ Copper is below hydrogen.
+- Gold ~ Gold is the least reactive.
+= The series runs K, Na, Ca, Mg, Al, Zn, Fe, Pb, H, Cu, Hg, Ag, Au.
+
+## Oxides | 2
+? Which oxide is amphoteric?
+* Aluminium oxide ~ Right: it reacts with both acids and bases.
+- Sodium oxide ~ That is a basic oxide.
+- Sulphur dioxide ~ That is an acidic oxide.
+- Carbon dioxide ~ That is an acidic oxide.
+= Al$_2$O$_3$ and ZnO are amphoteric: they show both acidic and basic behaviour.
+
+## Extraction | 3
+? How is aluminium extracted from its ore?
+* Electrolysis of the molten ore ~ Right: aluminium is too reactive to be reduced by carbon.
+- Reduction with carbon ~ Carbon works for middle metals like zinc, not aluminium.
+- Heating the ore alone ~ That works only for low-reactivity metals like mercury.
+- Roasting in air ~ Roasting changes sulphide ores to oxides; it doesn't free aluminium.
+= Metals high in the series, like Na, Mg and Al, are extracted by electrolysis.
+
+# cbse-10-science | Ch 4: Carbon and its Compounds
+## Bonding | 1
+? What type of bond does carbon mostly form?
+* Covalent ~ Right: carbon shares electrons.
+- Ionic ~ Carbon can't easily lose or gain four electrons.
+- Metallic ~ Carbon is not a metal.
+- Hydrogen bond ~ That is a weak attraction between molecules.
+= With four valence electrons, carbon shares electrons to form covalent bonds.
+
+## Homologous series | 2
+? Consecutive members of a homologous series differ by which group?
+* $\text{CH}_2$ ~ Right: each member adds one $\text{CH}_2$.
+- $\text{CH}_3$ ~ That is a methyl group, not the repeating unit.
+- $\text{OH}$ ~ OH is the alcohol functional group.
+- $\text{C}_2\text{H}_4$ ~ That would be two units at once.
+= Each step in a homologous series adds $\text{CH}_2$, which is 14 u.
+
+## Functional groups | 2
+? Which functional group is in ethanoic acid?
+* Carboxylic acid (–COOH) ~ Right: ethanoic acid is $\text{CH}_3\text{COOH}$.
+- Alcohol (–OH) ~ That is in ethanol.
+- Aldehyde (–CHO) ~ That is in ethanal.
+- Ketone (C=O) ~ That is in propanone.
+= Ethanoic acid (vinegar) contains the carboxylic acid group.
+
+## Reactions | 3
+? Which reaction turns vegetable oils into solid fats?
+* Addition of hydrogen using a nickel catalyst ~ Right: this is hydrogenation.
+- Substitution with chlorine ~ That replaces hydrogen atoms; it doesn't harden oils.
+- Combustion ~ Combustion burns the compound.
+- Esterification ~ That makes esters from an acid and an alcohol.
+= Hydrogenation adds hydrogen across double bonds, turning unsaturated oils into saturated fats.
+
+# cbse-10-science | Ch 5: Life Processes
+## Nutrition | 1
+? Which enzyme in saliva starts digesting starch?
+* Salivary amylase ~ Right: it breaks starch into sugar.
+- Pepsin ~ Pepsin digests proteins in the stomach.
+- Lipase ~ Lipase digests fats.
+- Trypsin ~ Trypsin digests proteins in the small intestine.
+= Digestion of starch begins in the mouth with salivary amylase.
+
+## Respiration | 2
+? What does yeast produce during anaerobic respiration?
+* Ethanol and carbon dioxide ~ Right: this is fermentation.
+- Lactic acid ~ Muscles make lactic acid when short of oxygen.
+- Water and carbon dioxide ~ That is aerobic respiration.
+- Glucose and oxygen ~ Those are products of photosynthesis.
+= Yeast breaks pyruvate into ethanol and CO$_2$ without oxygen.
+
+## Transportation | 2
+? Which tissue carries food from leaves to other parts of a plant?
+* Phloem ~ Right: this is called translocation.
+- Xylem ~ Xylem carries water and minerals up from the roots.
+- Stomata ~ Stomata are pores for gas exchange.
+- Root hairs ~ Root hairs absorb water from soil.
+= Phloem moves food both up and down; xylem moves water upward.
+
+## Excretion | 3
+? What is the basic filtering unit of the human kidney?
+* Nephron ~ Right: each kidney has about a million nephrons.
+- Neuron ~ A neuron is a nerve cell.
+- Alveolus ~ Alveoli are air sacs in the lungs.
+- Villus ~ Villi absorb food in the small intestine.
+= Blood is filtered in the glomerulus of each nephron, and useful substances are reabsorbed.
+
+# cbse-10-science | Ch 6: Control and Coordination
+## Nervous system | 1
+? What is the gap between two neurons called?
+* Synapse ~ Right: chemicals carry the signal across it.
+- Axon ~ The axon carries signals away from the cell body.
+- Dendrite ~ Dendrites receive signals.
+- Nephron ~ A nephron is part of the kidney.
+= A nerve impulse crosses a synapse when chemicals are released from the end of one neuron.
+
+## Brain | 2
+? Which part of the brain controls breathing and heartbeat?
+* Medulla ~ Right: it controls involuntary actions like these.
+- Cerebellum ~ The cerebellum controls balance and posture.
+- Cerebrum ~ The cerebrum handles thinking and voluntary actions.
+- Pituitary ~ The pituitary is a gland that makes hormones.
+= The medulla in the hind-brain controls breathing, heartbeat and blood pressure.
+
+## Plant hormones | 2
+? Which plant hormone makes a shoot bend toward light?
+* Auxin ~ Right: it makes cells on the shaded side grow longer.
+- Abscisic acid ~ That slows growth.
+- Cytokinin ~ That promotes cell division.
+- Insulin ~ Insulin is a human hormone.
+= Auxin collects on the shaded side, so that side grows faster and the shoot bends toward light.
+
+## Human hormones | 3
+? Lack of iodine in the diet can cause which condition?
+* Goitre ~ Right: the thyroid swells when it can't make enough thyroxine.
+- Diabetes ~ Diabetes is linked to insulin.
+- Dwarfism ~ Dwarfism is linked to growth hormone.
+- Night blindness ~ That is linked to vitamin A.
+= The thyroid needs iodine to make thyroxine, which is why iodised salt is recommended.
+
+# cbse-10-science | Ch 7: How do Organisms Reproduce?
+## Asexual reproduction | 1
+? Hydra reproduces by which method?
+* Budding ~ Right: a bud grows and separates from the parent.
+- Spore formation ~ That is how Rhizopus reproduces.
+- Fragmentation ~ That is how Spirogyra reproduces.
+- Pollination ~ Pollination is part of sexual reproduction in plants.
+= Hydra forms buds that grow into new individuals; it can also regenerate.
+
+## Vegetative propagation | 2
+? Which plant can grow new plants from buds on the edges of its leaves?
+* Bryophyllum ~ Right: its leaf margins have buds.
+- Rose ~ Roses are usually grown from stem cuttings.
+- Rhizopus ~ Rhizopus is a fungus that uses spores.
+- Amoeba ~ Amoeba is a single cell that divides by fission.
+= Bryophyllum is the standard example of propagation by leaves.
+
+## Plants | 2
+? After fertilisation, what does the ovule become?
+* Seed ~ Right: the ovule becomes the seed.
+- Fruit ~ The ovary becomes the fruit.
+- Pollen ~ Pollen comes from the anther.
+- Petal ~ Petals usually fall off after fertilisation.
+= The ovule becomes the seed, and the ovary around it becomes the fruit.
+
+## Human reproduction | 3
+? Where does fertilisation usually happen in the human female?
+* Oviduct (fallopian tube) ~ Right: the egg meets the sperm there.
+- Uterus ~ The embryo implants in the uterus after fertilisation.
+- Ovary ~ The ovary releases the egg.
+- Vagina ~ Sperm enter here but fertilisation happens farther up.
+= Fertilisation happens in the oviduct; the zygote then moves to the uterus and implants.
+
+# cbse-10-science | Ch 8: Heredity
+## Dominant and recessive | 1
+? In Mendel's cross of tall (TT) and short (tt) pea plants, what were all the F$_1$ plants?
+* Tall ~ Right: every F$_1$ plant was Tt, and tall is dominant.
+- Short ~ The short trait was hidden in F$_1$.
+- Medium height ~ Mendel found no blending of traits.
+- Half tall, half short ~ That happens only in some later crosses.
+= Tall is dominant, so Tt plants look tall.
+
+## Monohybrid cross | 2
+? What is the phenotype ratio in the F$_2$ generation of a monohybrid cross?
+* 3 : 1 ~ Right: 3 dominant to 1 recessive.
+- 1 : 2 : 1 ~ That is the genotype ratio.
+- 9 : 3 : 3 : 1 ~ That is a dihybrid cross.
+- 1 : 1 ~ That comes from crossing Tt with tt.
+= Tt × Tt gives TT, Tt, Tt, tt: three look dominant, one looks recessive.
+
+## Dihybrid cross | 2
+? What ratio did Mendel get in the F$_2$ generation of a dihybrid cross?
+* 9 : 3 : 3 : 1 ~ Right: two traits sort independently.
+- 3 : 1 ~ That is for one trait.
+- 1 : 2 : 1 ~ That is a monohybrid genotype ratio.
+- 1 : 1 : 1 : 1 ~ That comes from a test cross.
+= Two traits inherited independently give 9 : 3 : 3 : 1 in F$_2$.
+
+## Sex determination | 3
+? Which parent's chromosome decides whether a human baby is a boy?
+* Father, through a Y-carrying sperm ~ Right: only sperm can carry a Y chromosome.
+- Mother, through an X-carrying egg ~ Every egg carries X, so the egg can't decide.
+- Both parents equally ~ The mother always gives X; only the father's sperm varies.
+- Neither; it depends on diet ~ Sex is decided by chromosomes at fertilisation.
+= Eggs always carry X. A sperm with X gives a girl (XX); a sperm with Y gives a boy (XY).
+
+# cbse-10-science | Ch 9: Light – Reflection and Refraction
+## Mirrors | 1
+? Which mirror is used as a rear-view mirror in vehicles?
+* Convex mirror ~ Right: it gives a wider field of view.
+- Concave mirror ~ Concave mirrors are used in torches and for shaving.
+- Plane mirror ~ A plane mirror shows a narrower view.
+- Cylindrical mirror ~ That is not the standard choice.
+= Convex mirrors always give an erect, smaller image and show a wide area behind the vehicle.
+
+## Mirror formula | 2
+? A concave mirror has a radius of curvature of 20 cm. What is its focal length?
+* 10 cm ~ Right: $f = R/2$.
+- 20 cm ~ That is the radius, not the focal length.
+- 40 cm ~ That doubles the radius instead of halving it.
+- 5 cm ~ That is a quarter of the radius.
+= For a spherical mirror, $f = R/2 = 20/2 = 10$ cm.
+
+## Refraction | 2
+? The refractive index of glass is 1.5. What is the speed of light in glass? (Speed in vacuum = $3 \times 10^8$ m/s.)
+* $2 \times 10^8$ m/s ~ Right: $v = c/n = 3 \times 10^8 / 1.5$.
+- $4.5 \times 10^8$ m/s ~ That multiplies instead of dividing.
+- $3 \times 10^8$ m/s ~ That is the speed in vacuum.
+- $1.5 \times 10^8$ m/s ~ That divides by 2 instead of 1.5.
+= $n = c/v$, so $v = c/n = 2 \times 10^8$ m/s.
+
+## Lenses | 3
+? An object is placed 20 cm from a convex lens of focal length 10 cm. Where is the image?
+* 20 cm on the other side of the lens ~ Right: $1/v = 1/10 + 1/(-20) = 1/20$.
+- 10 cm on the other side ~ That would be at the focus, for an object very far away.
+- 20 cm on the same side ~ A real image forms on the other side.
+- At infinity ~ That happens when the object is at the focus.
+= With $u = -20$ and $f = +10$: $\frac{1}{v} = \frac{1}{f} + \frac{1}{u} = \frac{1}{10} - \frac{1}{20} = \frac{1}{20}$, so $v = +20$ cm (an object at 2F gives an image at 2F).
+
+# cbse-10-science | Ch 10: The Human Eye and the Colourful World
+## The eye | 1
+? Which part of the eye controls how much light enters?
+* Iris ~ Right: it changes the size of the pupil.
+- Retina ~ The retina detects light.
+- Cornea ~ The cornea bends light but doesn't control the amount.
+- Optic nerve ~ The optic nerve carries signals to the brain.
+= The iris widens or narrows the pupil depending on how bright it is.
+
+## Defects of vision | 2
+? Hypermetropia is corrected with which lens?
+* Convex lens ~ Right: it adds converging power so near images land on the retina.
+- Concave lens ~ That corrects myopia.
+- Plane glass ~ Plane glass doesn't change focus.
+- Cylindrical lens ~ That corrects astigmatism, not this defect.
+= In hypermetropia the image of near objects forms behind the retina; a convex lens fixes this.
+
+## Dispersion | 2
+? When white light passes through a prism, which colour bends the most?
+* Violet ~ Right: violet has the shortest wavelength and bends the most.
+- Red ~ Red bends the least.
+- Green ~ Green is in the middle.
+- Yellow ~ Yellow bends less than violet.
+= Dispersion gives VIBGYOR, with violet bent the most and red the least.
+
+## Scattering | 3
+? Why does the sky look blue?
+* Air molecules scatter blue light more than red light ~ Right: shorter wavelengths scatter more.
+- The atmosphere reflects the ocean ~ The sky is blue even far from the sea.
+- Blue light is absorbed by air ~ If it were absorbed, we wouldn't see it.
+- Ozone is blue in colour ~ The ozone layer isn't what colours the sky.
+= Tiny air particles scatter shorter wavelengths like blue much more strongly, so scattered blue light fills the sky.
+
+# cbse-10-science | Ch 11: Electricity
+## Ohm's law | 1
+? A 6 V battery drives a current of 2 A through a resistor. What is its resistance?
+* 3 Ω ~ Right: $R = V/I = 6/2$.
+- 12 Ω ~ That multiplies V and I.
+- 8 Ω ~ That adds them.
+- 0.33 Ω ~ That divides I by V.
+= Ohm's law: $V = IR$, so $R = V/I = 3$ Ω.
+
+## Resistors in series and parallel | 2
+? What is the total resistance of 4 Ω and 12 Ω in parallel?
+* 3 Ω ~ Right: $1/R = 1/4 + 1/12 = 4/12$.
+- 16 Ω ~ That is the series total.
+- 8 Ω ~ That is their average.
+- 48 Ω ~ That is their product.
+= $\frac{1}{R} = \frac{1}{4} + \frac{1}{12} = \frac{3 + 1}{12} = \frac{1}{3}$, so $R = 3$ Ω. A parallel total is always smaller than the smallest resistor.
+
+## Resistivity | 2
+? If a wire is stretched to twice its length (same material and same area), its resistance becomes:
+* Twice as large ~ Right: $R = \rho L/A$, and only L doubled here.
+- Half as large ~ Resistance grows with length.
+- Four times as large ~ That happens if the area also halves, as when stretching keeps volume fixed.
+- Unchanged ~ Length affects resistance.
+= With the same area and material, resistance is proportional to length.
+
+## Power and energy | 3
+? A 1000 W heater runs for 3 hours. How much energy does it use?
+* 3 kWh ~ Right: 1 kW × 3 h.
+- 3000 kWh ~ That uses watts instead of kilowatts.
+- 0.33 kWh ~ That divides instead of multiplying.
+- 1003 kWh ~ That adds power and time.
+= Energy = power × time = 1 kW × 3 h = 3 kWh, or 3 units on the electricity bill.
+
+# cbse-10-science | Ch 12: Magnetic Effects of Electric Current
+## Field lines | 1
+? Which statement about magnetic field lines is true?
+* They never cross each other ~ Right: crossing would mean two directions at one point.
+- They start at the south pole outside a magnet ~ Outside a magnet they go from north to south.
+- They are farther apart where the field is strongest ~ They are closer together where it is strongest.
+- They exist only inside a magnet ~ They form closed loops inside and outside.
+= Field lines never cross, and their closeness shows the field strength.
+
+## Solenoid | 2
+? What is formed when a soft iron core is placed inside a current-carrying solenoid?
+* An electromagnet ~ Right: the iron greatly strengthens the field.
+- A permanent magnet ~ Soft iron loses its magnetism when the current stops.
+- A fuse ~ A fuse is a safety device.
+- A generator ~ A generator needs motion to make current.
+= A solenoid with a soft iron core is an electromagnet that works only while current flows.
+
+## Fleming's left-hand rule | 2
+? In Fleming's left-hand rule, the forefinger points in the direction of:
+* The magnetic field ~ Right: forefinger = field.
+- The current ~ The middle finger shows current.
+- The force ~ The thumb shows force or motion.
+- The voltage ~ Voltage isn't part of this rule.
+= Forefinger: field. Middle finger: current. Thumb: force on the conductor.
+
+## Domestic circuits | 3
+? What is the purpose of the earth wire in a household circuit?
+* To carry leaking current safely to the ground ~ Right: it protects people from shocks.
+- To supply current to appliances ~ That is the job of the live wire.
+- To complete the circuit in normal use ~ The neutral wire does that.
+- To increase the voltage ~ Wires don't raise voltage.
+= The earth wire connects metal bodies of appliances to the ground, so a fault doesn't give a shock.
+
+# cbse-10-science | Ch 13: Our Environment
+## Ecosystems | 1
+? Which organisms break down dead plants and animals?
+* Decomposers ~ Right: bacteria and fungi return nutrients to the soil.
+- Producers ~ Producers make food from sunlight.
+- Herbivores ~ Herbivores eat plants.
+- Carnivores ~ Carnivores eat other animals.
+= Decomposers recycle nutrients from dead matter back into the ecosystem.
+
+## Energy flow | 2
+? Roughly what percentage of energy passes from one trophic level to the next?
+* 10% ~ Right: this is the 10% law.
+- 50% ~ Far more energy is lost than that.
+- 90% ~ About 90% is lost, mostly as heat.
+- 100% ~ Energy is lost at every level.
+= Only about 10% of energy moves up each level, which limits the length of food chains.
+
+## Biological magnification | 2
+? In a food chain, which organism would have the highest concentration of a pesticide?
+* The top carnivore ~ Right: the chemical builds up at each level.
+- The producer ~ Producers have the lowest concentration.
+- The herbivore ~ Herbivores have more than plants but less than predators.
+- The decomposer ~ Biological magnification is measured up the food chain.
+= Non-biodegradable chemicals accumulate at each trophic level, so top consumers have the most.
+
+## Ozone and waste | 3
+? Which chemicals were the main cause of damage to the ozone layer?
+* CFCs (chlorofluorocarbons) ~ Right: they were used in refrigerators and aerosol sprays.
+- Carbon dioxide ~ CO$_2$ causes global warming, not ozone loss.
+- Oxygen ~ Ozone is made from oxygen.
+- Water vapour ~ Water vapour doesn't destroy ozone.
+= CFCs release chlorine in the upper atmosphere, which breaks down ozone molecules.

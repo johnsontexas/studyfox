@@ -9,6 +9,7 @@ import { db, cloudEnabled } from '../cloud.js';
 import { onContent, contentReady } from '../content/live.js';
 import { HOME_SUMMARY } from '../content/home-summary.js';
 import { summarize } from '../content/summarize.js';
+import { retryImport } from '../retry-import.js';
 
 // The home page draws from a small summary of the courses (js/content/home-summary.js, or the copy saved from live
 // content on an earlier visit) so it doesn't wait for every course and question bank to download. The question of
@@ -21,7 +22,7 @@ function savedSummary() {
 
 export function qotdWidget(root, test) {
   root.innerHTML = '<p class="muted">Loading today\'s question…</p>';
-  Promise.all([import('../gen/index.js'), contentReady()]).then(([g]) => {
+  Promise.all([retryImport(() => import('../gen/index.js')), contentReady()]).then(([g]) => {
     if (root.isConnected) qotdDraw(root, g.questionOfTheDay(test));
   }).catch((e) => { console.error(e); if (root.isConnected) root.innerHTML = '<p class="muted">Couldn\'t load today\'s question. <a href="#/practice">Open the question bank</a>.</p>'; });
 }
