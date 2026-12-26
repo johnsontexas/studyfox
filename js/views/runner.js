@@ -58,7 +58,9 @@ export function runnerView(root) {
   root.innerHTML = '<div class="tr" id="tr"></div>';
   const tr = $('#tr', root);
 
-  const mod = () => run.modules[run.current];
+  // run is null once the test is finished or left; a second tap (double tap, or a click Google Translate's wrapped
+  // text delivers twice) can still arrive before the page changes (Sentry STUDYFOX-WEB-T, "reading 'modules'").
+  const mod = () => run?.modules[run.current];
   const curQ = () => mod().questions[run.qi];
 
   function tick() {
@@ -288,6 +290,7 @@ export function runnerView(root) {
 
   // ---------- events ----------
   tr.addEventListener('click', (e) => {
+    if (!run) return;
     const t = e.target;
     const go = t.closest('[data-go]');
     if (go) { run.qi = +go.dataset.go; run.view = 'q'; ui.navOpen = false; return render(); }

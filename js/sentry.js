@@ -23,5 +23,19 @@
     // Also: MBPreDownloadAndroidInterface and MinnalScroll come from Android browsers' own injected scripts, and
     // "Object Not Found Matching Id" from link-scanning bots (Outlook Safe Links) (STUDYFOX-WEB-S/R/W).
     ignoreErrors: [/WebViewJavascriptBridge/, /Java bridge method invocation error/, /MBPreDownloadAndroidInterface/, /MinnalScroll/, /Object Not Found Matching Id/],
+    beforeSend: function (event, hint) {
+      var ex = hint && hint.originalException;
+      var msg = String((ex && (ex.message || ex)) || '');
+      // A crypto wallet browser extension rejecting with { code: 4001 } (STUDYFOX-WEB-P), and a screenshot or reader
+      // extension failing to copy the page's logo (STUDYFOX-WEB-V). Neither comes from StudyFox code.
+      if (/wallet must has at least one account|^Unable to load image data:/.test(msg)) return null;
+      // Every frame is "<anonymous>": a script that an app or extension injected into the page, never one of
+      // StudyFox's own files (those have a file name). SnapTube's in-app browser (STUDYFOX-WEB-Y), obfuscated
+      // extension code (STUDYFOX-WEB-N), and similar (STUDYFOX-WEB-X, STUDYFOX-WEB-10).
+      var values = (event.exception && event.exception.values) || [];
+      var frames = values.length ? ((values[values.length - 1].stacktrace || {}).frames || []) : [];
+      if (frames.length && frames.every(function (f) { return !f.filename || f.filename === '<anonymous>'; })) return null;
+      return event;
+    },
   });
 })();

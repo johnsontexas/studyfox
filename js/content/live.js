@@ -9,6 +9,7 @@
 // of with the home page. Pages that show content wait for contentReady(), which also applies the saved copy.
 import { applySettings } from './settings.js';
 import { applyPeople } from './people.js';
+import { retryImport } from '../retry-import.js';
 
 const CACHE = 'sf_content_v1';
 let COURSES = null, BUILTIN_DECKS = null, BUILT_IN = null, builtins = null, primed = null;
@@ -16,14 +17,19 @@ let COURSES = null, BUILTIN_DECKS = null, BUILT_IN = null, builtins = null, prim
 /** The course list (empty until loadBuiltIns finishes). Live content updates this same array in place. */
 export const courses = () => COURSES || [];
 
-/** Load the built-in courses and decks (once). Resolves when COURSES and BUILTIN_DECKS can be read. */
+/**
+ * Load the built-in courses and decks (once). Resolves when COURSES and BUILTIN_DECKS can be read.
+ * The course files are the biggest download on the site, and on a weak connection they sometimes fail
+ * (Sentry STUDYFOX-WEB-5/-7/-Z). Each file is retried a couple of times, and if it still fails the failure isn't
+ * kept, so the next page that needs courses tries again instead of staying broken until a reload.
+ */
 export function loadBuiltIns() {
-  return builtins ||= Promise.all([import('./courses.js'), import('./decks.js')]).then(([c, d]) => {
+  return builtins ||= Promise.all([retryImport(() => import('./courses.js')), retryImport(() => import('./decks.js'))]).then(([c, d]) => {
     if (!BUILT_IN) {
       COURSES = c.COURSES; BUILTIN_DECKS = d.BUILTIN_DECKS;
       BUILT_IN = { courses: COURSES.slice(), decks: BUILTIN_DECKS.slice() };
     }
-  });
+  }, (e) => { builtins = null; throw e; });
 }
 
 // Custom (hand-written) questions and hidden generated questions, read by js/gen.
@@ -79,7 +85,7 @@ function prime() {
     const cached = readCache();
     if (cached && !live.loaded) applyContent(cached);
     return cached;
-  });
+  }, (e) => { primed = null; throw e; });
 }
 /** Resolves once course and deck content can be used: built-ins loaded and the saved copy applied. */
 export const contentReady = () => prime().then(() => undefined);

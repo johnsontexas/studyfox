@@ -21,6 +21,10 @@ import { foxView } from './avatar-editor.js';
 import { applyA11y } from './a11y.js';
 import { applyAppearance } from './appearance.js';
 import { openShare } from './share.js';
+import { retryImport, newVersionOut, reloadOnce } from './retry-import.js';
+
+// This tab's built app file (app-XXXX.js on studyfox.org, app.js when run unbuilt), to notice a newer deploy.
+const APP_FILE = new URL(import.meta.url).pathname.split('/').pop();
 
 // Pages other than the home page load on first visit, so the home page downloads and runs less code.
 // They also wait for course content (js/content/live.js), which the home page doesn't need up front.
@@ -28,11 +32,18 @@ function lazy(load, name) {
   return (main, params) => {
     let done = null, gone = false;
     main.innerHTML = '<div class="page"><p class="muted">Loading…</p></div>';
-    Promise.all([load(), contentReady()]).then(([m]) => {
+    const failed = `<div class="page narrow"><h1>Could not load this page</h1><p>Check your connection and try again.</p><a class="btn" href="javascript:location.reload()">Reload</a></div>`;
+    Promise.all([retryImport(load), contentReady()]).then(([m]) => {
       if (gone) return;
-      done = m[name](main, params) || null;
+      try { done = m[name](main, params) || null; } catch (e) { console.error(e); window.Sentry?.captureException(e); main.innerHTML = failed; return; }
       if (main.id === 'dashBody') main.querySelector('.page')?.classList.add('in-dash');
-    }).catch((e) => { console.error(e); if (!gone) main.innerHTML = `<div class="page narrow"><h1>Could not load this page</h1><p>Check your connection and try again.</p><a class="btn" href="javascript:location.reload()">Reload</a></div>`; });
+    }, async (e) => {
+      // The page's code didn't download, even after retrying. A tab opened before a deploy asks for page files that
+      // were replaced: reload once to get the new version. Otherwise it's the connection.
+      console.warn('Could not load this page.', e);
+      if (!gone && await newVersionOut(APP_FILE) && reloadOnce()) return;
+      if (!gone) main.innerHTML = failed;
+    });
     return () => { gone = true; if (typeof done === 'function') done(); };
   };
 }
@@ -282,7 +293,9 @@ function boot() {
     const p = (location.hash.slice(1) || '/').split('?')[0];
     // The signed-out home page only lists courses, which match the built-in copy; skip redrawing it.
     if (changed && /^\/($|learn|flashcards$|practice|dashboard)/.test(p) && !(p === '/' && !store.user())) router();
-  }), { timeout: 2000 });
+  // The home page doesn't need the courses, so a failed background download (weak connection) isn't an error here;
+  // pages that need them load them again (Sentry STUDYFOX-WEB-5/-7, the unhandled rejection came from here).
+  }).catch((e) => console.warn('Course content will load when a page needs it.', e)), { timeout: 2000 });
   router();
   const refresh =() => Promise.all([fetchStatus().catch(() => null), isAdmin()]).then(([st, a]) => {
     const changed = !!st?.maintenance !== !!status?.maintenance || a !== admin;
