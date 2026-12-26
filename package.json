@@ -5,7 +5,7 @@
   "description": "Free SAT & ACT prep: generated practice questions, adaptive practice tests, Desmos, and flashcards.",
   "scripts": {
     "start": "python3 -m http.server 8080",
-    "test": "node tests/courses.test.js && node tests/generators.test.js && node tests/unit-bank.test.js && node mobile/scripts/check-shared.mjs && node tools/build-home-summary.mjs --check",
+    "test": "node tests/courses.test.js && node tests/generators.test.js && node tests/unit-bank.test.js && node tests/retry-import.test.js && node mobile/scripts/check-shared.mjs && node tools/build-home-summary.mjs --check",
     "app": "npm --prefix mobile run phone",
     "tunnel": "npm --prefix mobile run tunnel",
     "indexnow": "node tools/indexnow.mjs",
