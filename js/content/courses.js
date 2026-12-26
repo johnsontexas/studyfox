@@ -14,6 +14,7 @@ import { AP_MATH_COURSES } from './courses-ap-math.js';
 import { AP_CS_COURSES } from './courses-ap-cs.js';
 import { AP_ARTS_COURSES, AP_LANGUAGE_COURSES } from './courses-ap-arts.js';
 import { TEST_PREP_COURSES } from './courses-test-prep.js';
+import { CBSE_COURSES } from './courses-cbse.js';
 import { applyHSUnits } from './hs-units.js';
 
 // Subjects in display order. Each course has a subject from this list.
@@ -464,7 +465,7 @@ ${rule('The week before the test: take one last full practice test, review mista
 // Within each subject, courses show in this order: school courses first, then AP courses.
 export const COURSES = [
   ...MATH_COURSES, ...AP_MATH_COURSES,
-  ...SCIENCE_COURSES, ...AP_SCIENCE_COURSES,
+  ...SCIENCE_COURSES, ...CBSE_COURSES, ...AP_SCIENCE_COURSES,
   ...HUMANITIES_COURSES, ...AP_ENGLISH_COURSES, ...AP_HISTORY_COURSES, ...AP_SOCIAL_COURSES,
   ...AP_CS_COURSES, ...AP_ARTS_COURSES, ...AP_LANGUAGE_COURSES,
   ...TEST_PREP, ...TEST_PREP_COURSES,
