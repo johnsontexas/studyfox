@@ -8,6 +8,7 @@ import { setting } from '../content/settings.js';
 import { blocksFor, screens as splitScreens, isQuestion, gradeInput, gradeMulti, gradeOrder, gradeMatch, youtubeId } from '../content/blocks.js';
 import { choiceNotes } from '../explain.js';
 import { mountCalculator } from '../tools.js';
+import { homeScreenDue, homeScreenHTML } from '../home-screen.js';
 
 const L = (i) => 'ABCDEFGH'[i];
 const shuffle = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
@@ -28,6 +29,7 @@ export function mountLessonPlayer(host, opts) {
   const st = flat.map(({ b }) => init(b));
   const saved = !opts.preview && opts.key ? (store.data().lessonState || {})[opts.key] : null;
   let cur = Math.min(saved?.screen || 0, scr.length - 1), finished = false, alive = true;
+  let homeCard = null; // the home-screen offer, decided the first time the lesson is finished (js/home-screen.js)
   const calcs = new Map();
   const steps = cfg.mode !== 'scroll';
 
@@ -158,6 +160,7 @@ export function mountLessonPlayer(host, opts) {
       <h2>Lesson complete</h2>
       ${s.total ? `<p class="muted">${s.first} of ${s.total} questions right on the first try${s.right > s.first ? `, ${s.right - s.first} more after a retry` : ''}.</p>` : ''}
       ${opts.finishHTML || ''}
+      ${homeCard ??= homeScreenDue() ? homeScreenHTML('Lesson done!') : ''}
       <button class="btn ghost sm" data-act="restart">${icon('shuffle')} Replay lesson</button></div>`;
   }
 
@@ -226,6 +229,7 @@ export function mountLessonPlayer(host, opts) {
   }
 
   const onClick = (e) => {
+    if (e.target.closest('[data-home-add], [data-home-skip]')) { homeCard = ''; return; }
     const t = e.target.closest('[data-act]');
     if (!t || !host.contains(t)) return;
     const a = t.dataset.act;
